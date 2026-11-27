@@ -207,6 +207,19 @@
         "carpeta": "Flujos/entregables/maui-handoff/EfectoSwap",
         "version": "0.2.0"
       }
+    },
+    {
+      "id": "drupal-gestantes",
+      "nombre": "Gestantes (landing)",
+      "descripcion": "Landing de Gestantes: rutas de atención, programación de clases con inscripción por clase en drawer (formulario) y modal de confirmación, recomendaciones y citas.",
+      "plataforma": "drupal",
+      "ruta": "drupal/gestantes/",
+      "entrada": "index.html",
+      "version": "0.1.0",
+      "estado": "construccion",
+      "figma": "https://www.figma.com/design/UnZnt99aWWFcQTmGxWDDEU/Compensar-Fase-2?node-id=16626-58734&m=dev",
+      "hu": [],
+      "publicar": false
     }
   ]
 }

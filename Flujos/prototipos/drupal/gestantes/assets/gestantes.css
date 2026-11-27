@@ -1,0 +1,247 @@
+/* ============================================================
+   GESTANTES · Landing Drupal (prototipo)
+   Solo estilos propios de la página (prefijo .gst-). Todo lo demás
+   sale del Design System (core.css): botones, tabs v2, alert,
+   sidebar, inputs, breadcrumb, footer. Colores y espacios por token.
+   ============================================================ */
+.gst { color: var(--use-text-primary); font-family: var(--font-body, Roboto, Arial, sans-serif); }
+.gst :focus-visible, .gst-modal :focus-visible { outline: 3px solid var(--use-focus-outline, #4e3199); outline-offset: 2px; }
+
+/* ── Tipografía ─────────────────────────────────────────────── */
+.gst-h2 { font-size: 2.25rem; line-height: 1.2; font-weight: 700; margin: 0; }
+.gst-h2--center { text-align: center; }
+.gst-h3 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; margin: 0; }
+.gst-h4 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; margin: 0; }
+.gst-lead { font-size: 1.125rem; line-height: 1.3; color: var(--use-text-secondary); margin: 0; }
+.gst-lead--tight { margin-top: var(--space-16); }
+.gst-lead-sm { font-size: 1rem; line-height: 1.3; color: var(--use-text-secondary); margin: 0; }
+.gst-meta { display: flex; align-items: center; gap: var(--space-8); font-size: 1rem; margin: 0; }
+
+/* ── Breadcrumb ─────────────────────────────────────────────── */
+.gst-breadcrumb { padding-top: var(--space-24); padding-bottom: var(--space-24); }
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.gst-hero { padding: var(--space-24) 0 var(--space-48); }
+.gst-hero__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: var(--space-48); min-height: 450px; }
+.gst-hero__title { font-size: 3rem; line-height: 1.2; font-weight: 700; margin: 0 0 var(--space-24); }
+.gst-hero__title span { color: var(--use-text-theme-violet); }
+.gst-hero__desc { font-size: 1.125rem; line-height: 1.3; color: var(--use-text-secondary); margin: 0 0 var(--space-24); max-width: 41rem; }
+.gst-hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-16); }
+.gst-hero__art { display: flex; justify-content: center; }
+.gst-hero__art svg { width: 100%; max-width: 27rem; height: auto; overflow: visible; }
+
+/* ── Rutas / tabs ───────────────────────────────────────────── */
+.gst-rutas { padding: var(--space-80) 0; }
+.gst-rutas .gst-h2 { margin-bottom: var(--space-32); }
+.gst-tabs-wrap { background: var(--use-surface-theme-gray-5); border-radius: 1rem; padding: var(--space-12) var(--space-8); display: flex; justify-content: center; margin-bottom: var(--space-32); }
+.gst-tabs-wrap--center { background: transparent; padding: 0; margin-bottom: var(--space-24); }
+.gst-tabs { justify-content: center; }
+.gst-tabs .mp-tab-xl { min-height: 3.5rem; padding: var(--space-16) var(--space-24); gap: var(--space-12); }
+.gst-tabs--sm .mp-tab-xl { min-height: 2.75rem; padding: var(--space-8) var(--space-24); }
+.gst-panel { display: flex; flex-direction: column; gap: var(--space-24); }
+.gst-panel[hidden] { display: none; }
+.gst-panel__head { display: flex; flex-direction: column; gap: var(--space-8); }
+
+/* ── Tarjetas ───────────────────────────────────────────────── */
+.gst-cards { display: grid; gap: var(--space-24); }
+.gst-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gst-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gst-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); padding: var(--space-16) var(--space-24); background: var(--use-surface-white); border: 1px solid var(--use-border-subtle); border-radius: 1rem; }
+.gst-card__icon { color: var(--use-text-primary); }
+.gst-card__title { font-size: 1.125rem; line-height: 1.3; font-weight: 700; margin: 0; }
+.gst-card__text { font-size: 1rem; line-height: 1.3; color: var(--use-text-secondary); margin: 0; }
+.gst-card--flat { border: 0; padding: var(--space-16) var(--space-24); gap: var(--space-16); }
+.gst-card--flat .gst-card__text { flex: 1; }
+.gst-card--plain { gap: var(--space-8); }
+.gst-card--row { flex-direction: row; align-items: center; gap: var(--space-16); margin-top: var(--space-24); max-width: 34rem; }
+.gst-card--row > div { flex: 1; }
+.gst-link { display: inline-flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-8); font-weight: 700; letter-spacing: .022em; color: var(--use-text-link); text-decoration: none; border-radius: 1.5rem; }
+.gst-link:hover { text-decoration: underline; }
+.gst-ulink { color: var(--use-text-link); text-decoration: underline; }
+
+/* ── Banners (ruta embarazo / IVE) ──────────────────────────── */
+.gst-banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-32); }
+.gst-banner__text { display: flex; flex-direction: column; gap: var(--space-16); align-items: flex-start; }
+.gst-banner__media { position: relative; display: flex; justify-content: center; }
+.gst-banner__media img { width: 100%; height: auto; display: block; }
+.gst-play { position: absolute; top: 50%; left: 78%; transform: translate(-50%, -50%); width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(255, 255, 255, .85); color: var(--use-text-primary); cursor: pointer; }
+.gst-banner--ive .gst-play { left: 48%; top: 55%; }
+.gst-play:hover { background: #fff; }
+.gst-alert { margin-top: 0; }
+
+/* ── Programación ───────────────────────────────────────────── */
+.gst-prog { display: flex; flex-direction: column; gap: 0; margin-top: var(--space-16); scroll-margin-top: var(--space-24); }
+.gst-prog__head { text-align: center; display: flex; flex-direction: column; gap: var(--space-8); margin-bottom: var(--space-24); }
+.gst-prog__head .gst-h4 { font-size: 1.75rem; }
+.gst-events { background: var(--use-surface-theme-gray-5); border-radius: 1rem; padding: 0 var(--space-24); max-height: 31rem; overflow-y: auto; overscroll-behavior: contain; }
+.gst-event { display: flex; align-items: center; gap: var(--space-24); padding: var(--space-16) 0; border-bottom: 1px solid var(--use-border-subtle); }
+.gst-event:last-child { border-bottom: 0; }
+.gst-event__date { flex: 0 0 4.5rem; width: 4.5rem; height: 5rem; border-radius: .5rem; background: var(--use-surface-violet); color: var(--use-text-theme-violet); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.gst-event__date small { font-size: 1rem; font-weight: 400; line-height: 1.5; }
+.gst-event__date strong { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.gst-event__info { flex: 1; min-width: 0; }
+.gst-event__title { font-size: 1.5rem; font-weight: 700; line-height: 1.3; margin: 0 0 var(--space-8); }
+.gst-event__meta { font-size: 1rem; color: var(--use-text-secondary); margin: 0; }
+.gst-event .mp-btn { flex: 0 0 auto; }
+.gst-event .mp-btn[disabled] { opacity: .6; }
+.gst-events-empty { margin: 0; }
+.gst-empty { text-align: center; padding: var(--space-48) var(--space-16); display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
+.gst-empty i { color: var(--use-text-theme-violet); }
+.gst-empty h4 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+.gst-empty p { margin: 0; color: var(--use-text-secondary); }
+
+.gst-before { margin-top: var(--space-32); }
+.gst-before h3 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; margin: 0 0 var(--space-24); }
+.gst-before__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-24); }
+.gst-info { background: var(--use-state-info-bg, #e6f1fb); border-radius: 1rem; padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-16); }
+.gst-info i { color: var(--use-state-info-icon, #2d6bb5); }
+.gst-info h4 { font-size: 1.125rem; line-height: 1.3; font-weight: 700; margin: 0; }
+.gst-info p { font-size: 1rem; line-height: 1.3; margin: 0; color: var(--use-text-secondary); }
+.gst-resources { margin-top: var(--space-48); display: flex; flex-direction: column; gap: var(--space-8); }
+.gst-resources .gst-h4 { font-size: 1.75rem; }
+.gst-resources .gst-cards { margin-top: var(--space-16); }
+
+/* ── Recomendaciones ────────────────────────────────────────── */
+.gst-recursos { background: var(--use-surface-violet); padding: var(--space-96) 0 var(--space-96); }
+.gst-recursos__grid { display: grid; grid-template-columns: minmax(0, 342px) minmax(0, 1fr); gap: var(--space-32); align-items: start; }
+.gst-recursos__foto { width: 100%; height: auto; display: block; }
+.gst-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-48); margin-top: var(--space-24); }
+.gst-group__title { font-size: 1.125rem; font-weight: 700; color: var(--use-text-theme-violet); margin: 0 0 var(--space-16); line-height: 1.3; }
+.gst-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--use-border-subtle); }
+.gst-list li { border-bottom: 1px solid var(--use-border-subtle); }
+.gst-list a, .gst-list li > span { display: flex; align-items: center; gap: var(--space-16); padding: var(--space-16) 0; color: var(--use-text-primary); text-decoration: none; line-height: 1.3; }
+.gst-list a > span { flex: 1; }
+.gst-list a small { font-size: 1rem; color: var(--use-text-secondary); }
+.gst-list a .icon { color: var(--use-text-theme-violet); flex: 0 0 auto; }
+.gst-list a:hover > span { text-decoration: underline; }
+
+/* ── Programas ──────────────────────────────────────────────── */
+.gst-programas { padding: var(--space-80) 0; }
+.gst-programas__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32.5rem); gap: var(--space-80); align-items: center; margin-bottom: var(--space-48); }
+.gst-programas .gst-lead { color: var(--use-text-primary); }
+.gst-cards--flat { gap: var(--space-24); }
+
+/* ── Citas ──────────────────────────────────────────────────── */
+.gst-citas { background: var(--use-surface-theme-gray-5); padding: var(--space-80) 0; }
+.gst-citas__grid { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: var(--space-48); }
+.gst-citas .gst-h4 { font-size: 1.5rem; margin-bottom: var(--space-24); }
+.gst-citas .gst-h2 { margin-bottom: var(--space-24); }
+.gst-list--plain li > span, .gst-list--plain li > a { padding: var(--space-16) 0; }
+.gst-list--check li { display: flex; align-items: flex-start; gap: var(--space-12); padding: var(--space-12) 0; }
+.gst-list--check li > span { padding: 0; }
+.gst-list--check .icon { color: var(--use-text-theme-violet); flex: 0 0 auto; margin-top: 2px; }
+.gst-footer { margin-top: 0; background: var(--use-surface-theme-gray-5); }
+
+/* ── Modal · Capacitaciones disponibles ─────────────────────── */
+.gst-modal { position: fixed; inset: 0; z-index: 1070; display: flex; align-items: center; justify-content: center; padding: var(--space-16); }
+.gst-modal[hidden] { display: none; }
+.gst-modal__backdrop { position: absolute; inset: 0; background: rgba(17, 17, 17, .48); }
+.gst-modal__dialog { position: relative; width: min(30rem, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto; background: var(--use-surface-white); border: 1px solid var(--use-border-default); border-radius: .75rem; box-shadow: 2px 5px 16px rgba(0, 0, 0, .15); padding: var(--space-24); display: flex; flex-direction: column; align-items: center; gap: var(--space-24); }
+.gst-modal__x { position: absolute; top: .75rem; right: .75rem; width: 2.5rem; height: 2.5rem; border: 0; background: transparent; border-radius: 50%; cursor: pointer; color: var(--use-text-primary); display: grid; place-items: center; }
+.gst-modal__x:hover { background: var(--use-surface-theme-gray-5); }
+.gst-modal__icon { color: var(--use-text-theme-violet); }
+.gst-modal__title { font-size: 1.75rem; line-height: 1.2; font-weight: 700; margin: 0; text-align: center; }
+.gst-modal__sec { width: 100%; display: flex; flex-direction: column; gap: var(--space-8); }
+.gst-modal__sec h3 { font-size: 1.5rem; font-weight: 700; color: var(--use-text-theme-violet); margin: 0; line-height: 1.3; }
+.gst-modal__sub { font-style: italic; margin: 0 0 var(--space-8); color: var(--use-text-secondary); }
+.gst-modal__sec ul { margin: 0; padding-left: 1.5rem; list-style: disc; display: flex; flex-direction: column; gap: var(--space-8); font-size: 1.125rem; line-height: 1.3; }
+.gst-modal__sec li em { display: block; font-size: 1rem; color: var(--use-text-secondary); line-height: 1.5; }
+
+/* ── Drawer de inscripción: componente .mp-sidebar del DS ───────
+   Derecha con animación en escritorio y bottom sheet en móvil (≤767.98px), tal como
+   define el core. nav-prototype.css reutiliza .mp-sidebar para el menú (lado izquierdo,
+   oculto en escritorio): aquí solo se revierte eso para este drawer. */
+.mp-sidebar.gst-drawer { display: flex !important; --mp-sidebar-width: 32.5rem; }
+.proto-page-gestantes .gst-drawer .mp-sidebar__panel { top: 0; right: 0; bottom: 0; left: auto; width: min(var(--mp-sidebar-width), 100vw); height: auto; max-height: none; overflow: hidden; border-radius: var(--mp-sidebar-radius, 16px) 0 0 var(--mp-sidebar-radius, 16px); transform: translateX(100%); box-shadow: var(--shadow-3, -4px 0 24px rgba(0, 0, 0, .15)); }
+.proto-page-gestantes .gst-drawer.is-open .mp-sidebar__panel { transform: translateX(0); }
+.proto-page-gestantes .gst-drawer .mp-sidebar__header { min-height: var(--mp-sidebar-header-h, 4rem); padding: var(--space-16) var(--space-24); border-bottom: 0; background: var(--use-surface-theme-blue-dark-40, #d4e2fa); }
+.proto-page-gestantes .gst-drawer .mp-sidebar__title { font-size: 1.5rem; line-height: 1.2; white-space: normal; }
+.proto-page-gestantes .gst-drawer .mp-sidebar__close { width: 2.5rem; height: 2.5rem; background: var(--use-surface-white); border: 0; }
+.proto-page-gestantes .gst-drawer .mp-sidebar__close .icon { font-size: 1.25rem; }
+.proto-page-gestantes .gst-drawer .mp-sidebar__body { flex: 1 1 auto; min-height: 0; padding: var(--space-24); gap: var(--space-24); overflow-y: auto; }
+.proto-page-gestantes .gst-drawer .mp-sidebar__footer { justify-content: center; }
+.gst-drawer .mp-sidebar__title:focus { outline: none; }
+@media (max-width: 767.98px) {
+  .proto-page-gestantes .gst-drawer .mp-sidebar__panel { top: auto; right: 0; left: 0; bottom: 0; width: 100%; max-height: 90dvh; border-radius: var(--mp-sidebar-radius, 16px) var(--mp-sidebar-radius, 16px) 0 0; transform: translateY(100%); }
+  .proto-page-gestantes .gst-drawer.is-open .mp-sidebar__panel { transform: translateY(0); }
+  .proto-page-gestantes .gst-drawer .mp-sidebar__header { padding: var(--space-12) var(--space-16); }
+  .proto-page-gestantes .gst-drawer .mp-sidebar__body { padding: var(--space-16); }
+  .proto-page-gestantes .gst-drawer .mp-sidebar__footer { padding: var(--space-12) var(--space-16); }
+  .gst-insc__footer .mp-btn { flex: 1 1 0; padding-left: var(--space-16); padding-right: var(--space-16); }
+}
+.gst-insc__icon { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--use-surface-cyan-blue, #eef5fc); color: var(--use-text-theme-blue, #1f4fa3); display: grid; place-items: center; }
+.gst-insc__note { font-size: 1rem; line-height: 1.3; margin: 0; color: var(--use-text-secondary); }
+.gst-insc__body .mp-input-group { display: flex; flex-direction: column; gap: var(--space-8); }
+.gst-insc__body .mp-input-helper[hidden] { display: none; }
+.gst-form-row { display: grid; grid-template-columns: minmax(0, 157px) minmax(0, 1fr); gap: var(--space-24); align-items: start; }
+.gst-form-row > .mp-input-group { min-width: 0; }
+.gst-session { display: flex; align-items: center; gap: var(--space-16); padding: var(--space-16); border-radius: 1rem; background: var(--use-surface-theme-gray-5); text-align: left; width: 100%; }
+.gst-session__icon { flex: 0 0 auto; color: var(--use-text-primary); display: grid; }
+.gst-session__info { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.gst-session__info p { margin: 0; }
+.gst-session__eyebrow { font-size: 1rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--use-text-secondary); line-height: 1.3; }
+.gst-session__title { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.gst-session__meta { display: flex; align-items: flex-start; gap: var(--space-4); font-size: 1rem; line-height: 1.3; color: var(--use-text-tertiary, #666); }
+.gst-session__meta .icon { flex: 0 0 auto; margin-top: 1px; }
+
+
+/* ── Modal de confirmación ──────────────────────────────────── */
+.gst-modal__dialog--ok { width: min(29.9375rem, 100%); text-align: center; }
+.gst-ok__badge { width: 4rem; height: 4rem; border-radius: 3rem; display: grid; place-items: center; background: var(--use-surface-theme-green-2-60, #95bf1b); border: 5px solid var(--use-surface-theme-green-2-10, #ecf7c9); color: var(--use-text-primary, #111); flex: 0 0 auto; }
+.gst-ok__text { font-size: 1.125rem; line-height: 1.3; margin: 0; color: var(--use-text-primary); }
+.gst-modal__dialog--ok .mp-alert { width: 100%; text-align: left; }
+.gst-modal__title:focus { outline: none; }
+
+body.gst-lock { overflow: hidden; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1199px) {
+  .gst-hero__title { font-size: 2.5rem; }
+  .gst-programas__head { gap: var(--space-32); }
+  .gst-before__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 991px) {
+  .gst-hero__grid { grid-template-columns: 1fr; gap: var(--space-24); min-height: 0; }
+  .gst-hero__art { order: -1; }
+  .gst-hero__art svg { max-width: 20rem; }
+  .gst-h2 { font-size: 2rem; }
+  .gst-banner { grid-template-columns: 1fr; }
+  .gst-banner__media { order: -1; }
+  .gst-cards--3 { grid-template-columns: 1fr; }
+  .gst-cards--2 { grid-template-columns: 1fr; }
+  .gst-recursos__grid { grid-template-columns: 1fr; }
+  .gst-recursos__foto { max-width: 16rem; margin: 0 auto; }
+  .gst-groups { grid-template-columns: 1fr 1fr; gap: var(--space-32); }
+  .gst-programas__head { grid-template-columns: 1fr; gap: var(--space-16); }
+  .gst-citas__grid { grid-template-columns: 1fr; gap: var(--space-32); }
+}
+@media (max-width: 767px) {
+  .gst-hero__title { font-size: 2rem; }
+  .gst-rutas, .gst-programas, .gst-citas { padding: var(--space-48) 0; }
+  .gst-recursos { padding: var(--space-48) 0; }
+  .gst-groups { grid-template-columns: 1fr; }
+  .gst-h3, .gst-h4 { font-size: 1.5rem; }
+  .gst-before__grid { grid-template-columns: 1fr; }
+  .gst-tabs-wrap { padding: var(--space-8); }
+  .gst-event { flex-wrap: wrap; }
+  .gst-event .mp-btn { margin-left: calc(3rem + var(--space-16)); }
+  .gst-card--row { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 575px) {
+  .gst-form-row { grid-template-columns: 1fr; gap: var(--space-24); }
+  .gst-modal { padding: var(--space-8); }
+}
+
+.gst-list a.gst-ulink { display: inline; color: var(--use-text-link); text-decoration: underline; padding: 0; }
+.gst-list li > a.gst-ulink { display: block; padding: var(--space-16) 0; }
+
+/* Texto mínimo 16 px en toda la página (incluye footer del DS y ayudas de formulario) */
+.home-footer.gst-footer h3, .home-footer.gst-footer a, .gst-footer .home-footer__org { font-size: 1rem; }
+.gst-insc__body .mp-input-helper { font-size: 1rem; }
+@media (max-width: 1199px) { .gst-before__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .gst-event__date { flex-basis: 3.5rem; width: 3.5rem; height: 4rem; }
+  .gst-event__title { font-size: 1.25rem; }
+  .gst-event { gap: var(--space-16); }
+  .gst-event .mp-btn { margin-left: calc(3.5rem + var(--space-16)); }
+}
