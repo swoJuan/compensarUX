@@ -1,0 +1,47 @@
+{
+  "id": "drupal-navegacion-doble",
+  "version": "0.1.0",
+  "nombre": "Navegación del portal (menú doble)",
+  "plataforma": "drupal",
+  "publicadaEl": "2026-12-01T14:50:03.233Z",
+  "aprobacionPublicacion": {
+    "por": "Equipo UX (instrucción directa)",
+    "fecha": "2026-12-01"
+  },
+  "commit": {
+    "completo": "eb700f4e90071b840bc12551e37cdaa826f9ae42",
+    "corto": "eb700f4",
+    "fecha": "2026-12-01T09:49:51-05:00",
+    "mensaje": "feat(drupal): menú doble de Servicios de salud en revisión UX (grupos con enlaces al mismo nivel)"
+  },
+  "entrada": "drupal/navegacion/menu-3.html",
+  "notas": "Primera revisión UX: megamenú Servicios de salud con dos grupos (título y enlaces al mismo nivel), escritorio y móvil.",
+  "estadoUX": {
+    "estado": "validacion-ux",
+    "aprobacionUX": null
+  },
+  "ds": {
+    "tag": "v2.4.0",
+    "commit": "27767a7",
+    "fecha": "2026-11-11T21:29:14+00:00"
+  },
+  "paquetesCdn": {},
+  "recursos": {
+    "hash": "af0d4d22aa5a",
+    "archivos": 25
+  },
+  "enlacesExternos": [
+    {
+      "desde": "drupal/navegacion/menu-3.html",
+      "hacia": "drupal/navegacion/favicon.ico"
+    },
+    {
+      "desde": "drupal/navegacion/menu-3.html",
+      "hacia": "drupal/navegacion/menu-2.html"
+    }
+  ],
+  "archivos": {
+    "drupal/navegacion/assets/menu-3.js": "1588611e82135ee16b299f446a14e7f92ac4385f8f76e73fe1a01a7a635befa0",
+    "drupal/navegacion/menu-3.html": "ca1dbfbf30c3f2783ad934c6910f6b1bd88b8e9144c7dc2088ae928d91a00497"
+  }
+}

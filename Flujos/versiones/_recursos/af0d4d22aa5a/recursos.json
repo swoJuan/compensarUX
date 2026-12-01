@@ -1,0 +1,30 @@
+{
+  "hash": "af0d4d22aa5a",
+  "archivos": {
+    "drupal/shared/drupal.css": "b8394ee4b2b46b5ffaf43db3e19e83f3148ed28f52f829e3608e87402570f778",
+    "drupal/shared/drupal.js": "d0f80963f24f4c61358fe0161bd81abf49b27c69de5125cd61147bc9bd74a440",
+    "drupal/shared/nav-data.js": "934fbe6e0140a1c859c4ba1f0b17665fcafe7a7e67382c147565babce66927a0",
+    "drupal/shared/nav-flyout.js": "2fda1eb7fe4af55e89275ed2b7084bd128250aee008e2b94ed232d407776371b",
+    "drupal/shared/nav-megamenu-data.js": "36f2338b95d0f07de10aa9938e8932c067a3591b417822bedd48719d996306ee",
+    "drupal/shared/nav-megamenu.css": "f70183a3cd40f22c34dc8494d784633b5460a26ddc97d19a91f516a4bfc4f4f1",
+    "drupal/shared/nav-megamenu.js": "a0e8bae14efa4a932dd7fc7272662fd6fff7837e57ed4aca1577e2d0a41e878a",
+    "drupal/shared/nav-prototype.css": "d55ca13f080c83fadc1a9078d81251ef483c7f1eda2d517b344ac83c402d1ea9",
+    "drupal/shared/nav-shell.js": "2b55e99f8ee5864a76cbe1f2f3d89b07b2e10569b314186e6e531b95b0dc25f1",
+    "drupal/shared/version.json": "e4ee40fd592208992f9a4ef4baa7895838b2eef26d2cc3295863508826c8557a",
+    "shared/assets/logo-supervigilado.svg": "a4fe21e4ba96e02ad735eca2a126567c85f79888619424f9bea90213ffbe21d9",
+    "shared/assets/logo-vigilado.svg": "0018a6ecaf4e4a704895ab7befe9ba9003f6a8b586a331b0b6da1d2042e6f123",
+    "shared/assets/logo.svg": "5f9c280c0b637cd6192517dac59b1166002b3e6f02fa8581c49493510fcb2db7",
+    "shared/css/compensar.css": "1491274669e06e2107bbbb0aca8305baa06f524751e38843a5b835402499f7da",
+    "shared/icons/fonts/compensar-icons.otf": "a8ea81641aa571258bf07e7ca7140592dc2bbba6c5d2d97bbcdf84e2450ed913",
+    "shared/icons/fonts/compensar-icons.ttf": "17be1f7275be7b87586502cee47c43caae0365b08ecaac829c0c9aab1df92885",
+    "shared/icons/fonts/compensar-icons.woff": "3e6c290019c1a20f1f51b3b98608b848ada7b658c6e49b7147bbd21ce0111a63",
+    "shared/icons/fonts/compensar-icons.woff2": "6ccdcd166154e6fb6570d866535af3f7a1b24caecfaf03e877baf1426e9d03aa",
+    "shared/icons/icons.css": "4ec3280bf7d8fcdb1af168efc2bcf9439f4b0cfeb2222e55928001bd29c896c5",
+    "shared/js/compensar.js": "39242574470a5224e1c45b98f4a070a605e347b69e629fa7c72d056a157ca4f7",
+    "shared/vendor/core.css": "6fabfe3b7fce0f526411a9d2637a7adc5a73246d6282f386d7ebc149dffc886f",
+    "shared/vendor/ds-version.json": "3a9dd87beb292d9fda251aea1a9553ac680c386540e0f1f629da74c588c61a8d",
+    "shared/vendor/mp-dropdown.js": "37a5e1a97457bbac188876165c0971b1541438153c203b66b555e4b5cd54437e",
+    "shared/vendor/mp-tabs.js": "f479a05beb90d47039e497f8810e6adbae10d1ad4fb470c7a39a84a9c6a1bb68",
+    "shared/vendor/portal.css": "24ede78a830cf29069dd25ca3b7dac860648fd75c2926c913ba9e13f1e4dcb3d"
+  }
+}
