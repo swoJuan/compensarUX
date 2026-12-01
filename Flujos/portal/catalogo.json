@@ -219,7 +219,25 @@
       "estado": "construccion",
       "figma": "https://www.figma.com/design/UnZnt99aWWFcQTmGxWDDEU/Compensar-Fase-2?node-id=16626-58734&m=dev",
       "hu": [],
-      "publicar": false
+      "publicar": true
+    },
+    {
+      "id": "drupal-navegacion-doble",
+      "nombre": "Navegación del portal (menú doble)",
+      "descripcion": "Propuesta de megamenú de Servicios de salud en dos columnas (grupo > ítem > subítem) para escritorio, con vista de acordeón en móvil.",
+      "plataforma": "drupal",
+      "ruta": "drupal/navegacion/",
+      "entrada": "menu-3.html",
+      "incluir": [
+        "drupal/navegacion/menu-3.html",
+        "drupal/navegacion/assets/menu-3.js",
+        "drupal/shared/**"
+      ],
+      "version": "0.1.0",
+      "estado": "validacion-ux",
+      "figma": "",
+      "hu": [],
+      "publicar": true
     }
   ]
 }
