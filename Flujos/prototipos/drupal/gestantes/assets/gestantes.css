@@ -21,7 +21,7 @@
 .gst-breadcrumb { padding-top: var(--space-24); padding-bottom: var(--space-24); }
 
 /* ── Hero ───────────────────────────────────────────────────── */
-.gst-hero { padding: var(--space-24) 0 var(--space-48); }
+.gst-hero { padding: var(--space-24) 0 0; }
 .gst-hero__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: var(--space-48); min-height: 450px; }
 .gst-hero__title { font-size: 3rem; line-height: 1.2; font-weight: 700; margin: 0 0 var(--space-24); }
 .gst-hero__title span { color: var(--use-text-theme-violet); }
@@ -31,10 +31,9 @@
 .gst-hero__art svg { width: 100%; max-width: 27rem; height: auto; overflow: visible; }
 
 /* ── Rutas / tabs ───────────────────────────────────────────── */
-.gst-rutas { padding: var(--space-80) 0; }
-.gst-rutas .gst-h2 { margin-bottom: var(--space-32); }
-.gst-tabs-wrap { background: var(--use-surface-theme-gray-5); border-radius: 1rem; padding: var(--space-12) var(--space-8); display: flex; justify-content: center; margin-bottom: var(--space-32); }
-.gst-tabs-wrap--center { background: transparent; padding: 0; margin-bottom: var(--space-24); }
+.gst-rutas { padding: 0 0 var(--space-80); }
+.gst-tabs-wrap { position: relative; z-index: 2; background: var(--use-surface-white); border-radius: 1rem; box-shadow: 0 4px 16px rgba(0, 0, 0, .18); padding: var(--space-12) var(--space-8); display: flex; justify-content: center; width: fit-content; max-width: 100%; margin: calc(var(--space-24) * -1) auto var(--space-48); }
+.gst-tabs-wrap--center { background: var(--use-surface-theme-gray-5); box-shadow: none; margin: 0 auto var(--space-32); }
 .gst-tabs { justify-content: center; }
 .gst-tabs .mp-tab-xl { min-height: 3.5rem; padding: var(--space-16) var(--space-24); gap: var(--space-12); }
 .gst-tabs--sm .mp-tab-xl { min-height: 2.75rem; padding: var(--space-8) var(--space-24); }
@@ -117,8 +116,8 @@
 
 /* ── Programas ──────────────────────────────────────────────── */
 .gst-programas { padding: var(--space-80) 0; }
-.gst-programas__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32.5rem); gap: var(--space-80); align-items: center; margin-bottom: var(--space-48); }
-.gst-programas .gst-lead { color: var(--use-text-primary); }
+.gst-programas__head { display: grid; grid-template-columns: 1fr; gap: var(--space-8); margin-bottom: var(--space-32); }
+.gst-programas .gst-lead { color: var(--use-text-secondary); }
 .gst-cards--flat { gap: var(--space-24); }
 
 /* ── Citas ──────────────────────────────────────────────────── */
@@ -244,4 +243,126 @@ body.gst-lock { overflow: hidden; }
   .gst-event__title { font-size: 1.25rem; }
   .gst-event { gap: var(--space-16); }
   .gst-event .mp-btn { margin-left: calc(3.5rem + var(--space-16)); }
+}
+
+/* ── Actualización Figma (calendario, etapas, citas, IVE) ──── */
+.gst-panel > .gst-banner { margin-bottom: var(--space-16); }
+.gst-ive-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-24); align-items: stretch; }
+.gst-ive-row .gst-card--row { margin-top: 0; max-width: none; }
+.gst-ive-row .gst-alert { margin: 0; }
+/* Agenda: calendario + clases del día */
+.gst-agenda__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-32); align-items: start; }
+.gst-cal { border: 1px solid var(--use-border-subtle); border-radius: 1.5rem; padding: var(--space-32); background: var(--use-surface-white); }
+.gst-cal__nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-24); }
+.gst-cal__mes { margin: 0; font-weight: 700; font-size: 1rem; }
+.gst-cal__arrow { width: 2.75rem; height: 2.75rem; border: 0; background: transparent; border-radius: 50%; color: var(--use-text-theme-violet); cursor: pointer; display: grid; place-items: center; }
+.gst-cal__arrow:hover { background: var(--use-surface-violet); }
+.gst-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: var(--space-8); justify-items: center; }
+.gst-cal__dow { font-size: 1rem; color: var(--use-text-secondary); padding-bottom: var(--space-8); }
+.gst-cal__d { width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.25rem; color: var(--use-text-primary); border: 0; background: transparent; font-family: inherit; }
+.gst-cal__d--clase { background: var(--use-surface-violet); color: var(--use-text-theme-violet); cursor: pointer; font-weight: 500; }
+.gst-cal__d--clase:hover { outline: 2px solid var(--use-text-theme-violet); }
+.gst-cal__d--clase.is-selected { background: var(--use-text-theme-violet); color: var(--use-text-on-dark-primary, #fff); font-weight: 700; }
+.gst-cal__leyenda { display: flex; justify-content: center; gap: var(--space-24); margin: var(--space-24) 0 0; font-size: 1rem; color: var(--use-text-secondary); }
+.gst-cal__leyenda span { display: inline-flex; align-items: center; gap: var(--space-8); }
+.gst-cal__dot { width: .75rem; height: .75rem; border-radius: 50%; display: inline-block; }
+.gst-cal__dot--sel { background: var(--use-text-theme-violet); }
+.gst-cal__dot--clase { background: var(--use-surface-violet); box-shadow: inset 0 0 0 1px var(--use-border-default, #c9c9c9); }
+.gst-agenda__titulo { font-size: 1.5rem; line-height: 1.2; font-weight: 700; margin: 0 0 var(--space-16); }
+.gst-agenda__dia { display: flex; flex-direction: column; gap: var(--space-16); }
+.gst-agenda__dia > .gst-agenda__titulo { margin-bottom: 0; }
+.gst-agenda__vacio { margin: 0; padding: var(--space-24); background: var(--use-surface-theme-gray-5); border-radius: 1.5rem; color: var(--use-text-secondary); }
+.gst-clase { background: var(--use-surface-theme-gray-5); border-radius: 1.5rem; }
+.gst-clase__toggle { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: var(--space-16); padding: var(--space-24); cursor: pointer; border-radius: 1.5rem; }
+.gst-clase__toggle:focus-visible { outline: 3px solid var(--use-focus-outline, #4e3199); outline-offset: -3px; }
+.gst-clase__h { margin: 0; }
+.gst-clase__icon { flex: 0 0 auto; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--use-surface-white); color: var(--use-text-theme-violet); display: grid; place-items: center; }
+.gst-clase__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.gst-clase__eyebrow { font-size: 1rem; font-weight: 700; color: var(--use-text-theme-violet); line-height: 1.3; }
+.gst-clase__title { font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--use-text-primary); }
+.gst-clase__time { display: inline-flex; align-items: center; gap: var(--space-4); font-size: 1rem; color: var(--use-text-primary); }
+.gst-clase__chev { color: var(--use-text-theme-violet); flex: 0 0 auto; }
+.gst-clase__body { padding: 0 var(--space-24) var(--space-24); display: flex; flex-direction: column; gap: var(--space-16); }
+.gst-clase__body[hidden] { display: none; }
+.gst-clase__note { background: var(--use-surface-white); border-radius: 1rem; padding: var(--space-16); }
+.gst-clase__note-title { font-size: 1rem; font-weight: 700; margin: 0 0 var(--space-12); }
+.gst-clase__note ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-12); }
+.gst-clase__note li { display: flex; align-items: flex-start; gap: var(--space-12); font-size: 1rem; line-height: 1.4; }
+.gst-clase__note li .icon { flex: 0 0 auto; }
+.gst-clase__cta { width: 100%; }
+.gst-clase__foot { text-align: center; margin: 0; font-size: 1rem; line-height: 1.4; }
+/* Cuidados en cada etapa */
+.gst-etapa__tabs { margin-top: var(--space-24); border-bottom: 1px solid var(--use-border-default, #c9c9c9); padding-bottom: var(--space-8); margin-bottom: var(--space-16); }
+.gst-etapa__panel[hidden] { display: none; }
+.gst-recursos .gst-lead--tight { margin-top: var(--space-8); }
+/* Citas */
+.gst-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gst-citas__lead { margin: var(--space-8) 0 var(--space-32); }
+.gst-card--cita { border: 0; padding: var(--space-24); gap: var(--space-12); justify-content: flex-start; }
+.gst-card--cita .gst-card__text { margin-bottom: var(--space-8); }
+.gst-card--cita .gst-link { margin-top: auto; }
+.gst-card--cita { align-items: flex-start; }
+.gst-card__badge { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--use-surface-violet); color: var(--use-text-theme-violet); display: grid; place-items: center; }
+.gst-citas__note { margin: var(--space-24) 0 0; font-size: 1rem; line-height: 1.4; }
+@media (max-width: 1199px) { .gst-cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 991px) {
+  .gst-agenda__grid, .gst-ive-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .gst-cards--4 { grid-template-columns: 1fr; }
+  .gst-cal { padding: var(--space-16); }
+  .gst-clase__toggle, .gst-clase__body { padding-left: var(--space-16); padding-right: var(--space-16); }
+  .gst-clase__title { font-size: 1.25rem; }
+  .gst-tabs-wrap { width: 100%; margin-top: calc(var(--space-16) * -1); }
+}
+.gst-recursos__foto { border-radius: 1.5rem; object-fit: cover; }
+
+/* Menú móvil: desplegables como .mp-accordion del DS (chevron hacia abajo, gira al abrir) */
+.proto-nav-accordion .mp-accordion__item .mp-accordion__icon { transform: rotate(0deg); }
+.proto-nav-accordion .mp-accordion__item, .proto-nav-accordion .mp-accordion__item .mp-accordion__trigger { border-radius: 0; }
+.proto-nav-accordion .mp-accordion__item.is-open > .mp-accordion__trigger > .mp-accordion__icon { transform: rotate(180deg); }
+/* Un subnivel cerrado no se abre porque su padre esté abierto (el core usa selector descendiente) */
+.proto-nav-accordion .mp-accordion__item:not(.is-open) > .mp-accordion__panel { max-height: 0; visibility: hidden; }
+.proto-nav-accordion .mp-accordion__item:is(:first-child, :last-child, :nth-child(n)) { border-radius: 0; }
+/* Menú móvil a pantalla completa */
+@media (max-width: 767.98px) {
+  .proto-page-gestantes #nav-sidebar .mp-sidebar__panel { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+}
+
+/* Tabs → dropdown del DS en móvil: la tira se oculta y se muestra .mp-dropdown (el panel abre debajo del trigger) */
+.gst-dd { display: none; width: 100%; }
+@media (max-width: 767.98px) {
+  [data-gst-dd] { display: none !important; }
+  .gst-dd { display: flex; }
+  .gst-tabs-wrap { width: 100%; padding: var(--space-8); }
+  .gst-tabs-wrap--center { background: transparent; padding: 0; }
+  .gst-etapa__tabs + .gst-dd { margin: var(--space-24) 0 var(--space-16); }
+}
+/* Opciones del dropdown según Figma "Menú desplegable" (4538:36128), modo Light:
+   por defecto blanco · hover orange-20 · active (seleccionada) primary con texto blanco · focus orange-20 + borde 2px strong */
+.gst-dd .mp-dropdown__option { background: var(--use-surface-white); color: var(--use-text-primary); font-weight: 400; }
+.gst-dd .mp-dropdown__option:hover:not(.mp-dropdown__option--disabled) { background: var(--use-surface-theme-orange-20, #ffe5cc); color: var(--use-text-primary); }
+.gst-dd .mp-dropdown__option--active:not(.mp-dropdown__option--disabled) { background: var(--use-surface-theme-orange-20, #ffe5cc); outline: 2px solid var(--use-border-strong, #666); outline-offset: -2px; }
+.gst-dd .mp-dropdown__option--selected,
+.gst-dd .mp-dropdown__option--selected:hover:not(.mp-dropdown__option--disabled),
+.gst-dd .mp-dropdown__option--selected.mp-dropdown__option--active:not(.mp-dropdown__option--disabled) { background: var(--use-primary-default); color: var(--use-text-on-dark-primary, #fff); font-weight: 400; }
+.gst-dd .mp-dropdown__option--selected * { color: inherit; }
+[data-theme="high-contrast"] .gst-dd .mp-dropdown__option--selected { color: #000; }
+
+/* Móvil: calendario en popup (Figma 16933:89428 / "Modal calendario móvil") */
+.gst-mcal { display: none; }
+.gst-modal__dialog--cal { align-items: stretch; width: min(29.9375rem, 100%); }
+.gst-modal__title--left { text-align: left; padding-right: 3rem; font-size: 1.5rem; }
+.gst-calmodal .gst-cal__nav { margin: var(--space-8) 0 var(--space-16); }
+.gst-calmodal .gst-cal__d { width: 3rem; height: 3rem; }
+.gst-calmodal__go { align-self: center; margin-top: var(--space-16); min-width: 8rem; }
+@media (max-width: 767.98px) {
+  .gst-mcal { display: flex; flex-direction: column; align-items: center; gap: var(--space-16); }
+  .gst-mcal__nav { display: flex; align-items: center; gap: var(--space-12); width: 100%; }
+  .gst-mcal__arrow { flex: 0 0 auto; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--use-surface-violet); color: var(--use-text-theme-violet); cursor: pointer; display: grid; place-items: center; }
+  .gst-mcal__arrow[disabled] { opacity: .4; cursor: default; }
+  .gst-mcal__fecha { flex: 1; margin: 0; min-height: 2.875rem; display: grid; place-items: center; border: 1px solid var(--use-border-subtle); border-radius: 999px; background: var(--use-surface-white); font-weight: 700; font-size: 1rem; }
+  .gst-agenda__grid > .gst-cal { display: none; }
+  .gst-agenda__dia > .gst-agenda__titulo { display: none; }
+  .gst-agenda__grid { gap: var(--space-16); }
 }

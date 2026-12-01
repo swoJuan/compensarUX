@@ -21,6 +21,7 @@
  *   <DS>/css/portal.css   ->  shared/vendor/portal.css
  *   <DS>/icons/icons.css  ->  shared/icons/icons.css
  *   <DS>/js/mp-tabs.js    ->  shared/vendor/mp-tabs.js
+ *   <DS>/js/mp-dropdown.js -> shared/vendor/mp-dropdown.js
  *   <DS>/icons/fonts/     ->  shared/icons/fonts/
  *
  * Los archivos en shared/vendor y shared/icons son una copia de
@@ -50,6 +51,7 @@ const JOBS = [
   { from: join(DS, 'css', 'portal.css'),  to: join(SHARED, 'vendor', 'portal.css'), type: 'file' },
   { from: join(DS, 'icons', 'icons.css'), to: join(SHARED, 'icons', 'icons.css'),   type: 'file' },
   { from: join(DS, 'js', 'mp-tabs.js'),   to: join(SHARED, 'vendor', 'mp-tabs.js'), type: 'file' },
+  { from: join(DS, 'js', 'mp-dropdown.js'), to: join(SHARED, 'vendor', 'mp-dropdown.js'), type: 'file' },
   { from: join(DS, 'icons', 'fonts'),     to: join(SHARED, 'icons', 'fonts'),       type: 'dir'  },
 ];
 

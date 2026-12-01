@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../shared/nav-prototype.css">
   <link rel="stylesheet" href="assets/gestantes.css">
 </head>
-<body class="proto-page-body proto-page-menu2 proto-page-gestantes">
+<body class="proto-page-body proto-page-menu2 proto-page-gestantes" data-nav-mode="accordion">
 
   <!-- ══ Header ═══════════════════════════════════════════════ -->
   <header class="mp-web-header proto-header" aria-label="Header principal">
@@ -89,7 +89,6 @@
             <p class="gst-hero__desc">Encuentra orientación, cuidados y espacios de preparación para vivir esta etapa con tranquilidad y confianza.</p>
             <div class="gst-hero__cta">
               <button type="button" class="mp-btn mp-btn--primario" data-gst-open-modal="gst-modal-cursos">Conoce nuestros cursos</button>
-              <a class="mp-btn mp-btn--secundario" href="#rutas" data-gst-go-tab="gst-tab-urgencias">Ver rutas de atención</a>
             </div>
           </div>
           <div class="gst-hero__art" aria-hidden="true">
@@ -112,63 +111,27 @@
     <!-- ══ Rutas de atención (tabs) ═══════════════════════════ -->
     <section class="gst-rutas" id="rutas" aria-labelledby="gst-rutas-title">
       <div class="container">
-        <h2 class="gst-h2 gst-h2--center" id="gst-rutas-title">Cuidados para un embarazo seguro</h2>
+        <h2 class="visually-hidden" id="gst-rutas-title">Rutas de atención para un embarazo seguro</h2>
         <div class="gst-tabs-wrap">
-          <div class="mp-tabs mp-tabs--v2 gst-tabs" role="tablist" aria-label="Rutas de atención">
-            <button type="button" class="mp-tab-xl mp-tab-xl--violet is-active" role="tab" id="gst-tab-urgencias" aria-selected="true" aria-controls="gst-panel-urgencias"><i class="icon icon-phone-call icon-24 mp-tab-xl__icon" aria-hidden="true"></i><span class="mp-tab-xl__label">Red de urgencias materno perinatal</span></button>
-            <button type="button" class="mp-tab-xl mp-tab-xl--violet" role="tab" id="gst-tab-ruta" aria-selected="false" aria-controls="gst-panel-ruta" tabindex="-1"><i class="icon icon-path icon-24 mp-tab-xl__icon" aria-hidden="true"></i><span class="mp-tab-xl__label">Ruta del embarazo seguro</span></button>
+          <div class="mp-tabs mp-tabs--v2 gst-tabs" role="tablist" data-mp-tabs-responsive="off" data-gst-dd aria-label="Rutas de atención">
+            <button type="button" class="mp-tab-xl mp-tab-xl--violet is-active" role="tab" id="gst-tab-ruta" aria-selected="true" aria-controls="gst-panel-ruta"><i class="icon icon-path icon-24 mp-tab-xl__icon" aria-hidden="true"></i><span class="mp-tab-xl__label">Ruta del embarazo seguro</span></button>
+            <button type="button" class="mp-tab-xl mp-tab-xl--violet" role="tab" id="gst-tab-urgencias" aria-selected="false" aria-controls="gst-panel-urgencias" tabindex="-1"><i class="icon icon-phone-call icon-24 mp-tab-xl__icon" aria-hidden="true"></i><span class="mp-tab-xl__label">Red de urgencias materno perinatal</span></button>
             <button type="button" class="mp-tab-xl mp-tab-xl--violet" role="tab" id="gst-tab-ive" aria-selected="false" aria-controls="gst-panel-ive" tabindex="-1"><i class="icon icon-heart icon-24 mp-tab-xl__icon" aria-hidden="true"></i><span class="mp-tab-xl__label">Ruta IVE</span></button>
           </div>
         </div>
 
-        <!-- Panel 1 · Red de urgencias -->
-        <div role="tabpanel" id="gst-panel-urgencias" aria-labelledby="gst-tab-urgencias" class="gst-panel">
-          <div class="gst-panel__head">
-            <h3 class="gst-h4">Red de urgencias materno perinatal</h3>
-            <p class="gst-lead-sm">Encuentra información y programas para cuidar de ti y de tu bebé.</p>
-          </div>
-          <div class="gst-cards gst-cards--3">
-            <article class="gst-card">
-              <i class="icon icon-first-aid icon-32 gst-card__icon" aria-hidden="true"></i>
-              <h4 class="gst-card__title">Red de urgencias nacional</h4>
-              <p class="gst-card__text">Conoce los servicios de urgencias disponibles en el país.</p>
-              <a class="gst-link" href="#">Descargar PDF <i class="icon icon-download-simple icon-24" aria-hidden="true"></i></a>
-            </article>
-            <article class="gst-card">
-              <i class="icon icon-first-aid-kit icon-32 gst-card__icon" aria-hidden="true"></i>
-              <h4 class="gst-card__title">Red de urgencias en Bogotá</h4>
-              <p class="gst-card__text">Conoce los puntos de atención de urgencias en Bogotá.</p>
-              <a class="gst-link" href="#">Consultar red <i class="icon icon-arrow-right icon-24" aria-hidden="true"></i></a>
-            </article>
-            <article class="gst-card">
-              <i class="icon icon-users icon-32 gst-card__icon" aria-hidden="true"></i>
-              <h4 class="gst-card__title">Acompañamiento posurgencias</h4>
-              <p class="gst-card__text">Si asististe a urgencias, registra tus datos para brindarte acompañamiento.</p>
-              <a class="gst-link" href="#">Completar formulario <i class="icon icon-arrow-right icon-24" aria-hidden="true"></i></a>
-            </article>
-          </div>
-        </div>
-
         <!-- Panel 2 · Ruta del embarazo seguro -->
-        <div role="tabpanel" id="gst-panel-ruta" aria-labelledby="gst-tab-ruta" class="gst-panel" hidden>
+        <div role="tabpanel" id="gst-panel-ruta" aria-labelledby="gst-tab-ruta" class="gst-panel">
           <div class="gst-banner">
             <div class="gst-banner__text">
               <h3 class="gst-h3">Prepárate para la maternidad y la paternidad</h3>
               <p class="gst-lead">Acompañamos esta nueva etapa de tu vida con 10 sesiones de entre 90 y 120 minutos.</p>
               <p class="gst-meta"><i class="icon icon-desktop icon-20" aria-hidden="true"></i> Modalidad presencial o virtual</p>
-              <div class="gst-hero__cta">
-                <a class="mp-btn mp-btn--primario" href="#programacion" data-gst-go-tab="gst-tab-ruta">Consultar programación</a>
-                <button type="button" class="mp-btn mp-btn--secundario" data-gst-open-modal="gst-modal-cursos">Cursos disponibles</button>
-              </div>
             </div>
             <div class="gst-banner__media">
               <img src="assets/banner-ruta.png" alt="Ruta segura: camino de tu maternidad. Madre con su bebé en brazos." width="700" height="398" loading="lazy">
               <button type="button" class="gst-play" aria-label="Reproducir video de la ruta del embarazo seguro"><i class="icon icon-play-circle icon-48" aria-hidden="true"></i></button>
             </div>
-          </div>
-          <div class="mp-alert mp-alert--warning gst-alert" role="note">
-            <i class="icon icon-info icon-24 mp-alert__icon" aria-hidden="true"></i>
-            <div class="mp-alert__content"><p class="mp-alert__body"><strong>¿Es la primera vez que tomas estos cursos?</strong> Comienza con la charla “Nuestro embarazo”.</p></div>
           </div>
 
           <div class="gst-prog" id="programacion" tabindex="-1">
@@ -177,7 +140,7 @@
               <p class="gst-lead-sm">Consulta las fechas y elige tu modalidad.</p>
             </div>
             <div class="gst-tabs-wrap gst-tabs-wrap--center">
-              <div class="mp-tabs mp-tabs--v2 gst-tabs gst-tabs--sm" role="tablist" aria-label="Modalidad de la clase">
+              <div class="mp-tabs mp-tabs--v2 gst-tabs gst-tabs--sm" role="tablist" data-mp-tabs-responsive="off" data-gst-dd aria-label="Modalidad de la clase">
                 <button type="button" class="mp-tab-xl mp-tab-xl--violet is-active" role="tab" id="gst-mod-presencial" aria-selected="true" aria-controls="gst-modpanel-presencial" data-mod="presencial"><span class="mp-tab-xl__label">Presencial</span></button>
                 <button type="button" class="mp-tab-xl mp-tab-xl--violet" role="tab" id="gst-mod-virtual" aria-selected="false" aria-controls="gst-modpanel-virtual" tabindex="-1" data-mod="virtual"><span class="mp-tab-xl__label">Virtual</span></button>
                 <button type="button" class="mp-tab-xl mp-tab-xl--violet" role="tab" id="gst-mod-posparto" aria-selected="false" aria-controls="gst-modpanel-posparto" tabindex="-1" data-mod="posparto"><span class="mp-tab-xl__label">Virtual posparto</span></button>
@@ -185,16 +148,13 @@
             </div>
 
             <div role="tabpanel" id="gst-modpanel-presencial" aria-labelledby="gst-mod-presencial" data-mod-panel="presencial">
-              <div class="gst-events" data-events="presencial" tabindex="0" aria-label="Clases presenciales programadas"></div>
-              <div class="gst-before" data-before="presencial"></div>
+              <div class="gst-agenda" data-agenda="presencial" aria-label="Clases presenciales programadas"></div>
             </div>
             <div role="tabpanel" id="gst-modpanel-virtual" aria-labelledby="gst-mod-virtual" data-mod-panel="virtual" hidden>
-              <div class="gst-events" data-events="virtual" tabindex="0" aria-label="Clases virtuales programadas"></div>
-              <div class="gst-before" data-before="virtual"></div>
+              <div class="gst-agenda" data-agenda="virtual" aria-label="Clases virtuales programadas"></div>
             </div>
             <div role="tabpanel" id="gst-modpanel-posparto" aria-labelledby="gst-mod-posparto" data-mod-panel="posparto" hidden>
-              <div class="gst-events" data-events="posparto" tabindex="0" aria-label="Clases virtuales de posparto programadas"></div>
-              <div class="gst-before" data-before="posparto"></div>
+              <div class="gst-agenda" data-agenda="posparto" aria-label="Clases virtuales de posparto programadas"></div>
             </div>
 
             <div class="gst-resources">
@@ -216,6 +176,34 @@
           </div>
         </div>
 
+        <!-- Panel 1 · Red de urgencias -->
+        <div role="tabpanel" id="gst-panel-urgencias" aria-labelledby="gst-tab-urgencias" class="gst-panel" hidden>
+          <div class="gst-panel__head">
+            <h3 class="gst-h4">Red de urgencias materno perinatal</h3>
+            <p class="gst-lead-sm">Encuentra información y programas para cuidar de ti y de tu bebé.</p>
+          </div>
+          <div class="gst-cards gst-cards--3">
+            <article class="gst-card">
+              <i class="icon icon-first-aid icon-32 gst-card__icon" aria-hidden="true"></i>
+              <h4 class="gst-card__title">Red de urgencias nacional</h4>
+              <p class="gst-card__text">Consulta nuestra cartilla y conoce los servicios de urgencias disponibles.</p>
+              <a class="gst-link" href="#">Descargar PDF <i class="icon icon-download-simple icon-24" aria-hidden="true"></i></a>
+            </article>
+            <article class="gst-card">
+              <i class="icon icon-first-aid-kit icon-32 gst-card__icon" aria-hidden="true"></i>
+              <h4 class="gst-card__title">Red de urgencias en Bogotá</h4>
+              <p class="gst-card__text">Consulta la red de atención de urgencias en Bogotá.</p>
+              <a class="gst-link" href="#">Consultar red <i class="icon icon-arrow-right icon-24" aria-hidden="true"></i></a>
+            </article>
+            <article class="gst-card">
+              <i class="icon icon-users icon-32 gst-card__icon" aria-hidden="true"></i>
+              <h4 class="gst-card__title">Acompañamiento después de urgencias</h4>
+              <p class="gst-card__text">Si asististe al servicio de urgencias, registra tus datos para brindarte acompañamiento.</p>
+              <a class="gst-link" href="#">Completar formulario <i class="icon icon-arrow-right icon-24" aria-hidden="true"></i></a>
+            </article>
+          </div>
+        </div>
+
         <!-- Panel 3 · Ruta IVE -->
         <div role="tabpanel" id="gst-panel-ive" aria-labelledby="gst-tab-ive" class="gst-panel" hidden>
           <div class="gst-banner gst-banner--ive">
@@ -223,38 +211,44 @@
               <h3 class="gst-h3">Ruta para la interrupción voluntaria del embarazo (IVE)</h3>
               <p class="gst-lead">Conoce nuestra ruta de atención y recibe orientación y acompañamiento para tomar decisiones informadas.</p>
               <div class="gst-hero__cta"><a class="mp-btn mp-btn--primario" href="#">Solicitar información</a></div>
-              <article class="gst-card gst-card--row">
-                <i class="icon icon-heart icon-32 gst-card__icon" aria-hidden="true"></i>
-                <div>
-                  <h4 class="gst-card__title">Derechos sexuales y reproductivos</h4>
-                  <p class="gst-card__text">Conoce tus derechos y accede a información para tomar decisiones informadas.</p>
-                </div>
-                <a class="gst-link" href="#">Acceder</a>
-              </article>
             </div>
             <div class="gst-banner__media">
               <img src="assets/banner-ive.png" alt="Profesional de la salud de Compensar que acompaña la ruta IVE: médico general y enfermera obstetra." width="700" height="381" loading="lazy">
               <button type="button" class="gst-play" aria-label="Reproducir video de la ruta IVE"><i class="icon icon-play-circle icon-48" aria-hidden="true"></i></button>
             </div>
           </div>
-          <div class="mp-alert mp-alert--warning gst-alert" role="note">
-            <i class="icon icon-info icon-24 mp-alert__icon" aria-hidden="true"></i>
-            <div class="mp-alert__content"><p class="mp-alert__body">En Colombia, la interrupción voluntaria del embarazo está despenalizada hasta la semana 24 de gestación, según la Sentencia C-055 de 2022. Después de este plazo, aplica en las tres causales establecidas en la Sentencia C-355 de 2006.</p></div>
+          <div class="gst-ive-row">
+            <article class="gst-card gst-card--row">
+              <i class="icon icon-heart-straight-break icon-32 gst-card__icon" aria-hidden="true"></i>
+              <div>
+                <h4 class="gst-card__title">Derechos sexuales y reproductivos</h4>
+                <p class="gst-card__text">Conoce tus derechos y accede a información para tomar decisiones informadas.</p>
+              </div>
+              <a class="gst-link" href="#">Acceder</a>
+            </article>
+            <div class="mp-alert mp-alert--warning gst-alert" role="note">
+              <i class="icon icon-info icon-24 mp-alert__icon" aria-hidden="true"></i>
+              <div class="mp-alert__content"><p class="mp-alert__body">En Colombia, la interrupción voluntaria del embarazo está despenalizada hasta la semana 24 de gestación, según la Sentencia C-055 de 2022. Después de este plazo, aplica en las tres causales establecidas en la Sentencia C-355 de 2006.</p></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══ Recursos educativos ════════════════════════════════ -->
+    <!-- ══ Cuidados en cada etapa ═════════════════════════════ -->
     <section class="gst-recursos" aria-labelledby="gst-recursos-title">
       <div class="container">
         <div class="gst-recursos__grid">
-          <img class="gst-recursos__foto" src="assets/recursos-foto.png" alt="Madre sonriendo con su recién nacido en brazos" width="342" height="424" loading="lazy">
+          <img class="gst-recursos__foto" src="assets/recursos-foto.png" alt="Madre sonriendo con su recién nacido en brazos" width="342" height="513" loading="lazy">
           <div>
-            <h2 class="gst-h2" id="gst-recursos-title">Recomendaciones para esta nueva etapa</h2>
-            <p class="gst-lead gst-lead--tight">Documentos y videos para cuidarte antes y después del parto.</p>
-            <div class="gst-groups">
-              <div class="gst-group">
+            <h2 class="gst-h2" id="gst-recursos-title">Cuidados en cada etapa</h2>
+            <p class="gst-lead gst-lead--tight">Encuentra recomendaciones y recursos para cuidarte antes y después del parto.</p>
+            <div class="mp-tabs gst-etapa__tabs" role="tablist" data-mp-tabs-responsive="off" data-gst-dd aria-label="Etapa">
+              <button type="button" class="mp-tab is-active" role="tab" id="gst-etapa-tab-antes" aria-selected="true" aria-controls="gst-etapa-antes">Antes del parto</button>
+              <button type="button" class="mp-tab" role="tab" id="gst-etapa-tab-lactancia" aria-selected="false" aria-controls="gst-etapa-lactancia" tabindex="-1">Lactancia y alimentación</button>
+              <button type="button" class="mp-tab" role="tab" id="gst-etapa-tab-despues" aria-selected="false" aria-controls="gst-etapa-despues" tabindex="-1">Después del parto</button>
+            </div>
+              <div role="tabpanel" id="gst-etapa-antes" aria-labelledby="gst-etapa-tab-antes" class="gst-etapa__panel">
                 <h3 class="gst-group__title">Antes del parto</h3>
                 <ul class="gst-list">
                   <li><a href="#"><span>Prepárate para ser mamá</span><i class="icon icon-arrow-up-right icon-24" aria-hidden="true"></i></a></li>
@@ -263,7 +257,7 @@
                   <li><a href="#"><span>Ruta de atención materno perinatal</span><small>Video</small><i class="icon icon-monitor-play icon-24" aria-hidden="true"></i></a></li>
                 </ul>
               </div>
-              <div class="gst-group">
+              <div role="tabpanel" id="gst-etapa-lactancia" aria-labelledby="gst-etapa-tab-lactancia" class="gst-etapa__panel" hidden>
                 <h3 class="gst-group__title">Lactancia y alimentación</h3>
                 <ul class="gst-list">
                   <li><a href="#"><span>Lactancia materna</span><i class="icon icon-arrow-up-right icon-24" aria-hidden="true"></i></a></li>
@@ -271,25 +265,23 @@
                   <li><a href="#"><span>Tips de salud para mamá</span><i class="icon icon-arrow-up-right icon-24" aria-hidden="true"></i></a></li>
                 </ul>
               </div>
-              <div class="gst-group">
+              <div role="tabpanel" id="gst-etapa-despues" aria-labelledby="gst-etapa-tab-despues" class="gst-etapa__panel" hidden>
                 <h3 class="gst-group__title">Después del parto</h3>
                 <ul class="gst-list">
                   <li><a href="#"><span>Periodo posparto</span><i class="icon icon-arrow-up-right icon-24" aria-hidden="true"></i></a></li>
                   <li><a href="#"><span>Protégete de las enfermedades respiratorias</span><i class="icon icon-arrow-up-right icon-24" aria-hidden="true"></i></a></li>
                 </ul>
               </div>
-            </div>
           </div>
         </div>
       </div>
     </section>
-
     <!-- ══ Programas de promoción ═════════════════════════════ -->
     <section class="gst-programas" aria-labelledby="gst-programas-title">
       <div class="container">
         <div class="gst-programas__head">
-          <h2 class="gst-h2" id="gst-programas-title">Acompañamiento durante el embarazo y posparto</h2>
-          <p class="gst-lead">Estamos contigo en cada etapa, brindándote orientación y atención para cuidar de ti y de tu bebé.</p>
+          <h2 class="gst-h2" id="gst-programas-title">Estamos contigo en cada etapa</h2>
+          <p class="gst-lead">Conoce nuestros servicios de acompañamiento durante el embarazo y después del parto.</p>
         </div>
         <div class="gst-cards gst-cards--3 gst-cards--flat">
           <article class="gst-card gst-card--flat">
@@ -317,37 +309,36 @@
     <!-- ══ Citas ══════════════════════════════════════════════ -->
     <section class="gst-citas" aria-labelledby="gst-citas-title">
       <div class="container">
-        <div class="gst-citas__grid">
-          <div>
-            <h2 class="gst-h2" id="gst-citas-title">Citas</h2>
-            <ul class="gst-list gst-list--plain">
-              <li><span>Controles del embarazo</span></li>
-              <li><span>Control post parto</span></li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="gst-h4">Canales para pedir tus citas:</h3>
-            <ul class="gst-list gst-list--plain">
-              <li><a class="gst-ulink" href="#">Transacciones Salud</a></li>
-              <li><span>Lina asistente virtual por WhatsApp +57 601 4441234</span></li>
-              <li><span>Línea de atención: Plan de Beneficios en Salud Bogotá 601 4441234 opción 4 – Nacional 018000 915202 opción 2</span></li>
-              <li><span>Línea de atención: Plan Complementario Bogotá 601 3078088 - Nacional 018000 915202 opción 2</span></li>
-              <li><a class="gst-ulink" href="#">App Compensar Salud</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="gst-h4">Para tener en cuenta</h3>
-            <ul class="gst-list gst-list--plain gst-list--check">
-              <li><i class="icon icon-check-circle icon-20" aria-hidden="true"></i><span>Estos servicios se solicitan directamente sin orden médica</span></li>
-              <li><i class="icon icon-check-circle icon-20" aria-hidden="true"></i><span>No tiene ningún costo</span></li>
-              <li><i class="icon icon-check-circle icon-20" aria-hidden="true"></i><span>Debes acudir a la cita en la fecha y hora indicadas presentando tu documento de identidad</span></li>
-              <li><i class="icon icon-check-circle icon-20" aria-hidden="true"></i><span>Si por alguna razón no puedes asistir, recuerda reagendarla por los canales que tenemos dispuesto para ti.</span></li>
-            </ul>
-          </div>
+        <h2 class="gst-h2" id="gst-citas-title">Citas</h2>
+        <p class="gst-lead gst-citas__lead">Pide tus controles del embarazo y posparto por el canal que prefieras.</p>
+        <div class="gst-cards gst-cards--4">
+          <article class="gst-card gst-card--cita">
+            <span class="gst-card__badge" aria-hidden="true"><i class="icon icon-desktop icon-24"></i></span>
+            <h3 class="gst-card__title">Transacciones Salud</h3>
+            <p class="gst-card__text">Pide tu cita en línea.</p>
+            <a class="gst-link" href="#">Ir a transacciones <i class="icon icon-arrow-right icon-24" aria-hidden="true"></i></a>
+          </article>
+          <article class="gst-card gst-card--cita">
+            <span class="gst-card__badge" aria-hidden="true"><i class="icon icon-whatsapp-logo icon-24"></i></span>
+            <h3 class="gst-card__title">WhatsApp</h3>
+            <p class="gst-card__text">Lina, asistente virtual<br>+57 601 4441234</p>
+            <a class="gst-link" href="#">Escribir a Lina <i class="icon icon-arrow-right icon-24" aria-hidden="true"></i></a>
+          </article>
+          <article class="gst-card gst-card--cita">
+            <span class="gst-card__badge" aria-hidden="true"><i class="icon icon-phone-call icon-24"></i></span>
+            <h3 class="gst-card__title">Líneas de atención</h3>
+            <p class="gst-card__text">Plan de Beneficios en Salud<br>Bogotá 601 4441234, opción 4<br>Nacional 018000 915202, opción 2</p><p class="gst-card__text">Plan Complementario<br>Bogotá 601 3078088<br>Nacional 018000 915202, opción 2</p>
+                      </article>
+          <article class="gst-card gst-card--cita">
+            <span class="gst-card__badge" aria-hidden="true"><i class="icon icon-device-mobile icon-24"></i></span>
+            <h3 class="gst-card__title">App Compensar Salud</h3>
+            <p class="gst-card__text">Pide tu cita desde el celular.</p>
+            <a class="gst-link" href="#">Abrir la app <i class="icon icon-arrow-right icon-24" aria-hidden="true"></i></a>
+          </article>
         </div>
+        <p class="gst-citas__note">Para tener en cuenta: estos servicios no tienen costo y se solicitan directamente, sin orden médica. Acude en la fecha y hora indicadas con tu documento de identidad. Si no puedes asistir, reagenda tu cita por los canales que tenemos dispuestos para ti.</p>
       </div>
     </section>
-
     <!-- ══ Footer ═════════════════════════════════════════════ -->
     <footer class="home-footer gst-footer">
       <div class="container">
@@ -497,6 +488,15 @@
     </div>
   </div>
 
+  <!-- ══ Modal · Seleccione una fecha (calendario en móvil) ═══ -->
+  <div class="gst-modal" id="gst-modal-cal" role="dialog" aria-modal="true" aria-labelledby="gst-cal-title" hidden>
+    <div class="gst-modal__backdrop" data-gst-close></div>
+    <div class="gst-modal__dialog gst-modal__dialog--cal">
+      <button type="button" class="gst-modal__x" data-gst-close aria-label="Cerrar"><i class="icon icon-x icon-24" aria-hidden="true"></i></button>
+      <h2 class="gst-modal__title gst-modal__title--left" id="gst-cal-title" tabindex="-1">Seleccione una fecha</h2>
+      <div class="gst-calmodal" id="gst-cal-body"></div>
+    </div>
+  </div>
   <!-- ══ Modal de confirmación ════════════════════════════════ -->
   <div class="gst-modal" id="gst-modal-ok" role="dialog" aria-modal="true" aria-labelledby="gst-ok-title" hidden>
     <div class="gst-modal__backdrop" data-gst-close></div>
@@ -518,6 +518,7 @@
   </div>
 
   <script src="../../shared/vendor/mp-tabs.js"></script>
+  <script src="../../shared/vendor/mp-dropdown.js"></script>
   <script src="../shared/nav-data.js"></script>
   <script src="../shared/nav-shell.js"></script>
   <script src="../shared/nav-flyout.js"></script>

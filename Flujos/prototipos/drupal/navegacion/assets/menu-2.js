@@ -137,11 +137,54 @@
     render('back');
   }
 
+  // ── Modo acordeón (DS .mp-accordion): se expande en el mismo panel ──
+  function accLevel(nodes, depth) {
+    return nodes.map(function (node) {
+      var indent = 24 + depth * 24;
+      if (!hasChildren(node)) {
+        return '<div class="mp-accordion__item mp-accordion__item--link">' +
+          '<a class="mp-accordion__trigger mp-accordion__trigger--link" href="' + esc(node.href || '#') + '" style="padding-left:' + indent + 'px">' +
+          '<span class="mp-accordion__title">' + esc(node.label) + '</span></a></div>';
+      }
+      var tid = 'acc-trigger-' + node.id, pid = 'acc-panel-' + node.id;
+      return '<div class="mp-accordion__item">' +
+        '<button class="mp-accordion__trigger" type="button" id="' + tid + '" aria-expanded="false" aria-controls="' + pid + '" style="padding-left:' + indent + 'px">' +
+        '<span class="mp-accordion__title">' + esc(node.label) + '</span>' +
+        '<i class="mp-accordion__icon icon icon-caret-down icon-20" aria-hidden="true"></i></button>' +
+        '<div class="mp-accordion__panel" id="' + pid + '" role="region" aria-labelledby="' + tid + '">' +
+        '<div class="mp-accordion__content mp-accordion__content--nav"><div class="mp-accordion mp-accordion--nested">' +
+        accLevel(node.children, depth + 1) + '</div></div></div></div>';
+    }).join('');
+  }
+  function initAccordion(body) {
+    var nodes = NAV_TREE.filter(function (node) { return node.id !== 'inicio'; });
+    body.innerHTML = '<div class="mp-accordion mp-accordion--flush proto-nav-accordion">' + accLevel(nodes, 0) + '</div>';
+    body.addEventListener('click', function (event) {
+      var trigger = event.target.closest('.mp-accordion__trigger');
+      if (!trigger || trigger.classList.contains('mp-accordion__trigger--link')) return;
+      var item = trigger.closest('.mp-accordion__item'), abierto = item.classList.contains('is-open');
+      Array.prototype.forEach.call(item.parentElement.children, function (sib) {
+        if (sib === item) return;
+        sib.classList.remove('is-open');
+        var t = sib.querySelector(':scope > .mp-accordion__trigger');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+      item.classList.toggle('is-open', !abierto);
+      trigger.setAttribute('aria-expanded', String(!abierto));
+    });
+    document.addEventListener('navshell:close', function () {
+      body.querySelectorAll('.mp-accordion__item.is-open').forEach(function (i) { i.classList.remove('is-open'); });
+      body.querySelectorAll('.mp-accordion__trigger[aria-expanded="true"]').forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+    });
+  }
   function init() {
     body = document.getElementById('nav-sidebar-body');
     titleEl = document.getElementById('nav-sidebar-title');
     backEl = document.getElementById('nav-sidebar-back');
     if (!body || typeof NAV_TREE === 'undefined') return;
+    // Modo acordeón (opt-in con <body data-nav-mode="accordion">): los
+    // desplegables se abren en el mismo panel, como .mp-accordion del DS.
+    if (document.body.getAttribute('data-nav-mode') === 'accordion') return initAccordion(body);
 
     resetStack();
     render('forward');
