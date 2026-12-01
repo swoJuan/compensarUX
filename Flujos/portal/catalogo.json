@@ -215,8 +215,13 @@
       "plataforma": "drupal",
       "ruta": "drupal/gestantes/",
       "entrada": "index.html",
+      "incluir": [
+        "drupal/gestantes/**",
+        "drupal/shared/**",
+        "drupal/navegacion/assets/menu-2.js"
+      ],
       "version": "0.1.0",
-      "estado": "construccion",
+      "estado": "validacion-ux",
       "figma": "https://www.figma.com/design/UnZnt99aWWFcQTmGxWDDEU/Compensar-Fase-2?node-id=16626-58734&m=dev",
       "hu": [],
       "publicar": true
