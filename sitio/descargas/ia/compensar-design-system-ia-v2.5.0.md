@@ -6386,6 +6386,8 @@ Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Co
 ### Flujos publicados
 
 - Navegación del portal
+- Gestantes (landing)
+- Navegación del portal (menú doble)
 
 ---
 
