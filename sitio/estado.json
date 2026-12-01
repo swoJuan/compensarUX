@@ -1,14 +1,14 @@
 {
-  "generado": "2026-12-01T14:50:20.366Z",
+  "generado": "2026-12-01T14:51:46.571Z",
   "repositorio": {
     "unico": true,
     "nombre": "compensarUX",
     "rama": "main",
     "remoto": "https://github.com/swoJuan/compensarUX.git",
     "version": "v2.5.0",
-    "commits": 61,
-    "commitsSinSubir": 4,
-    "pendientes": 24,
+    "commits": 64,
+    "commitsSinSubir": 7,
+    "pendientes": 6,
     "carpetas": [
       {
         "id": "designSystem",
@@ -33,8 +33,8 @@
         "nombre": "Portal UX",
         "rol": "Centralizador: reúne el sistema de diseño y los prototipos, controla qué versión se publica y genera el sitio. No contiene diseño ni flujos.",
         "carpeta": "Flujos/portal",
-        "commit": "eb700f4",
-        "fecha": "2026-12-01T09:49:51-05:00",
+        "commit": "e773ac9",
+        "fecha": "2026-12-01T09:51:40-05:00",
         "pendientes": 1
       }
     ]
@@ -81,7 +81,7 @@
     ],
     "version": null,
     "versionPrototipos": "v2.4.0",
-    "verificado": "2026-12-01T14:50:20.366Z",
+    "verificado": "2026-12-01T14:51:46.571Z",
     "comando": "npm run ds:sincronizar"
   },
   "componentes": {

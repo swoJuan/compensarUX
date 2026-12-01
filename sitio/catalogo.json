@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-01T14:50:20.366Z",
+  "generado": "2026-12-01T14:51:46.571Z",
   "fuentes": {
     "designSystem": {
       "id": "designSystem",
@@ -15,7 +15,7 @@
       "fecha": "2026-11-25T14:11:41-05:00",
       "cambiosSinCommit": false,
       "pendientesSinPublicar": 0,
-      "commitsSinSubir": 4,
+      "commitsSinSubir": 7,
       "cambios": [
         {
           "commit": "8a4b4cb",
@@ -392,7 +392,7 @@
       "fecha": "2026-12-01T09:49:51-05:00",
       "cambiosSinCommit": false,
       "pendientesSinPublicar": 0,
-      "commitsSinSubir": 4,
+      "commitsSinSubir": 7,
       "cambios": [
         {
           "commit": "eb700f4",
@@ -2256,7 +2256,7 @@
       "descripcion": "Landing de Gestantes: rutas de atención, programación de clases con inscripción por clase en drawer (formulario) y modal de confirmación, recomendaciones y citas.",
       "plataforma": "drupal",
       "version": "0.1.0",
-      "estado": "construccion",
+      "estado": "validacion-ux",
       "figma": "https://www.figma.com/design/UnZnt99aWWFcQTmGxWDDEU/Compensar-Fase-2?node-id=16626-58734&m=dev",
       "hu": [],
       "categorias": [],
@@ -2270,7 +2270,7 @@
       "url": "p/drupal/gestantes/index.html",
       "descarga": {
         "archivo": "drupal-gestantes-v0.1.0.zip",
-        "bytes": 3107379,
+        "bytes": 3110677,
         "url": "descargas/flujos/drupal-gestantes-v0.1.0.zip"
       },
       "consumo": {
@@ -2279,7 +2279,55 @@
         "ds": [],
         "plataforma": []
       },
-      "versiones": [],
+      "versiones": [
+        {
+          "salidas": [
+            {
+              "ruta": "drupal/navegacion/menu-2.html",
+              "destino": "vigente"
+            },
+            {
+              "ruta": "drupal/navegacion/menu-3.html",
+              "destino": "vigente"
+            }
+          ],
+          "version": "0.1.0",
+          "publicadaEl": "2026-12-01T14:51:24.643Z",
+          "commit": "65443ba",
+          "commitCompleto": "65443bad173852b240aad053cf08d18e2c634ada",
+          "commitEnlace": {
+            "subido": false,
+            "url": null
+          },
+          "mensajeCommit": "chore(sitio): regenerar portal con menú doble en revisión UX v0.1.0",
+          "fechaCommit": "2026-12-01T09:50:29-05:00",
+          "artefacto": "Flujos/versiones/drupal-gestantes/v0.1.0",
+          "pantallas": [
+            {
+              "ruta": "drupal/gestantes/index.html",
+              "huella": "8a9737b832c9"
+            }
+          ],
+          "notas": "Primera versión navegable de la landing de Gestantes (Drupal) para revisión UX. Rutas de atención (Ruta del embarazo seguro primero), calendario con clases por modalidad y popup de fecha en móvil, inscripción en drawer con confirmación, Cuidados en cada etapa con tabs, Estamos contigo, Citas, menú móvil en acordeón a pantalla completa y tabs como dropdown del DS en móvil.",
+          "estadoUX": {
+            "estado": "validacion-ux",
+            "aprobacionUX": null
+          },
+          "ds": {
+            "tag": "v2.4.0",
+            "commit": "27767a7",
+            "fecha": "2026-11-11T21:29:14+00:00"
+          },
+          "paquetesCdn": {},
+          "recursos": {
+            "hash": "af0d4d22aa5a",
+            "archivos": 25
+          },
+          "url": "versiones/drupal-gestantes/v0.1.0/drupal/gestantes/index.html",
+          "vigente": true,
+          "cambiosSinVersion": 0
+        }
+      ],
       "pantallas": [],
       "pantallasDetectadas": [
         "drupal/gestantes/index.html"
@@ -2287,6 +2335,22 @@
       "relaciones": [],
       "commits": {
         "propios": [
+          {
+            "hash": "eb700f4e90071b840bc12551e37cdaa826f9ae42",
+            "corto": "eb700f4",
+            "autor": "swoJuan",
+            "fecha": "2026-12-01T09:49:51-05:00",
+            "mensaje": "feat(drupal): menú doble de Servicios de salud en revisión UX (grupos con enlaces al mismo nivel)",
+            "alcance": "propio",
+            "archivos": [
+              "drupal/shared/nav-megamenu-data.js",
+              "drupal/shared/nav-megamenu.css",
+              "drupal/shared/nav-megamenu.js"
+            ],
+            "totalArchivos": 3,
+            "subido": false,
+            "url": null
+          },
           {
             "hash": "cfd78fd2a5ef971e44d9265abb53283c365de79a",
             "corto": "cfd78fd",
@@ -2298,9 +2362,10 @@
               "drupal/gestantes/assets/gestantes.css",
               "drupal/gestantes/assets/gestantes.js",
               "drupal/gestantes/assets/recursos-foto.png",
-              "drupal/gestantes/index.html"
+              "drupal/gestantes/index.html",
+              "drupal/navegacion/assets/menu-2.js"
             ],
-            "totalArchivos": 4,
+            "totalArchivos": 5,
             "subido": false,
             "url": null
           },
@@ -2325,6 +2390,58 @@
             "totalArchivos": 9,
             "subido": false,
             "url": null
+          },
+          {
+            "hash": "63bd56e4bd8be6325e0040291a2972fd70f3ef10",
+            "corto": "63bd56e",
+            "autor": "swoJuan",
+            "fecha": "2026-11-13T17:50:15-05:00",
+            "mensaje": "feat(ds): paquetes CSS/JS versionados y página Instalar en el portal",
+            "alcance": "propio",
+            "archivos": [
+              "drupal/shared/version.json"
+            ],
+            "totalArchivos": 1,
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/63bd56e4bd8be6325e0040291a2972fd70f3ef10"
+          },
+          {
+            "hash": "d983b20d9d03c1fc43914056146c29521efccede",
+            "corto": "d983b20",
+            "autor": "swoJuan",
+            "fecha": "2026-11-13T10:18:37-05:00",
+            "mensaje": "Portal UX: estados, HU y Figma por flujo; Inicio ZT Fase 2 y menú Drupal",
+            "alcance": "propio",
+            "archivos": [
+              "drupal/navegacion/assets/menu-2.js",
+              "drupal/shared/nav-data.js",
+              "drupal/shared/nav-prototype.css",
+              "drupal/shared/nav-shell.js"
+            ],
+            "totalArchivos": 4,
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/d983b20d9d03c1fc43914056146c29521efccede"
+          },
+          {
+            "hash": "d4cefd313152dea41aa4bd5bda2731d7eac5a920",
+            "corto": "d4cefd3",
+            "autor": "swoJuan",
+            "fecha": "2026-11-12T12:28:42-05:00",
+            "mensaje": "Commit inicial",
+            "alcance": "propio",
+            "archivos": [
+              "drupal/navegacion/assets/menu-2.js",
+              "drupal/shared/drupal.css",
+              "drupal/shared/drupal.js",
+              "drupal/shared/header/.gitkeep",
+              "drupal/shared/nav-data.js",
+              "drupal/shared/nav-flyout.js",
+              "drupal/shared/nav-prototype.css",
+              "drupal/shared/nav-shell.js"
+            ],
+            "totalArchivos": 8,
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/d4cefd313152dea41aa4bd5bda2731d7eac5a920"
           }
         ],
         "transversales": [
@@ -2342,63 +2459,48 @@
             "totalArchivos": 2,
             "subido": true,
             "url": "https://github.com/swoJuan/compensarUX/commit/e01d4d18e00e3c5efe5eeb13ec715b0319dab265"
-          },
-          {
-            "hash": "d983b20d9d03c1fc43914056146c29521efccede",
-            "corto": "d983b20",
-            "autor": "swoJuan",
-            "fecha": "2026-11-13T10:18:37-05:00",
-            "mensaje": "Portal UX: estados, HU y Figma por flujo; Inicio ZT Fase 2 y menú Drupal",
-            "alcance": "transversal",
-            "archivos": [
-              "drupal/shared/nav-data.js",
-              "drupal/shared/nav-prototype.css",
-              "drupal/shared/nav-shell.js"
-            ],
-            "totalArchivos": 3,
-            "subido": true,
-            "url": "https://github.com/swoJuan/compensarUX/commit/d983b20d9d03c1fc43914056146c29521efccede"
-          },
-          {
-            "hash": "d4cefd313152dea41aa4bd5bda2731d7eac5a920",
-            "corto": "d4cefd3",
-            "autor": "swoJuan",
-            "fecha": "2026-11-12T12:28:42-05:00",
-            "mensaje": "Commit inicial",
-            "alcance": "transversal",
-            "archivos": [
-              "drupal/shared/nav-data.js",
-              "drupal/shared/nav-flyout.js",
-              "drupal/shared/nav-prototype.css",
-              "drupal/shared/nav-shell.js",
-              "shared/assets/logo-supervigilado.svg",
-              "shared/assets/logo-vigilado.svg",
-              "shared/assets/logo.svg",
-              "shared/icons/icons.css",
-              "shared/vendor/core.css",
-              "shared/vendor/mp-tabs.js"
-            ],
-            "totalArchivos": 10,
-            "subido": true,
-            "url": "https://github.com/swoJuan/compensarUX/commit/d4cefd313152dea41aa4bd5bda2731d7eac5a920"
           }
         ],
         "recursosCompartidosUsados": 11
       },
       "despliegues": [],
-      "actualizado": "2026-12-01T09:49:38-05:00",
+      "actualizado": "2026-12-01T09:49:51-05:00",
       "cambios": [
+        {
+          "commit": "eb700f4",
+          "fecha": "2026-12-01T09:49:51-05:00",
+          "mensaje": "feat(drupal): menú doble de Servicios de salud en revisión UX (grupos con enlaces al mismo nivel)",
+          "archivos": 3
+        },
         {
           "commit": "cfd78fd",
           "fecha": "2026-12-01T09:49:38-05:00",
           "mensaje": "feat(drupal): actualiza landing Gestantes según Figma",
-          "archivos": 4
+          "archivos": 5
         },
         {
           "commit": "8eaca3a",
           "fecha": "2026-11-27T14:59:53-05:00",
           "mensaje": "feat(drupal): landing Gestantes en construcción",
           "archivos": 9
+        },
+        {
+          "commit": "63bd56e",
+          "fecha": "2026-11-13T17:50:15-05:00",
+          "mensaje": "feat(ds): paquetes CSS/JS versionados y página Instalar en el portal",
+          "archivos": 1
+        },
+        {
+          "commit": "d983b20",
+          "fecha": "2026-11-13T10:18:37-05:00",
+          "mensaje": "Portal UX: estados, HU y Figma por flujo; Inicio ZT Fase 2 y menú Drupal",
+          "archivos": 4
+        },
+        {
+          "commit": "d4cefd3",
+          "fecha": "2026-11-12T12:33:17-05:00",
+          "mensaje": "Commit inicial",
+          "archivos": 8
         }
       ],
       "aprobacionUX": {
