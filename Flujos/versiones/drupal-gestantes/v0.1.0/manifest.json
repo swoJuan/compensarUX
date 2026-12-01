@@ -1,0 +1,46 @@
+{
+  "id": "drupal-gestantes",
+  "version": "0.1.0",
+  "nombre": "Gestantes (landing)",
+  "plataforma": "drupal",
+  "publicadaEl": "2026-12-01T14:51:24.643Z",
+  "aprobacionPublicacion": {
+    "por": "Juan Soto",
+    "fecha": "2026-12-01"
+  },
+  "commit": {
+    "completo": "65443bad173852b240aad053cf08d18e2c634ada",
+    "corto": "65443ba",
+    "fecha": "2026-12-01T09:50:29-05:00",
+    "mensaje": "chore(sitio): regenerar portal con menú doble en revisión UX v0.1.0"
+  },
+  "entrada": "drupal/gestantes/index.html",
+  "notas": "Primera versión navegable de la landing de Gestantes (Drupal) para revisión UX. Rutas de atención (Ruta del embarazo seguro primero), calendario con clases por modalidad y popup de fecha en móvil, inscripción en drawer con confirmación, Cuidados en cada etapa con tabs, Estamos contigo, Citas, menú móvil en acordeón a pantalla completa y tabs como dropdown del DS en móvil.",
+  "estadoUX": {
+    "estado": "validacion-ux",
+    "aprobacionUX": null
+  },
+  "ds": {
+    "tag": "v2.4.0",
+    "commit": "27767a7",
+    "fecha": "2026-11-11T21:29:14+00:00"
+  },
+  "paquetesCdn": {},
+  "recursos": {
+    "hash": "af0d4d22aa5a",
+    "archivos": 25
+  },
+  "enlacesExternos": [],
+  "archivos": {
+    "drupal/gestantes/assets/banner-ive.png": "febcaa68bb5a8c58fcb9b96c7ad7f775796e8c7de4dc56c0d81d61d9dfbadf8c",
+    "drupal/gestantes/assets/banner-ruta.png": "ff5aeda571b7dd7ef97defb1b748d9d2016ae7f172b1efb017296929cabfb665",
+    "drupal/gestantes/assets/gestantes.css": "cdfc459062a547a24d375fd068dcb24723d1b0a56f526aeb6e1a835e623e4f7b",
+    "drupal/gestantes/assets/gestantes.js": "a007d66df6b91894cdbd79b3a3ef8e47ddf26898912a748da2768f3d232ac519",
+    "drupal/gestantes/assets/hero-fondo.jpg": "9c377c53eabb32a9b1e011574797c0bd71619006842401aadbae90bbe01c0eda",
+    "drupal/gestantes/assets/hero-mujer.png": "5410a5b4d1f87988b86702d75c04d1bca153f760711878bf054b9cf6aeed03ed",
+    "drupal/gestantes/assets/recursos-foto.png": "c42ef3ff22b2ac72f609812d8f3622bcf481d2d93edc80228f88a82b47119646",
+    "drupal/gestantes/favicon.ico": "5193e66c8ba1e60c31bf4485378deb80ac0317a6498c247d1d8011a3febb861f",
+    "drupal/gestantes/index.html": "8a9737b832c9d55846556ab698b44d2102c547c61b3239e2a44fb537c734a59f",
+    "drupal/navegacion/assets/menu-2.js": "dcf81bcd6bb39520c1374a55886aa05a0ad2b78984e03c718b747a2ba5f9383c"
+  }
+}
