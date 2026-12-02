@@ -3,12 +3,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import {kiroSkillsDir,cfg as skillsCfg} from './lib-skills-kiro.mjs';
+import {enrutar} from './enrutar-ux.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../');
 const read=(p)=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 let failures=0;
 function test(label,fn){try{fn();console.log('OK',label);}catch(e){failures++;console.error('ERROR',label,':',e.message);}}
 const m=read('IA-Central/agentes/manifest.json');
-test('11 agentes únicos',()=>{if(m.length!==11 || new Set(m.map(x=>x.slug)).size!==11)throw Error('Requiere exactamente 11 agentes diferentes');});
+test('12 agentes únicos',()=>{if(m.length!==12 || new Set(m.map(x=>x.slug)).size!==12)throw Error('Requiere exactamente 12 agentes diferentes');if(m.filter(a=>a.principal).length!==1||!m.find(a=>a.principal&&a.slug==='compensar-orquestador'))throw Error('compensar-orquestador debe ser el único coordinador');});
 for(const a of m){test('Fuente '+a.slug,()=>{const f=path.join(root,'IA-Central/agentes',a.slug+'.md');if(!fs.existsSync(f)||fs.statSync(f).size<100)throw Error('inexistente o vacía');});}
 const reg=read('IA-Central/seguimiento/registro.json');
 test('Registro central',()=>{for(const k of ['flujos','componentes','decisiones','pendientes','entregas','eventos'])if(!Array.isArray(reg[k]))throw Error(k+' no es lista');if(!reg.schemaVersion)throw Error('sin schemaVersion');});
@@ -84,7 +88,108 @@ test('Restricciones Playwright MCP (solo agentes autorizados)',()=>{
   if(tools.some(t=>pw.bloqueadas.some(b=>t===pre+b)))throw Error(a.slug+' tiene una herramienta Playwright bloqueada');
   const k=read('.kiro/agents/'+a.slug+'.json');
   if(!pw.kiro.servidor&&k.tools.some(t=>/playwright/i.test(t)))throw Error(a.slug+' (Kiro) recibe Playwright sin servidor configurado');
+  const pwOk=!!(pw.kiro.servidor&&pw.kiro.autorizado===true);
+  if(!pwOk&&(k.tools.some(t=>/playwright/i.test(t))||k.mcpServers))throw Error(a.slug+' (Kiro) recibe Playwright pendiente de autorización');
+  if(pwOk){
+   const kp=k.tools.filter(t=>t.startsWith('@'+pw.kiro.servidor+'/'));
+   if(a.permisos.playwright!==true){if(kp.length||(k.mcpServers&&k.mcpServers[pw.kiro.servidor]))throw Error(a.slug+' (Kiro) tiene Playwright sin permisos.playwright');}
+   else{const falta=[...pw.lectura,...pw.con_aprobacion].filter(t=>!kp.includes('@'+pw.kiro.servidor+'/'+t));if(falta.length)throw Error(a.slug+' (Kiro) sin '+falta.join(', '));
+    if(kp.some(t=>pw.bloqueadas.some(b=>t.endsWith('/'+b))))throw Error(a.slug+' (Kiro) tiene herramienta Playwright bloqueada');
+    const srv=k.mcpServers&&k.mcpServers[pw.kiro.servidor];if(!srv||srv.command!==pw.kiro.comando||JSON.stringify(srv.args)!==JSON.stringify(pw.kiro.args))throw Error(a.slug+' (Kiro) sin servidor Playwright declarado en su perfil');
+    if(!k.permissions.rules.some(r=>r.capability==='mcp'&&r.effect==='ask'&&r.match.includes(pw.kiro.servidor+'/browser_evaluate')))throw Error(a.slug+' (Kiro) browser_evaluate sin ask');}
+  }
  }
+});
+test('Kiro: solo skills corporativas OneClickUX (externas no autorizadas excluidas)',()=>{
+ const ext=skillsCfg();if(ext.autorizado===true)throw Error('skills-kiro.json autorizado=true requiere decisión registrada; revisar validador');
+ const ruta=read('IA-Central/agentes/ux-enrutamiento.json');
+ const instaladas=fs.existsSync(kiroSkillsDir)?fs.readdirSync(kiroSkillsDir):null;
+ const restringidas=n=>!n.startsWith('oneclick-ux-');
+ for(const a of m){const k=read('.kiro/agents/'+a.slug+'.json');
+  const glob=k.resources.filter(r=>r.startsWith('skill://~/'));
+  for(const r of glob){const n=r.split('/').slice(-2,-1)[0];
+   if(restringidas(n))throw Error(a.slug+' (Kiro) carga la skill no autorizada '+n);
+   if(instaladas&&!instaladas.includes(n))throw Error(a.slug+' (Kiro): '+n+' no está instalada');}
+  const esperado=a.slug==='compensar-orquestador'?[]:[...new Set(ruta.disciplinas.filter(d=>d.agente===a.slug).flatMap(d=>[...d.kiro.principales,...d.kiro.complementarias]))].sort();
+  if(JSON.stringify(glob)!==JSON.stringify(esperado.map(n=>'skill://~/.kiro/skills/'+n+'/SKILL.md')))throw Error(a.slug+' (Kiro): skills distintas de la matriz UX');
+  if(k.tools.some(t=>/skill/i.test(t)))throw Error(a.slug+' (Kiro) no debe recibir herramientas de habilidades Claude');
+  if(!k.resources.includes('file://IA-Central/contexto/ONECLICKUX-KIRO.md'))throw Error(a.slug+' (Kiro) sin ONECLICKUX-KIRO.md');}
+ if(!instaladas)console.warn('AVISO no se encontró ~/.kiro/skills; no se comprobó la instalación de OneClickUX');
+});
+test('Matriz UX: disciplinas, skills y workflows reales, agentes existentes',()=>{
+ const ruta=read('IA-Central/agentes/ux-enrutamiento.json');const slugs=new Set(m.map(a=>a.slug));
+ if(ruta.disciplinas.length!==23||new Set(ruta.disciplinas.map(d=>d.id)).size!==23)throw Error('se esperan 23 disciplinas únicas (22 solicitadas; Handoff y DesignOps separados)');
+ const bloq=Object.keys(ruta.bloqueadas_kiro||{});for(const b of ['oneclick-ux-research','oneclick-ux-discovery','oneclick-ux-modeling'])if(!bloq.includes(b))throw Error(b+' debe figurar en bloqueadas_kiro');
+ for(const d of ruta.disciplinas)for(const n of [...d.kiro.principales,...d.kiro.complementarias])if(bloq.includes(n))throw Error(d.id+' asigna la skill bloqueada '+n);
+ for(const a of m)for(const r of read('.kiro/agents/'+a.slug+'.json').resources)if(bloq.some(b=>r.includes('/'+b+'/')))throw Error(a.slug+' (Kiro) carga skill bloqueada');
+ const dueno=(id)=>ruta.disciplinas.find(d=>d.id===id).agente;
+ for(const id of ['investigacion','entrevistas-encuestas','benchmarking','pruebas-usabilidad','maze','sintesis','metricas'])if(dueno(id)!=='compensar-ux-research')throw Error(id+' debe ser de compensar-ux-research');
+ {const pr=ruta.disciplinas.find(d=>d.id==='presentacion');if(pr.agente!=='compensar-ux-ui'||pr.apoyo[0]!=='compensar-ux-research'||!/evidencia y los hallazgos/.test(pr.metodologia))throw Error('presentación: evidencia de compensar-ux-research y narrativa de compensar-ux-ui');}
+ if(dueno('designops')!=='compensar-conocimiento'||!ruta.disciplinas.find(d=>d.id==='designops').apoyo.includes('compensar-entregas'))throw Error('DesignOps: compensar-conocimiento con compensar-entregas');
+ const wfFile=path.join(os.homedir(),'.kiro/steering/oneclick-ux-design-workflows.md');
+ const wfs=fs.existsSync(wfFile)?new Set((fs.readFileSync(wfFile,'utf8').match(/^### (WF-\d+)/gm)||[]).map(x=>x.slice(4))):null;
+ const instaladas=fs.existsSync(kiroSkillsDir)?new Set(fs.readdirSync(kiroSkillsDir)):null;
+ for(const d of ruta.disciplinas){
+  for(const k of ['nombre','metodologia','agente','informacion','entregables','calidad','aprobaciones','limitaciones','ejemplos','senales','fuertes','claude'])if(d[k]===undefined)throw Error(d.id+' sin '+k);
+  if(!d.kiro.principales.length)throw Error(d.id+' sin skills principales');
+  for(const ag of [d.agente,...d.apoyo])if(!slugs.has(ag))throw Error(d.id+': agente inexistente '+ag);
+  for(const n of [...d.kiro.principales,...d.kiro.complementarias]){if(!n.startsWith('oneclick-ux-'))throw Error(d.id+': '+n+' no es corporativa');if(instaladas&&!instaladas.has(n))throw Error(d.id+': skill inexistente '+n);}
+  for(const w of d.kiro.workflows)if(wfs&&!wfs.has(w))throw Error(d.id+': workflow inexistente '+w);
+  for(const e of d.ejemplos){const r=enrutar(e,ruta);if(!r.length||r[0].id!==d.id)throw Error('ejemplo de '+d.id+' enruta a '+(r[0]?r[0].id:'nada')+': '+e);}
+ }
+ if(ruta.escenarios.length<10)throw Error('faltan escenarios');
+ for(const e of ruta.escenarios){const r=enrutar(e.solicitud,ruta);if(!r.length||r[0].id!==e.esperado)throw Error('escenario «'+e.solicitud+'» → '+(r[0]?r[0].id:'nada')+' (esperado '+e.esperado+')');}
+ for(const f of ['IA-Central/contexto/UX-PROCESO.md','IA-Central/contexto/ONECLICKUX-KIRO.md','IA-Central/contexto/UX-ENRUTAMIENTO.md'])if(!fs.existsSync(path.join(root,f)))throw Error('falta '+f);
+ const orq=read('.kiro/agents/compensar-orquestador.json').resources;for(const f of ['UX-PROCESO.md','ONECLICKUX-KIRO.md','UX-ENRUTAMIENTO.md'])if(!orq.includes('file://IA-Central/contexto/'+f))throw Error('orquestador Kiro sin '+f);
+ const proc=fs.readFileSync(path.join(root,'IA-Central/contexto/UX-PROCESO.md'),'utf8');
+ for(const x of ['No inventar','[HECHO]','[HIPÓTESIS]','[SUPUESTO]','[RECOMENDACIÓN]','Evaluación experta por IA','Simulaciones','información clínica','Servicios externos'])if(!proc.includes(x))throw Error('UX-PROCESO.md sin regla: '+x);
+});
+test('Plataformas diferenciadas: Claude sin OneClickUX, conocimiento UX compartido, research sin escritura',()=>{
+ const ruta=read('IA-Central/agentes/ux-enrutamiento.json');
+ const impl=a=>a.slug==='compensar-orquestador'||ruta.disciplinas.some(d=>d.agente===a.slug||d.apoyo.includes(a.slug));
+ for(const a of m){
+  const md=fs.readFileSync(path.join(root,'.claude/agents',a.slug+'.md'),'utf8');
+  if(/oneclick-ux-|ONECLICKUX-KIRO/.test(md))throw Error(a.slug+' (Claude) recibe herramientas o reglas de OneClickUX');
+  if(impl(a)&&!(md.includes('UX-PROCESO.md')&&md.includes('UX-ENRUTAMIENTO.md')))throw Error(a.slug+' (Claude) sin conocimiento UX compartido');
+  const k=read('.kiro/agents/'+a.slug+'.json');
+  if(impl(a)&&!k.resources.includes('file://IA-Central/contexto/UX-PROCESO.md'))throw Error(a.slug+' (Kiro) sin UX-PROCESO.md');
+ }
+ const r=m.find(a=>a.slug==='compensar-ux-research');
+ if(r.permisos.escritura.length||r.permisos.tools.some(t=>t==='Write'||t==='Edit')||r.permisos.figma!=='lectura'||r.permisos.playwright||r.permisos.skills_claude)throw Error('compensar-ux-research debe ser sin escritura, Figma lectura, sin Playwright ni skills');
+ const kr=read('.kiro/agents/compensar-ux-research.json');if(kr.tools.includes('write'))throw Error('compensar-ux-research (Kiro) con escritura');
+ const cr=fs.readFileSync(path.join(root,'.claude/agents/compensar-ux-research.md'),'utf8');if(/^tools:.*\b(Write|Edit|Skill)\b/m.test(cr))throw Error('compensar-ux-research (Claude) con escritura o Skill');
+ if(fs.existsSync(path.join(root,'Documentacion')))throw Error('Documentacion/ no debe crearse sin aprobación');
+});
+test('Inventario OneClickUX al día',()=>{
+ const inv=fs.readFileSync(path.join(root,'IA-Central/contexto/ONECLICKUX-INVENTARIO.md'),'utf8');
+ const listadas=new Set((inv.match(/^\| `(oneclick-ux-[a-z0-9-]+)`/gm)||[]).map(x=>x.slice(3,-1)));
+ if(!fs.existsSync(kiroSkillsDir)){console.warn('AVISO sin ~/.kiro/skills; inventario no comparado');return;}
+ const inst=fs.readdirSync(kiroSkillsDir).filter(n=>n.startsWith('oneclick-ux-'));
+ const falta=inst.filter(n=>!listadas.has(n)),sobra=[...listadas].filter(n=>!inst.includes(n));
+ if(falta.length||sobra.length)throw Error('inventario desactualizado: faltan '+falta.join(',')+' sobran '+sobra.join(','));
+ for(let i=1;i<=27;i++)if(!inv.includes('| WF-'+String(i).padStart(2,'0')+':'))throw Error('inventario sin WF-'+i);
+});
+test('Design Hook de Kiro (solo detección, solo Compensar, excepción Roboto)',()=>{
+ const h=read('.kiro/hooks/compensar-design-hook.json').hooks[0];
+ if(h.enabled!==(skillsCfg().design_hook.autorizado===true))throw Error('el Design Hook de Kiro debe estar desactivado mientras no esté autorizado');
+ if(h.trigger!=='PostToolUse'||h.matcher!=='write'||h.action.type!=='command'||!h.action.command.includes('design-hook-kiro.mjs'))throw Error('definición del hook incorrecta');
+ if(/--fix|--write/.test(fs.readFileSync(path.join(root,'IA-Central/scripts/design-hook-kiro.mjs'),'utf8').replace(/\/\/.*$/gm,'')))throw Error('el hook no debe corregir archivos');
+ const cfgI=read('.impeccable/config.json');const ign=(cfgI.detector&&cfgI.detector.ignoreValues)||[];
+ if(ign.length!==1||ign[0].rule!=='overused-font'||String(ign[0].value).toLowerCase()!=='roboto'||(cfgI.detector.ignoreRules||[]).length||(cfgI.detector.ignoreFiles||[]).length)throw Error('.impeccable/config.json debe tener solo la excepción aprobada overused-font=roboto');
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'compensar-hook-'));
+ try{
+  const roboto=path.join(tmp,'roboto.html'),malo=path.join(tmp,'malo.html'),css=path.join(tmp,'malo.css');
+  fs.writeFileSync(roboto,'<!doctype html><html lang="es"><body><h1 style="font-family:Roboto,sans-serif">Hola</h1></body></html>');
+  fs.writeFileSync(malo,'<html><body><p style="background:linear-gradient(90deg,#7c3aed,#2563eb);-webkit-background-clip:text;color:transparent">x</p></body></html>');
+  fs.writeFileSync(css,'p{color:red}');
+  const run=(file,env,cwd)=>spawnSync(process.execPath,[path.join(root,'IA-Central/scripts/design-hook-kiro.mjs')],{cwd:cwd||root,input:JSON.stringify({tool_name:'fs_write',tool_input:{path:file}}),encoding:'utf8',env:{...process.env,...env}});
+  const antes=fs.readFileSync(malo,'utf8');
+  let r=run(roboto,{COMPENSAR_DESIGN_HOOK_PRUEBA:'1'});if(r.status!==0||r.stdout.trim())throw Error('Roboto debe quedar en silencio: '+r.stdout.slice(0,200));
+  r=run(malo,{COMPENSAR_DESIGN_HOOK_PRUEBA:'1'});if(r.status!==0||!/gradient-text/.test(r.stdout)||!/SOLO DETECCIÓN/.test(r.stdout))throw Error('no reportó el degradado de prueba');
+  if(fs.readFileSync(malo,'utf8')!==antes)throw Error('el hook modificó el archivo');
+  r=run(malo,{});if(r.stdout.trim())throw Error('un archivo fuera del repositorio no debe analizarse fuera del modo de prueba');
+  r=run(malo,{COMPENSAR_DESIGN_HOOK_PRUEBA:'1'},tmp);if(r.stdout.trim())throw Error('fuera del repositorio Compensar el hook debe callar');
+ }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 });
 test('Contexto de diseño (PRODUCT.md, DESIGN.md, matriz de herramientas)',()=>{
  for(const f of ['PRODUCT.md','DESIGN.md','IA-Central/contexto/HERRAMIENTAS-DISENO.md'])if(!fs.existsSync(path.join(root,f)))throw Error('falta '+f);

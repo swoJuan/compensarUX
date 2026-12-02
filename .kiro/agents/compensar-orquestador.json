@@ -15,7 +15,8 @@
     "subagent/compensar-app-maui",
     "subagent/compensar-qa",
     "subagent/compensar-entregas",
-    "subagent/compensar-conocimiento"
+    "subagent/compensar-conocimiento",
+    "subagent/compensar-ux-research"
   ],
   "includeMcpJson": true,
   "resources": [
@@ -24,6 +25,9 @@
     "file://IA-Central/decisiones/DECISIONES.md",
     "file://IA-Central/seguimiento/README.md",
     "file://IA-Central/contexto/HERRAMIENTAS-DISENO.md",
+    "file://IA-Central/contexto/UX-PROCESO.md",
+    "file://IA-Central/contexto/ONECLICKUX-KIRO.md",
+    "file://IA-Central/contexto/UX-ENRUTAMIENTO.md",
     "skill://.kiro/skills/*/SKILL.md"
   ],
   "permissions": {

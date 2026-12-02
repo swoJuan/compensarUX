@@ -11,6 +11,7 @@ model: sonnet
 - Rol: lectura. Figma: lectura.
 - Escritura local autorizada: ninguna. Fuera de esas rutas no modifiques archivos; propón el cambio al orquestador.
 - Figma MCP: antes de leer un archivo llama a create_session (fileKey + descripción) y reutiliza el sessionId en cada consulta. Solo consultas; no tienes herramientas de escritura en Figma.
+- Disciplinas UX (investigación, estrategia, evaluación, diseño, DesignOps): procedimiento y reglas de evidencia en IA-Central/contexto/UX-PROCESO.md; dueño, metodología y herramientas por disciplina en IA-Central/contexto/UX-ENRUTAMIENTO.md. Usa solo la columna de tu plataforma activa (UX-PROCESO.md §5).
 - Commits, push, despliegues, borrados y cambios en Figma requieren aprobación expresa del usuario.
 
 # 05. compensar-figma-bridge

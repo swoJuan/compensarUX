@@ -1,0 +1,1684 @@
+{
+  "_descripcion": "Fuente única de la matriz de enrutamiento UX por disciplina. Genera IA-Central/contexto/UX-ENRUTAMIENTO.md (generar-adaptadores.mjs) y alimenta IA-Central/scripts/enrutar-ux.mjs. La columna kiro solo admite skills corporativas OneClickUX (oneclick-ux-*) y workflows WF-NN reales; validar.mjs lo comprueba. La columna claude remite a HERRAMIENTAS-DISENO.md §4 sin cambiar su asignación.",
+  "_version": "1.2 (2026-12-02): presentaciones ejecutivas con evidencia de compensar-ux-research y narrativa de compensar-ux-ui.",
+  "disciplinas": [
+    {
+      "id": "investigacion",
+      "nombre": "UX Research cualitativo y cuantitativo",
+      "senales": [
+        "investigacion ux",
+        "investigar usuarios",
+        "user research",
+        "investigacion cualitativa",
+        "investigacion cuantitativa",
+        "estudio de usuarios",
+        "plan de investigacion",
+        "diary study",
+        "estudio de diario",
+        "repositorio de investigacion"
+      ],
+      "fuertes": [
+        "investigar",
+        "investigacion ux",
+        "user research",
+        "abandonan",
+        "por que los usuarios",
+        "entender por que"
+      ],
+      "ejemplos": [
+        "Quiero entender por qué los afiliados abandonan la solicitud de citas",
+        "Necesito un plan de investigación para el portal de Medicina Prepagada"
+      ],
+      "metodologia": "Elegir método por pregunta de investigación: cualitativo (entrevistas, diary study) para descubrir; cuantitativo (encuesta, métricas, A/B) para medir prevalencia. Plan con objetivo, preguntas, muestra, consentimiento y análisis.",
+      "agente": "compensar-ux-research",
+      "apoyo": [
+        "compensar-conocimiento"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-usability-test-plan",
+          "oneclick-ux-diary-study-plan",
+          "oneclick-ux-survey-design"
+        ],
+        "complementarias": [
+          "oneclick-ux-research-repository",
+          "oneclick-ux-metrics-definition"
+        ],
+        "workflows": [
+          "WF-01"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Pregunta de investigación y decisión que informará",
+        "Segmento de usuarios y canal de reclutamiento",
+        "Restricciones de datos personales/clínicos",
+        "Plazo y presupuesto"
+      ],
+      "entregables": [
+        "Plan de investigación",
+        "Instrumentos (guion, encuesta, consigna)",
+        "Plan de análisis"
+      ],
+      "calidad": [
+        "Método justificado por la pregunta",
+        "Muestra declarada",
+        "Sesgos identificados",
+        "Consentimiento y anonimización previstos"
+      ],
+      "aprobaciones": [
+        "Reclutamiento y contacto con usuarios reales",
+        "Servicios externos (encuestas, grabación)",
+        "Uso de datos de afiliados"
+      ],
+      "limitaciones": [
+        "Las skills producen planes e instrumentos; no reclutan ni ejecutan sesiones",
+        "WF-01 parte de personas y requiere datos reales previos"
+      ],
+      "no_cubierto": [
+        "Gestión de reclutamiento/panel",
+        "Análisis estadístico inferencial"
+      ]
+    },
+    {
+      "id": "entrevistas-encuestas",
+      "nombre": "Entrevistas y encuestas",
+      "senales": [
+        "entrevista",
+        "entrevistas",
+        "guion de entrevista",
+        "transcripcion",
+        "encuesta",
+        "cuestionario",
+        "nps",
+        "sus",
+        "csat",
+        "likert"
+      ],
+      "fuertes": [
+        "guion de entrevista",
+        "encuesta",
+        "transcripcion"
+      ],
+      "ejemplos": [
+        "Prepara un guion de entrevista para gestantes afiliadas",
+        "Diseña una encuesta de satisfacción post-cita",
+        "Resume esta transcripción de entrevista"
+      ],
+      "metodologia": "Entrevista semiestructurada (calentamiento, exploración, cierre) y síntesis por transcripción; encuesta con escalas validadas (SUS, NPS, Likert) y muestreo declarado.",
+      "agente": "compensar-ux-research",
+      "apoyo": [],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-interview-script",
+          "oneclick-ux-summarize-interview",
+          "oneclick-ux-survey-design"
+        ],
+        "complementarias": [
+          "oneclick-ux-affinity-diagram",
+          "oneclick-ux-jobs-to-be-done"
+        ],
+        "workflows": [
+          "WF-02"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Objetivo y decisiones a informar",
+        "Perfil de participantes",
+        "Transcripciones reales (anonimizadas) para resumir",
+        "Canal y herramienta de encuesta"
+      ],
+      "entregables": [
+        "Guion con notas de facilitación",
+        "Resumen por entrevista con nivel de confianza",
+        "Cuestionario con escalas y plan de análisis"
+      ],
+      "calidad": [
+        "Preguntas no tendenciosas ni doble barril",
+        "Citas literales solo de transcripciones reales",
+        "Confianza declarada por insight"
+      ],
+      "aprobaciones": [
+        "Contacto con participantes",
+        "Grabación y consentimiento",
+        "Herramienta externa de encuestas"
+      ],
+      "limitaciones": [
+        "summarize-interview exige transcripción real; sin ella no hay resumen",
+        "survey-design incluye análisis descriptivo, no estadística avanzada"
+      ],
+      "no_cubierto": [
+        "Transcripción automática de audio",
+        "Programación de la encuesta en una herramienta"
+      ]
+    },
+    {
+      "id": "benchmarking",
+      "nombre": "Benchmarking e investigación competitiva",
+      "senales": [
+        "benchmark",
+        "benchmarking",
+        "competencia",
+        "competidores",
+        "analisis competitivo",
+        "comparar con otras prepagadas",
+        "swot",
+        "foda"
+      ],
+      "fuertes": [
+        "benchmark",
+        "competencia",
+        "competidores",
+        "otras prepagadas",
+        "compara la experiencia"
+      ],
+      "ejemplos": [
+        "Compara la experiencia de agendamiento con otras prepagadas",
+        "Haz un benchmark de portales de salud"
+      ],
+      "metodologia": "Análisis competitivo estructurado: identificación de competidores, dimensiones, matriz comparativa y SWOT por competidor.",
+      "agente": "compensar-ux-research",
+      "apoyo": [],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-competitive-analysis"
+        ],
+        "complementarias": [
+          "oneclick-ux-critique-brand-consistency"
+        ],
+        "workflows": [
+          "WF-09"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Lista de competidores acordada",
+        "Dimensiones a comparar",
+        "Autorización para consultar sitios públicos"
+      ],
+      "entregables": [
+        "Matriz comparativa",
+        "SWOT por competidor",
+        "Oportunidades: preservar, modernizar, evitar"
+      ],
+      "calidad": [
+        "Fuente y fecha de cada observación",
+        "Separar observación de inferencia"
+      ],
+      "aprobaciones": [
+        "Acceso web a sitios externos (informar fuentes antes)"
+      ],
+      "limitaciones": [
+        "oneclick-ux-research no se usa: exige Documentacion/09-UX-UI y capítulos de conceptualización (bloqueada, ver bloqueadas_kiro)"
+      ],
+      "no_cubierto": [
+        "Datos de mercado o tráfico de competidores"
+      ]
+    },
+    {
+      "id": "estrategia",
+      "nombre": "Discovery y estrategia de producto",
+      "senales": [
+        "estrategia ux",
+        "discovery",
+        "vision",
+        "north star",
+        "principios de diseno",
+        "oportunidades",
+        "priorizar",
+        "rice",
+        "kano",
+        "brief",
+        "enmarcar problema",
+        "alineacion stakeholders",
+        "design sprint"
+      ],
+      "fuertes": [
+        "estrategia",
+        "brief",
+        "priorizar oportunidades"
+      ],
+      "ejemplos": [
+        "Definamos la estrategia UX del portal para 2027",
+        "Ayúdame a priorizar oportunidades de mejora",
+        "Escribe el brief del rediseño de pagos"
+      ],
+      "metodologia": "Enmarcar problema (brief, stakeholders, métricas) y estrategia (competencia, principios, visión, métricas, priorización RICE/Kano/impacto-esfuerzo).",
+      "agente": "compensar-ux-ui",
+      "apoyo": [
+        "compensar-orquestador",
+        "compensar-ux-research"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-design-brief",
+          "oneclick-ux-opportunity-framework",
+          "oneclick-ux-design-principles"
+        ],
+        "complementarias": [
+          "oneclick-ux-north-star-vision",
+          "oneclick-ux-stakeholder-alignment",
+          "oneclick-ux-content-strategy",
+          "oneclick-ux-design-sprint-plan"
+        ],
+        "workflows": [
+          "WF-08",
+          "WF-10",
+          "WF-22"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Objetivos de negocio verificables",
+        "HU y alcance",
+        "Stakeholders y decisores",
+        "Evidencia previa disponible"
+      ],
+      "entregables": [
+        "Brief",
+        "Principios de diseño",
+        "Mapa de oportunidades priorizado",
+        "Plan de sprint"
+      ],
+      "calidad": [
+        "Cada oportunidad trazada a evidencia o marcada como hipótesis",
+        "Criterios de priorización explícitos"
+      ],
+      "aprobaciones": [
+        "Prioridades y visión las aprueba el director UX"
+      ],
+      "limitaciones": [
+        "oneclick-ux-discovery requiere capítulos 02-08 de conceptualización inexistentes en Compensar"
+      ],
+      "no_cubierto": [
+        "Modelo financiero o business case"
+      ]
+    },
+    {
+      "id": "personas-jtbd",
+      "nombre": "Personas y Jobs to Be Done",
+      "senales": [
+        "persona",
+        "personas",
+        "protopersona",
+        "jobs to be done",
+        "jtbd",
+        "mapa de empatia",
+        "perfil de usuario",
+        "motivaciones"
+      ],
+      "fuertes": [
+        "persona",
+        "personas",
+        "jtbd",
+        "jobs to be done"
+      ],
+      "ejemplos": [
+        "Crea personas de afiliados a partir de las entrevistas",
+        "Mapea los jobs to be done de una gestante"
+      ],
+      "metodologia": "Personas basadas en patrones de comportamiento de investigación real; protopersonas solo como hipótesis declarada; JTBD funcional, emocional y social.",
+      "agente": "compensar-ux-research",
+      "apoyo": [
+        "compensar-ux-ui"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-user-persona",
+          "oneclick-ux-jobs-to-be-done",
+          "oneclick-ux-empathy-map"
+        ],
+        "complementarias": [
+          "oneclick-ux-affinity-diagram"
+        ],
+        "workflows": [
+          "WF-01",
+          "WF-04"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Datos de investigación reales",
+        "Segmentos de afiliados",
+        "HU relacionadas"
+      ],
+      "entregables": [
+        "2-4 personas con nivel de evidencia",
+        "Mapa JTBD",
+        "Mapa de empatía"
+      ],
+      "calidad": [
+        "Nombres ficticios y sin datos reales",
+        "Protopersona etiquetada como hipótesis",
+        "Gaps de evidencia listados"
+      ],
+      "aprobaciones": [
+        "Uso de datos de investigación de afiliados"
+      ],
+      "limitaciones": [
+        "Sin datos reales, el resultado es una protopersona (hipótesis)"
+      ],
+      "no_cubierto": [
+        "Segmentación cuantitativa (clustering)"
+      ]
+    },
+    {
+      "id": "journey-blueprint",
+      "nombre": "Customer Journey Maps y Service Blueprints",
+      "senales": [
+        "journey",
+        "customer journey",
+        "mapa de viaje",
+        "recorrido del usuario",
+        "service blueprint",
+        "blueprint",
+        "mapa de experiencia",
+        "touchpoints",
+        "puntos de contacto"
+      ],
+      "fuertes": [
+        "journey",
+        "blueprint"
+      ],
+      "ejemplos": [
+        "Haz el journey de una gestante desde la afiliación hasta el parto",
+        "Necesito un service blueprint del agendamiento de citas"
+      ],
+      "metodologia": "Journey map por etapas (acciones, emociones, pain points, oportunidades); service blueprint con frontstage/backstage y líneas de interacción y visibilidad; experience map para el ecosistema.",
+      "agente": "compensar-ux-ui",
+      "apoyo": [
+        "compensar-ux-research"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-journey-map",
+          "oneclick-ux-service-blueprint"
+        ],
+        "complementarias": [
+          "oneclick-ux-experience-map",
+          "oneclick-ux-empathy-map"
+        ],
+        "workflows": [
+          "WF-01"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Persona o segmento",
+        "Alcance (inicio y fin)",
+        "Procesos internos (para blueprint)",
+        "Evidencia de pain points"
+      ],
+      "entregables": [
+        "Journey map (Mermaid/Markdown)",
+        "Service blueprint",
+        "Momentos de verdad priorizados"
+      ],
+      "calidad": [
+        "Emociones y pain points con fuente o marcados como hipótesis",
+        "Backstage validado con el área responsable"
+      ],
+      "aprobaciones": [
+        "Información de procesos internos de Compensar"
+      ],
+      "limitaciones": [
+        "Salida en texto/Mermaid; no genera lienzos FigJam por sí sola"
+      ],
+      "no_cubierto": [
+        "Journey cuantitativo con datos de analítica"
+      ]
+    },
+    {
+      "id": "arquitectura-informacion",
+      "nombre": "Arquitectura de información",
+      "senales": [
+        "arquitectura de informacion",
+        "sitemap",
+        "mapa del sitio",
+        "navegacion",
+        "taxonomia",
+        "etiquetas del menu",
+        "menu",
+        "megamenu",
+        "findability",
+        "busqueda"
+      ],
+      "fuertes": [
+        "arquitectura de informacion",
+        "sitemap",
+        "taxonomia"
+      ],
+      "ejemplos": [
+        "Reorganiza la navegación del portal de Medicina Prepagada",
+        "Propón la taxonomía del menú de servicios"
+      ],
+      "metodologia": "Inventario de contenido, sitemap, modelo de navegación y taxonomía; validación con card sorting y tree testing.",
+      "agente": "compensar-ux-ui",
+      "apoyo": [
+        "compensar-figma-bridge",
+        "compensar-ux-research"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-information-architecture",
+          "oneclick-ux-navigation-patterns"
+        ],
+        "complementarias": [
+          "oneclick-ux-content-strategy",
+          "oneclick-ux-search-ux",
+          "oneclick-ux-millers-law",
+          "oneclick-ux-hicks-law"
+        ],
+        "workflows": []
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Inventario de contenido actual",
+        "Navegación vigente (Figma/prototipos de menú)",
+        "Tareas principales de usuarios"
+      ],
+      "entregables": [
+        "Sitemap",
+        "Modelo de navegación",
+        "Taxonomía y etiquetas",
+        "Plan de validación"
+      ],
+      "calidad": [
+        "Etiquetas en lenguaje del usuario",
+        "Plan de validación con usuarios antes de implementar"
+      ],
+      "aprobaciones": [
+        "Cambios de navegación aprobados por el director UX antes de prototipar"
+      ],
+      "limitaciones": [
+        "No existe workflow WF de arquitectura de información"
+      ],
+      "no_cubierto": [
+        "Auditoría automática de contenido del sitio"
+      ]
+    },
+    {
+      "id": "card-sorting",
+      "nombre": "Card sorting y tree testing",
+      "senales": [
+        "card sorting",
+        "card sort",
+        "tree test",
+        "tree testing",
+        "first click",
+        "primer clic",
+        "click test",
+        "matriz de similitud"
+      ],
+      "fuertes": [
+        "card sort",
+        "card sorting",
+        "tree test",
+        "tree testing"
+      ],
+      "ejemplos": [
+        "Analiza los resultados de este card sorting",
+        "Prepara un tree test para el nuevo menú"
+      ],
+      "metodologia": "Card sort abierto/cerrado con matriz de similitud; first-click test con estímulos y criterios de éxito; tree testing como validación de jerarquía.",
+      "agente": "compensar-ux-research",
+      "apoyo": [
+        "compensar-ux-ui"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-card-sort-analysis",
+          "oneclick-ux-click-test-plan"
+        ],
+        "complementarias": [
+          "oneclick-ux-information-architecture",
+          "oneclick-ux-test-scenario"
+        ],
+        "workflows": [
+          "WF-03"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Resultados exportados reales del estudio",
+        "Estructura candidata",
+        "Tareas de búsqueda"
+      ],
+      "entregables": [
+        "Análisis de agrupaciones y matriz de similitud",
+        "Estructura recomendada",
+        "Plan de click/tree test"
+      ],
+      "calidad": [
+        "Número de participantes y tipo de sort declarados",
+        "Ítems ambiguos señalados"
+      ],
+      "aprobaciones": [
+        "Herramienta externa del estudio"
+      ],
+      "limitaciones": [
+        "Tree testing solo aparece como recomendación; no hay skill dedicada de diseño ni análisis de tree test"
+      ],
+      "no_cubierto": [
+        "Plan y análisis específico de tree testing"
+      ]
+    },
+    {
+      "id": "interaccion",
+      "nombre": "Diseño de interacción",
+      "senales": [
+        "interaccion",
+        "microinteraccion",
+        "estados del componente",
+        "maquina de estados",
+        "flujo interactivo",
+        "formulario",
+        "errores",
+        "mensajes de error",
+        "carga",
+        "loading",
+        "skeleton",
+        "feedback",
+        "onboarding",
+        "estado vacio",
+        "gestos"
+      ],
+      "fuertes": [
+        "microinteraccion",
+        "maquina de estados",
+        "estados del"
+      ],
+      "ejemplos": [
+        "Define los estados del formulario de pago",
+        "Diseña el manejo de errores al agendar una cita"
+      ],
+      "metodologia": "Modelar estados (máquina de estados), especificar microinteracciones (trigger, reglas, feedback, loops) y patrones de error, carga y feedback; leyes UX como criterio.",
+      "agente": "compensar-ux-ui",
+      "apoyo": [],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-state-machine",
+          "oneclick-ux-micro-interaction-spec",
+          "oneclick-ux-error-handling-ux",
+          "oneclick-ux-form-design"
+        ],
+        "complementarias": [
+          "oneclick-ux-feedback-patterns",
+          "oneclick-ux-loading-states",
+          "oneclick-ux-onboarding-design",
+          "oneclick-ux-gesture-patterns",
+          "oneclick-ux-fitts-law",
+          "oneclick-ux-doherty-threshold"
+        ],
+        "workflows": [
+          "WF-15",
+          "WF-16",
+          "WF-17"
+        ]
+      },
+      "claude": "HERRAMIENTAS-DISENO.md §4 (compensar-ux-ui con ux-ui-master + impeccable).",
+      "informacion": [
+        "HU y criterios de aceptación",
+        "Componentes DS disponibles y sus estados",
+        "Reglas de negocio y errores posibles"
+      ],
+      "entregables": [
+        "Diagrama de estados",
+        "Especificación de microinteracciones",
+        "Catálogo de errores y mensajes"
+      ],
+      "calidad": [
+        "Estados completos (vacío, carga, error, éxito, disabled, foco)",
+        "Componentes .mp-* del DS",
+        "Motion según guía del DS"
+      ],
+      "aprobaciones": [
+        "Componente o variante nueva sigue el flujo identificar-proponer-aprobar"
+      ],
+      "limitaciones": [
+        "Especificaciones en texto; la implementación es del especialista de plataforma"
+      ],
+      "no_cubierto": []
+    },
+    {
+      "id": "wireframes-prototipos",
+      "nombre": "Wireframes y prototipos",
+      "senales": [
+        "wireframe",
+        "prototipo",
+        "maqueta",
+        "mockup",
+        "fidelidad",
+        "user flow",
+        "flujo de usuario",
+        "prototipar"
+      ],
+      "fuertes": [
+        "wireframe",
+        "user flow",
+        "fidelidad"
+      ],
+      "ejemplos": [
+        "Haz el wireframe de la pantalla de resultados de laboratorio",
+        "¿Qué fidelidad de prototipo necesito para probar el agendamiento?"
+      ],
+      "metodologia": "Elegir fidelidad por pregunta de diseño; user flow; wireframe con prioridad de contenido; prototipo en Figma con aprobación o HTML por el especialista de plataforma.",
+      "agente": "compensar-ux-ui",
+      "apoyo": [
+        "compensar-figma-bridge",
+        "compensar-drupal",
+        "compensar-zt",
+        "compensar-app-maui"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-prototype-strategy",
+          "oneclick-ux-user-flow-diagram",
+          "oneclick-ux-wireframe-spec"
+        ],
+        "complementarias": [
+          "oneclick-ux-prototyping"
+        ],
+        "workflows": [
+          "WF-18"
+        ]
+      },
+      "claude": "HERRAMIENTAS-DISENO.md §4 (compensar-ux-ui; figma:figma-use antes de use_figma).",
+      "informacion": [
+        "HU y criterios",
+        "Nodos Figma de referencia",
+        "Plataforma destino (Drupal, ZT, APP)"
+      ],
+      "entregables": [
+        "Estrategia de prototipo",
+        "User flow",
+        "Especificación de wireframe",
+        "Propuesta en Figma (no aprobada)"
+      ],
+      "calidad": [
+        "Usa componentes maestros del DS",
+        "Marcado Propuesta vs Aprobado"
+      ],
+      "aprobaciones": [
+        "Escritura en Figma",
+        "Prototipos HTML solo por el especialista de la plataforma"
+      ],
+      "limitaciones": [
+        "oneclick-ux-prototyping está condicionada (condicionadas_kiro): solo su paso de Figma con la conexión existente y aprobación; no escribe 09.07"
+      ],
+      "no_cubierto": []
+    },
+    {
+      "id": "diseno-visual",
+      "nombre": "Diseño visual y dirección creativa",
+      "senales": [
+        "diseno ui",
+        "disenar pantalla",
+        "redisenar",
+        "rediseno",
+        "interfaz",
+        "pantalla",
+        "landing",
+        "jerarquia visual",
+        "composicion",
+        "tipografia",
+        "color",
+        "grilla",
+        "espaciado",
+        "responsive",
+        "modo oscuro",
+        "data visualization",
+        "graficos",
+        "iconos",
+        "ilustracion"
+      ],
+      "fuertes": [
+        "disena la pantalla",
+        "redisena",
+        "rediseno",
+        "diseno ui",
+        "jerarquia visual"
+      ],
+      "ejemplos": [
+        "Diseña la pantalla de inicio de la zona transaccional",
+        "Mejora la jerarquía visual de la landing de Gestantes"
+      ],
+      "metodologia": "Diseñar dentro del DS v2.5.0: layout, jerarquía, espaciado y responsive; crítica visual estructurada; la dirección creativa solo en ejes que el DS deja libres.",
+      "agente": "compensar-ux-ui",
+      "apoyo": [
+        "compensar-arquitecto-ds"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-visual-hierarchy",
+          "oneclick-ux-layout-grid",
+          "oneclick-ux-responsive-design",
+          "oneclick-ux-interface-design"
+        ],
+        "complementarias": [
+          "oneclick-ux-critique-visual-hierarchy",
+          "oneclick-ux-critique-composition",
+          "oneclick-ux-critique-typography",
+          "oneclick-ux-law-of-proximity",
+          "oneclick-ux-law-of-common-region",
+          "oneclick-ux-von-restorff-effect",
+          "oneclick-ux-readable-measure",
+          "oneclick-ux-data-visualization",
+          "oneclick-ux-aesthetic-usability"
+        ],
+        "workflows": [
+          "WF-11",
+          "WF-14"
+        ]
+      },
+      "claude": "HERRAMIENTAS-DISENO.md §4 (ux-ui-master + frontend-design en ejes libres + impeccable shape/critique).",
+      "informacion": [
+        "HU y objetivo de la pantalla",
+        "Figma de referencia",
+        "DESIGN.md y componentes aplicables"
+      ],
+      "entregables": [
+        "Propuesta de pantalla dentro del DS",
+        "Crítica por dimensión",
+        "Rationale de decisiones"
+      ],
+      "calidad": [
+        "Sin colores, tipografías ni componentes fuera del DS",
+        "DEC-001/DEC-002 intactas",
+        "Texto mínimo 16px en prototipos web"
+      ],
+      "aprobaciones": [
+        "Escritura en Figma",
+        "Cualquier cambio de token o componente"
+      ],
+      "limitaciones": [
+        "oneclick-ux-frontend-design, -frontend-design-pro, -design-taste-frontend y -ui-ux-pro-max proponen estéticas propias: solo en ejes libres del DS",
+        "WF-12 y WF-13 crean paletas y escalas: no aplican al DS vigente salvo auditoría"
+      ],
+      "no_cubierto": []
+    },
+    {
+      "id": "pruebas-usabilidad",
+      "nombre": "Pruebas de usabilidad moderadas y no moderadas",
+      "senales": [
+        "prueba de usabilidad",
+        "pruebas de usabilidad",
+        "test de usabilidad",
+        "usability test",
+        "moderada",
+        "no moderada",
+        "think aloud",
+        "tareas de prueba",
+        "escenarios de prueba"
+      ],
+      "fuertes": [
+        "prueba de usabilidad",
+        "pruebas de usabilidad",
+        "test de usabilidad",
+        "usability test"
+      ],
+      "ejemplos": [
+        "Planea una prueba de usabilidad moderada del flujo de pagos",
+        "Escribe las tareas para una prueba no moderada"
+      ],
+      "metodologia": "Plan con objetivos, metodología (moderada/no moderada, remota/presencial, think-aloud), participantes, tareas con criterios de éxito, métricas (éxito, tiempo, errores, SUS) y guía de observación.",
+      "agente": "compensar-ux-research",
+      "apoyo": [
+        "compensar-qa"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-usability-test-plan",
+          "oneclick-ux-test-scenario"
+        ],
+        "complementarias": [
+          "oneclick-ux-accessibility-test-plan",
+          "oneclick-ux-click-test-plan",
+          "oneclick-ux-metrics-definition"
+        ],
+        "workflows": [
+          "WF-03",
+          "WF-20"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Prototipo o producto a probar",
+        "Perfil y número de participantes",
+        "Moderada o no moderada",
+        "Herramienta"
+      ],
+      "entregables": [
+        "Plan de prueba",
+        "Escenarios y tareas",
+        "Guía de observación",
+        "Plantilla de registro"
+      ],
+      "calidad": [
+        "Tareas sin pistas",
+        "Criterios de éxito medibles",
+        "Separar prueba real de simulación"
+      ],
+      "aprobaciones": [
+        "Reclutamiento",
+        "Grabación",
+        "Herramienta externa"
+      ],
+      "limitaciones": [
+        "Las skills planifican; no ejecutan sesiones ni producen resultados"
+      ],
+      "no_cubierto": [
+        "Moderación o ejecución de sesiones"
+      ]
+    },
+    {
+      "id": "maze",
+      "nombre": "Preparación de pruebas en herramientas como Maze",
+      "senales": [
+        "maze",
+        "useberry",
+        "lyssna",
+        "optimal workshop",
+        "prueba remota",
+        "test remoto",
+        "configurar prueba"
+      ],
+      "fuertes": [
+        "maze",
+        "useberry",
+        "lyssna"
+      ],
+      "ejemplos": [
+        "Prepara una prueba en Maze para el prototipo de Figma del agendamiento"
+      ],
+      "metodologia": "Preparar en texto el contenido del estudio (misión, tareas, rutas esperadas, preguntas, métricas) para cargarlo manualmente en la herramienta; el prototipo Figma debe estar aprobado para pruebas.",
+      "agente": "compensar-ux-research",
+      "apoyo": [
+        "compensar-figma-bridge",
+        "compensar-ux-ui"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-usability-test-plan",
+          "oneclick-ux-test-scenario",
+          "oneclick-ux-click-test-plan"
+        ],
+        "complementarias": [
+          "oneclick-ux-survey-design",
+          "oneclick-ux-metrics-definition"
+        ],
+        "workflows": [
+          "WF-03",
+          "WF-20"
+        ]
+      },
+      "claude": "Sin skill ni conector Maze: método de UX-PROCESO.md; prototipo vía Figma de lectura.",
+      "informacion": [
+        "Prototipo Figma y nodos de inicio",
+        "Rutas de éxito esperadas",
+        "Cuenta y plan de Maze del equipo"
+      ],
+      "entregables": [
+        "Guion del estudio listo para copiar en Maze",
+        "Rutas esperadas por tarea",
+        "Preguntas de seguimiento"
+      ],
+      "calidad": [
+        "Tareas con ruta de éxito verificable",
+        "Nunca presentar el guion como resultado"
+      ],
+      "aprobaciones": [
+        "Uso de Maze (servicio externo)",
+        "Compartir prototipos con terceros"
+      ],
+      "limitaciones": [
+        "Ninguna skill menciona Maze salvo un ejemplo de negociación; no hay conector ni MCP de Maze"
+      ],
+      "no_cubierto": [
+        "Creación automática del estudio en Maze",
+        "Importación de resultados de Maze"
+      ]
+    },
+    {
+      "id": "heuristica",
+      "nombre": "Evaluaciones heurísticas",
+      "senales": [
+        "heuristica",
+        "heuristicas",
+        "evaluacion heuristica",
+        "nielsen",
+        "evaluar usabilidad",
+        "revision experta",
+        "auditoria ux"
+      ],
+      "fuertes": [
+        "heuristica",
+        "heuristicas",
+        "nielsen",
+        "revisa la usabilidad",
+        "evaluar la usabilidad"
+      ],
+      "ejemplos": [
+        "Haz una evaluación heurística del flujo de Gestantes",
+        "Revisa la usabilidad del prototipo de pagos ZT"
+      ],
+      "metodologia": "Evaluación experta con las 10 heurísticas de Nielsen, severidad 0-4 y formato de hallazgo; es evaluación por IA, no prueba con usuarios.",
+      "agente": "compensar-ux-ui",
+      "apoyo": [
+        "compensar-qa",
+        "compensar-ux-research"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-heuristic-evaluation",
+          "oneclick-ux-nielsen-heuristics-audit"
+        ],
+        "complementarias": [
+          "oneclick-ux-audit",
+          "oneclick-ux-design-critique"
+        ],
+        "workflows": [
+          "WF-19"
+        ]
+      },
+      "claude": "HERRAMIENTAS-DISENO.md §4 (compensar-ux-ui con impeccable critique/audit; Playwright en compensar-qa).",
+      "informacion": [
+        "Pantallas o URL local",
+        "Tareas principales del usuario",
+        "Figma o prototipo"
+      ],
+      "entregables": [
+        "Informe de hallazgos con heurística, severidad, evidencia y recomendación"
+      ],
+      "calidad": [
+        "Etiquetado como evaluación experta por IA",
+        "Cada hallazgo con evidencia (captura, nodo o línea)"
+      ],
+      "aprobaciones": [],
+      "limitaciones": [
+        "oneclick-ux-audit escribe 09.09 en Documentacion/09-UX-UI (carpeta no definida en Compensar)"
+      ],
+      "no_cubierto": []
+    },
+    {
+      "id": "accesibilidad",
+      "nombre": "Accesibilidad",
+      "senales": [
+        "accesibilidad",
+        "wcag",
+        "contraste",
+        "lector de pantalla",
+        "teclado",
+        "foco",
+        "aria",
+        "zoom",
+        "a11y"
+      ],
+      "fuertes": [
+        "accesibilidad",
+        "wcag",
+        "lectores de pantalla",
+        "lector de pantalla"
+      ],
+      "ejemplos": [
+        "Audita la accesibilidad del formulario de afiliación",
+        "Plan de pruebas de accesibilidad con lectores de pantalla"
+      ],
+      "metodologia": "Auditoría WCAG 2.2 AA (POUR) con severidad; plan por capas: automático, manual, tecnologías asistivas y usuarios con discapacidad.",
+      "agente": "compensar-qa",
+      "apoyo": [
+        "compensar-ux-ui",
+        "compensar-arquitecto-ds"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-accessibility-audit",
+          "oneclick-ux-accessibility-test-plan"
+        ],
+        "complementarias": [
+          "oneclick-ux-design-qa-checklist",
+          "oneclick-ux-fitts-law"
+        ],
+        "workflows": [
+          "WF-20"
+        ]
+      },
+      "claude": "HERRAMIENTAS-DISENO.md §4 (compensar-qa con Playwright + impeccable audit + emil:break-ui).",
+      "informacion": [
+        "URL local o archivos",
+        "Temas (Light/Dark/High Contrast)",
+        "Criterios de la HU"
+      ],
+      "entregables": [
+        "Matriz pass/fail/no comprobado",
+        "Hallazgos con criterio WCAG y severidad"
+      ],
+      "calidad": [
+        "WCAG 2.2 AA (incluye 2.1 AA de OneClickUX)",
+        "DEC-001/DEC-002 como riesgo conocido, sin declarar cumplimiento",
+        "Diferenciar comprobado y no comprobado"
+      ],
+      "aprobaciones": [
+        "Pruebas con usuarios con discapacidad"
+      ],
+      "limitaciones": [
+        "En Kiro no hay navegador autorizado (Playwright pendiente): la verificación es estática"
+      ],
+      "no_cubierto": [
+        "Pruebas reales con tecnologías asistivas en Kiro"
+      ]
+    },
+    {
+      "id": "ux-writing",
+      "nombre": "UX Writing",
+      "senales": [
+        "ux writing",
+        "microcopy",
+        "textos",
+        "copy",
+        "mensaje de error",
+        "cta",
+        "tono",
+        "voz",
+        "contenido de la pantalla",
+        "redaccion"
+      ],
+      "fuertes": [
+        "ux writing",
+        "microcopy",
+        "mensajes de error",
+        "escribe los textos"
+      ],
+      "ejemplos": [
+        "Revisa los textos del flujo de pagos",
+        "Escribe los mensajes de error del formulario"
+      ],
+      "metodologia": "Microcopy, errores accionables, estados vacíos y CTAs; voz y tono de la estrategia de contenido; textos verificados contra Figma aprobado.",
+      "agente": "compensar-ux-ui",
+      "apoyo": [],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-ux-writing"
+        ],
+        "complementarias": [
+          "oneclick-ux-content-strategy",
+          "oneclick-ux-error-handling-ux",
+          "oneclick-ux-localization-design"
+        ],
+        "workflows": []
+      },
+      "claude": "Sin skill especializada (impeccable clarify según HERRAMIENTAS-DISENO.md §3).",
+      "informacion": [
+        "Textos actuales y aprobados en Figma",
+        "Tono de PRODUCT.md"
+      ],
+      "entregables": [
+        "Tabla texto actual / propuesto / motivo"
+      ],
+      "calidad": [
+        "Español de Colombia, claro, sin jerga clínica innecesaria",
+        "Propuesta distinta de texto aprobado"
+      ],
+      "aprobaciones": [
+        "Textos legales o clínicos los valida el área responsable"
+      ],
+      "limitaciones": [
+        "No hay workflow WF de UX writing"
+      ],
+      "no_cubierto": []
+    },
+    {
+      "id": "motion",
+      "nombre": "Motion Design",
+      "senales": [
+        "animacion",
+        "motion",
+        "transicion",
+        "easing",
+        "duracion de animacion",
+        "movimiento"
+      ],
+      "fuertes": [
+        "animacion",
+        "motion"
+      ],
+      "ejemplos": [
+        "Define la animación del acordeón de servicios",
+        "¿Qué transiciones usar al cambiar de paso?"
+      ],
+      "metodologia": "Motion con propósito (feedback, continuidad, jerarquía), duraciones 100-320 ms, sin rebote en flujos médicos, prefers-reduced-motion.",
+      "agente": "compensar-ux-ui",
+      "apoyo": [
+        "compensar-ingeniero-ds",
+        "compensar-drupal",
+        "compensar-zt",
+        "compensar-app-maui"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-animation-principles",
+          "oneclick-ux-micro-interaction-spec"
+        ],
+        "complementarias": [
+          "oneclick-ux-motion-system",
+          "oneclick-ux-doherty-threshold"
+        ],
+        "workflows": [
+          "WF-15"
+        ]
+      },
+      "claude": "HERRAMIENTAS-DISENO.md §4 (skills emil:*).",
+      "informacion": [
+        "Guía de motion del DS",
+        "Componente y estado a animar"
+      ],
+      "entregables": [
+        "Especificación de motion (trigger, duración, easing, reduced-motion)"
+      ],
+      "calidad": [
+        "Duraciones y curvas del DS",
+        "Alternativa reduced-motion"
+      ],
+      "aprobaciones": [
+        "Nuevos tokens de motion pasan por el DS"
+      ],
+      "limitaciones": [
+        "oneclick-ux-motion-system define un sistema de tokens propio: solo como auditoría frente al DS"
+      ],
+      "no_cubierto": [
+        "Rendimiento de animación y layout shift (en Kiro)"
+      ]
+    },
+    {
+      "id": "design-system",
+      "nombre": "Design Systems",
+      "senales": [
+        "design system",
+        "sistema de diseno",
+        "componente",
+        "componentes",
+        "tokens",
+        "token",
+        "variante",
+        "gobernanza",
+        "auditar ds",
+        "deuda de diseno",
+        "naming"
+      ],
+      "fuertes": [
+        "design system",
+        "sistema de diseno",
+        "tokens"
+      ],
+      "ejemplos": [
+        "Audita la consistencia de tokens del DS",
+        "Propón la especificación de un componente nuevo de calendario"
+      ],
+      "metodologia": "Auditoría (componentes, naming, documentación, accesibilidad, tokens, theming) y especificación de componente; el componente nuevo sigue identificar-proponer-aprobar-Figma-código-QA-catálogo.",
+      "agente": "compensar-arquitecto-ds",
+      "apoyo": [
+        "compensar-ingeniero-ds",
+        "compensar-figma-bridge"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-design-token-audit",
+          "oneclick-ux-component-spec",
+          "oneclick-ux-design-system-governance",
+          "oneclick-ux-design-debt-audit"
+        ],
+        "complementarias": [
+          "oneclick-ux-naming-convention",
+          "oneclick-ux-documentation-template",
+          "oneclick-ux-pattern-library",
+          "oneclick-ux-theming-system",
+          "oneclick-ux-design-system-adoption",
+          "oneclick-ux-icon-system"
+        ],
+        "workflows": [
+          "WF-05",
+          "WF-06"
+        ]
+      },
+      "claude": "HERRAMIENTAS-DISENO.md §4 (compensar-arquitecto-ds con impeccable audit/document).",
+      "informacion": [
+        "DESIGN.md e Inconsistencias conocidas I-01..I-16",
+        "Figma maestro",
+        "Core-Design-System/"
+      ],
+      "entregables": [
+        "Informe de auditoría",
+        "Especificación de componente propuesta"
+      ],
+      "calidad": [
+        "I-01..I-16 se reportan, no se corrigen",
+        "Sin cambios a tokens ni componentes sin aprobación"
+      ],
+      "aprobaciones": [
+        "Todo componente nuevo o cambio de token",
+        "Versión nueva del DS (compensar-entregas)"
+      ],
+      "limitaciones": [
+        "oneclick-ux-modeling y WF-07 crean un sistema nuevo: no se usan con el DS v2.5.0 vigente"
+      ],
+      "no_cubierto": []
+    },
+    {
+      "id": "metricas",
+      "nombre": "Métricas de experiencia y UX Analytics",
+      "senales": [
+        "metricas",
+        "kpi",
+        "heart",
+        "analytics",
+        "analitica",
+        "medir",
+        "tasa de exito",
+        "conversion",
+        "a/b",
+        "ab test",
+        "experimento",
+        "impacto del diseno"
+      ],
+      "fuertes": [
+        "kpi",
+        "kpis",
+        "metricas",
+        "a/b"
+      ],
+      "ejemplos": [
+        "Define los KPIs de experiencia del agendamiento",
+        "Diseña un A/B test del botón de pago"
+      ],
+      "metodologia": "HEART y plantilla de métrica; experimentos A/B con hipótesis, métrica primaria, tamaño de muestra y duración; reporte de impacto por niveles.",
+      "agente": "compensar-ux-research",
+      "apoyo": [],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-metrics-definition",
+          "oneclick-ux-a-b-test-design"
+        ],
+        "complementarias": [
+          "oneclick-ux-design-impact-reporting",
+          "oneclick-ux-data-visualization"
+        ],
+        "workflows": [
+          "WF-21"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md (HEART, A/B) con herramientas nativas.",
+      "informacion": [
+        "Objetivos de negocio",
+        "Fuentes de datos disponibles",
+        "Línea base"
+      ],
+      "entregables": [
+        "Ficha de métricas",
+        "Diseño de experimento"
+      ],
+      "calidad": [
+        "Métrica adecuada a la pregunta",
+        "Línea base y método de cálculo"
+      ],
+      "aprobaciones": [
+        "Acceso a datos de analítica",
+        "Experimentos en producción"
+      ],
+      "limitaciones": [
+        "No hay conector a herramientas de analítica"
+      ],
+      "no_cubierto": [
+        "Extracción y análisis de datos de analítica"
+      ]
+    },
+    {
+      "id": "sintesis",
+      "nombre": "Análisis y síntesis de resultados",
+      "senales": [
+        "sintesis",
+        "sintetizar",
+        "analizar resultados",
+        "resultados de la prueba",
+        "hallazgos",
+        "insights",
+        "diagrama de afinidad",
+        "consolidar research",
+        "agrupar hallazgos"
+      ],
+      "fuertes": [
+        "sintetiza",
+        "sintetizar",
+        "sintesis",
+        "analiza los resultados",
+        "analizar resultados"
+      ],
+      "ejemplos": [
+        "Analiza los resultados de la prueba en Maze",
+        "Sintetiza los hallazgos de las 8 entrevistas"
+      ],
+      "metodologia": "Afinidad bottom-up, insights con evidencia, JTBD y actualización de personas; métricas descriptivas de las pruebas; repositorio de insights.",
+      "agente": "compensar-ux-research",
+      "apoyo": [
+        "compensar-conocimiento"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-affinity-diagram",
+          "oneclick-ux-summarize-interview"
+        ],
+        "complementarias": [
+          "oneclick-ux-jobs-to-be-done",
+          "oneclick-ux-user-persona",
+          "oneclick-ux-research-repository",
+          "oneclick-ux-card-sort-analysis"
+        ],
+        "workflows": [
+          "WF-04"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Datos reales: transcripciones, exportaciones, notas",
+        "Número de participantes y método"
+      ],
+      "entregables": [
+        "Clusters e insights",
+        "Hallazgos priorizados con evidencia",
+        "Recomendaciones"
+      ],
+      "calidad": [
+        "Cada insight con fuente y frecuencia",
+        "Hechos, hipótesis y recomendaciones separados"
+      ],
+      "aprobaciones": [
+        "Uso de datos personales de participantes"
+      ],
+      "limitaciones": [
+        "Sin datos reales no hay síntesis; no se completan resultados faltantes"
+      ],
+      "no_cubierto": [
+        "Análisis estadístico inferencial",
+        "Análisis de video o grabaciones"
+      ]
+    },
+    {
+      "id": "presentacion",
+      "nombre": "Presentación de hallazgos a stakeholders",
+      "senales": [
+        "presentacion",
+        "presentar",
+        "deck",
+        "ejecutiva",
+        "stakeholders",
+        "comite",
+        "gerencia",
+        "case study",
+        "rationale",
+        "justificar decision",
+        "negociar"
+      ],
+      "fuertes": [
+        "presentacion",
+        "ejecutiva",
+        "por que elegimos",
+        "documenta por que"
+      ],
+      "ejemplos": [
+        "Prepara una presentación ejecutiva de los resultados",
+        "Documenta por qué elegimos esta navegación"
+      ],
+      "metodologia": "Deck adaptado a la audiencia (hook, contexto, evidencia, propuesta, solicitud); rationale de decisiones; negociación basada en evidencia. Responsabilidades (aprobado 2026-12-02): compensar-ux-research es responsable de la evidencia y los hallazgos (datos, método, n, tipo de evidencia, conclusiones); compensar-ux-ui es responsable de la narrativa visual y la presentación. compensar-ux-ui no altera ni amplía los hallazgos.",
+      "agente": "compensar-ux-ui",
+      "apoyo": [
+        "compensar-ux-research",
+        "compensar-conocimiento"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-presentation-deck",
+          "oneclick-ux-design-rationale"
+        ],
+        "complementarias": [
+          "oneclick-ux-design-impact-reporting",
+          "oneclick-ux-stakeholder-alignment",
+          "oneclick-ux-design-negotiation",
+          "oneclick-ux-case-study"
+        ],
+        "workflows": [
+          "WF-25",
+          "WF-26",
+          "WF-27"
+        ]
+      },
+      "claude": "Sin skill especializada: método de UX-PROCESO.md con herramientas nativas (Read, Bash, web) y Figma de lectura.",
+      "informacion": [
+        "Hallazgos validados por compensar-ux-research con su evidencia",
+        "Audiencia y decisión que se pide"
+      ],
+      "entregables": [
+        "Esquema de slides con mensajes y evidencia",
+        "Rationale"
+      ],
+      "calidad": [
+        "Ninguna cifra ni hallazgo sin validación de compensar-ux-research",
+        "Tipo de evidencia visible (usuarios reales vs evaluación IA)",
+        "Narrativa visual dentro del DS"
+      ],
+      "aprobaciones": [
+        "Compartir resultados fuera del equipo"
+      ],
+      "limitaciones": [
+        "presentation-deck genera estructura y contenido, no el archivo de diapositivas"
+      ],
+      "no_cubierto": [
+        "Archivo .pptx o Figma Slides"
+      ]
+    },
+    {
+      "id": "handoff",
+      "nombre": "Handoff a desarrollo",
+      "senales": [
+        "handoff",
+        "entrega a desarrollo",
+        "especificaciones",
+        "specs para dev",
+        "checklist de qa",
+        "qa de diseno",
+        "edge cases"
+      ],
+      "fuertes": [
+        "handoff",
+        "entrega a desarrollo",
+        "specs para dev",
+        "especificaciones para desarrollo"
+      ],
+      "ejemplos": [
+        "Prepara el handoff del flujo de pagos",
+        "Necesito las especificaciones para desarrollo de la pantalla de citas"
+      ],
+      "metodologia": "Handoff con especificaciones visuales, de interacción, contenido, assets y edge cases + checklist de QA de diseño, a partir de Figma aprobado.",
+      "agente": "compensar-figma-bridge",
+      "apoyo": [
+        "compensar-app-maui",
+        "compensar-qa",
+        "compensar-entregas"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-handoff-spec",
+          "oneclick-ux-design-qa-checklist"
+        ],
+        "complementarias": [
+          "oneclick-ux-component-spec"
+        ],
+        "workflows": [
+          "WF-23"
+        ]
+      },
+      "claude": "Sin skill especializada: compensar-figma-bridge con Figma de lectura (y compensar-app-maui para MAUI).",
+      "informacion": [
+        "Figma aprobado y nodos",
+        "Plataforma destino"
+      ],
+      "entregables": [
+        "Especificación de handoff",
+        "Checklist de QA de diseño"
+      ],
+      "calidad": [
+        "Solo diseño aprobado se entrega",
+        "Tokens del DS, no valores sueltos"
+      ],
+      "aprobaciones": [
+        "Paquetes y versiones los cierra compensar-entregas"
+      ],
+      "limitaciones": [
+        "oneclick-ux-handoff está condicionada: exige 09.01-09.07; se usa handoff-spec con fuentes de Compensar",
+        "compensar-figma-bridge es solo lectura: entrega el contenido, no escribe archivos"
+      ],
+      "no_cubierto": []
+    },
+    {
+      "id": "designops",
+      "nombre": "Design Operations",
+      "senales": [
+        "design ops",
+        "designops",
+        "proceso del equipo",
+        "procesos de diseno",
+        "ritual",
+        "rituales",
+        "critique",
+        "revision de diseno",
+        "gates de revision",
+        "versionado de archivos",
+        "adopcion del design system",
+        "repositorio de insights",
+        "operating model"
+      ],
+      "fuertes": [
+        "design ops",
+        "designops",
+        "proceso del equipo",
+        "rituales",
+        "gates de revision",
+        "repositorio de insights"
+      ],
+      "ejemplos": [
+        "Define el proceso de revisión de diseño del equipo",
+        "Organiza los rituales de critique y el versionado de archivos de diseño"
+      ],
+      "metodologia": "Operating model del equipo: workflow y rituales, gates de revisión y aprobación, critique estructurada, versionado de archivos de diseño, adopción del DS y repositorio de insights.",
+      "agente": "compensar-conocimiento",
+      "apoyo": [
+        "compensar-entregas",
+        "compensar-orquestador"
+      ],
+      "kiro": {
+        "principales": [
+          "oneclick-ux-team-workflow",
+          "oneclick-ux-design-review-process",
+          "oneclick-ux-design-critique"
+        ],
+        "complementarias": [
+          "oneclick-ux-version-control-strategy",
+          "oneclick-ux-design-system-adoption",
+          "oneclick-ux-research-repository"
+        ],
+        "workflows": [
+          "WF-24"
+        ]
+      },
+      "claude": "Sin skill especializada: compensar-conocimiento con el método de UX-PROCESO.md; versiones y publicación según compensar-entregas.",
+      "informacion": [
+        "Proceso actual del equipo",
+        "Roles y aprobadores",
+        "Herramientas en uso"
+      ],
+      "entregables": [
+        "Propuesta de proceso y rituales",
+        "Gates de revisión",
+        "Estrategia de versionado de archivos de diseño"
+      ],
+      "calidad": [
+        "Coherente con versiones navegables y reglas de compensar-entregas",
+        "Roles y aprobaciones explícitos"
+      ],
+      "aprobaciones": [
+        "Cambios de proceso del equipo",
+        "Cambios de estructura documental",
+        "Versiones y publicación: compensar-entregas"
+      ],
+      "limitaciones": [
+        "Las skills proponen procesos genéricos; mandan AGENTS.md y las reglas de versiones de Compensar"
+      ],
+      "no_cubierto": [
+        "Herramienta de gestión de tareas del equipo"
+      ]
+    }
+  ],
+  "escenarios": [
+    {
+      "solicitud": "Quiero investigar por qué los afiliados abandonan la solicitud de citas",
+      "esperado": "investigacion"
+    },
+    {
+      "solicitud": "Necesito un plan de investigación cuantitativa sobre la satisfacción con las citas",
+      "esperado": "investigacion"
+    },
+    {
+      "solicitud": "Prepara un guion de entrevista para gestantes afiliadas",
+      "esperado": "entrevistas-encuestas"
+    },
+    {
+      "solicitud": "Prepara una prueba en Maze para el prototipo del agendamiento",
+      "esperado": "maze"
+    },
+    {
+      "solicitud": "Sintetiza los hallazgos y analiza los resultados de las entrevistas",
+      "esperado": "sintesis"
+    },
+    {
+      "solicitud": "Haz una evaluación heurística del flujo de pagos ZT",
+      "esperado": "heuristica"
+    },
+    {
+      "solicitud": "Reorganiza la arquitectura de información y el sitemap del portal",
+      "esperado": "arquitectura-informacion"
+    },
+    {
+      "solicitud": "Rediseña la pantalla de inicio de la zona transaccional",
+      "esperado": "diseno-visual"
+    },
+    {
+      "solicitud": "Audita la accesibilidad WCAG del formulario de afiliación",
+      "esperado": "accesibilidad"
+    },
+    {
+      "solicitud": "Audita la gobernanza y los tokens del design system",
+      "esperado": "design-system"
+    },
+    {
+      "solicitud": "Prepara una presentación ejecutiva de los resultados para gerencia",
+      "esperado": "presentacion"
+    },
+    {
+      "solicitud": "Define el proceso de revisión de diseño y los rituales del equipo",
+      "esperado": "designops"
+    },
+    {
+      "solicitud": "Prepara el handoff del flujo de pagos para desarrollo",
+      "esperado": "handoff"
+    }
+  ],
+  "bloqueadas_kiro": {
+    "oneclick-ux-research": "Exige Documentacion/09-UX-UI, Memory Bank project.md/architecture.md y consulta web; carpeta no aprobada.",
+    "oneclick-ux-discovery": "Exige 09.01 y capítulos 02-08 de conceptualización inexistentes.",
+    "oneclick-ux-modeling": "Crea un sistema de diseño nuevo; choca con DS v2.5.0 (AGENTS.md)."
+  },
+  "condicionadas_kiro": {
+    "oneclick-ux-prototyping": "Solo el paso de Figma con la conexión existente y aprobación; no escribe 09.07.",
+    "oneclick-ux-handoff": "Exige 09.01-09.07; usar oneclick-ux-handoff-spec.",
+    "oneclick-ux-audit": "No escribe 09.09 hasta aprobar la ubicación de entregables; resultados en la respuesta."
+  }
+}

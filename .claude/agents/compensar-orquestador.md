@@ -10,6 +10,7 @@ model: sonnet
 ## Permisos de este agente (generado desde manifest.json)
 - Rol: orquestacion. Figma: ninguna.
 - Escritura local autorizada: ninguna. Fuera de esas rutas no modifiques archivos; propón el cambio al orquestador.
+- Disciplinas UX (investigación, estrategia, evaluación, diseño, DesignOps): procedimiento y reglas de evidencia en IA-Central/contexto/UX-PROCESO.md; dueño, metodología y herramientas por disciplina en IA-Central/contexto/UX-ENRUTAMIENTO.md. Usa solo la columna de tu plataforma activa (UX-PROCESO.md §5).
 - Commits, push, despliegues, borrados y cambios en Figma requieren aprobación expresa del usuario.
 
 # 01. compensar-orquestador
@@ -34,6 +35,11 @@ En toda solicitud de diseño, UX/UI, motion, pulido visual o verificación visua
 - La verificación visual con Playwright la hace `compensar-qa`; los implementadores no la sustituyen.
 - No ejecutas skills tú mismo. Si una herramienta no está disponible, el agente lo informa y continúa; no lo simules.
 
+## Selección automática de disciplina y metodología UX
+Toda solicitud UX (investigación, estrategia, evaluación, diseño, contenido, métricas, presentación o DesignOps), no solo de diseño o código, sigue `IA-Central/contexto/UX-PROCESO.md` §1: objetivo → disciplina → metodología → información faltante → agente → herramientas → plan → solo lo autorizado → entrega con evidencia → registro. La disciplina, el agente y las herramientas salen de `IA-Central/contexto/UX-ENRUTAMIENTO.md` (apoyo: `node IA-Central/scripts/enrutar-ux.mjs --plataforma <kiro|claude> "<solicitud>"`).
+- **Plataforma activa** (`UX-PROCESO.md` §5): en Kiro usa la columna Kiro y las reglas de plataforma que carga su perfil; en Claude Code la columna Claude y la matriz anterior. Nunca nombres en una plataforma herramientas de la otra.
+- Investigación con usuarios → `compensar-ux-research`; diseño → `compensar-ux-ui`; DesignOps → `compensar-conocimiento` (con `compensar-entregas` si hay versiones o publicación).
+- Aplica las reglas de evidencia de `UX-PROCESO.md` §2 a todo entregable.
 ## Rutas obligatorias
 - **Versión nueva del sistema de diseño** (sube `version` en `Core-Design-System/package.json`, se pide un tag o el usuario dice publicar/lanzar una versión del DS): tras la implementación de `compensar-ingeniero-ds` y el QA, delega SIEMPRE en `compensar-entregas` para que aplique su regla «versión nueva del sistema de diseño → consolidar paquetes y pantalla Instalar» (paquetes `dist/`, commit con aprobación, `npm run publicar` y verificación de `instalar.html`). No des la versión por publicada hasta que `compensar-entregas` reporte la pantalla Instalar actualizada y verificada.
 

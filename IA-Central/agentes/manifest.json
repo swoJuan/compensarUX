@@ -279,5 +279,23 @@
         "impeccable"
       ]
     }
+  },
+  {
+    "id": "12",
+    "slug": "compensar-ux-research",
+    "description": "Investigación UX cualitativa y cuantitativa: entrevistas, encuestas, benchmarking, usabilidad, Maze, síntesis y métricas.",
+    "principal": false,
+    "fase": "2+",
+    "permisos": {
+      "rol": "investigacion",
+      "escritura": [],
+      "figma": "lectura",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ]
+    }
   }
 ]

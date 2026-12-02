@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Compensar Design Hook (solo detección)",
+      "description": "PENDIENTE DE AUTORIZACIÓN CORPORATIVA (OneClickUX): desactivado. Ejecutaría impeccable detect sobre archivos de interfaz del proyecto Compensar y reportaría hallazgos sin corregirlos. Generado desde IA-Central/scripts/generar-adaptadores.mjs; se activa solo con design_hook.autorizado=true en skills-kiro.json.",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "node IA-Central/scripts/design-hook-kiro.mjs"
+      },
+      "timeout": 30,
+      "enabled": false
+    }
+  ]
+}

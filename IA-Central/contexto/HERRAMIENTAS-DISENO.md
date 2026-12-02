@@ -18,7 +18,7 @@ Fuente única para decidir **qué herramienta usa cada agente y cuándo**. Los p
 | Emil Kowalski | `emil:<nombre>` (ver §3) | Skills de plugin `emil@emilkowalski` |
 | Figma | `figma:figma-use`, `figma:figma-generate-design` | Skills de plugin (obligatoria `figma-use` antes de `use_figma`) |
 | Playwright MCP | `mcp__plugin_playwright_playwright__browser_*` | Servidor MCP (plugin `playwright`) |
-| Design Hook | `impeccable hook` en `.claude/settings.local.json` | Hook de proyecto (PostToolUse/Stop) |
+| Design Hook | Claude: `impeccable hook` en `.claude/settings.local.json`. Kiro: equivalente desactivado pendiente de autorización (§8) | Hook de proyecto (PostToolUse/Stop) |
 
 Skills de Emil que **solo el usuario** puede lanzar (no asignables): `review-animations`, `prototype`, `pick-ui-library`, `learn-taste`, `ask-emil`.
 
@@ -59,6 +59,7 @@ Reglas: usa **solo** las herramientas necesarias; nombra en la delegación la he
 
 ## 6. Design Hook de Impeccable
 - Activo solo en este proyecto (`.claude/settings.local.json`, ignorado por Git; config en `.impeccable/config.json`). Se dispara en ediciones de cualquier agente.
+- Kiro: ver §8 (equivalente generado con `enabled: false`, pendiente de autorización corporativa).
 - Sus hallazgos son **detección**: el agente corrige solo lo que está dentro del alcance autorizado de su tarea; lo demás se reporta a `compensar-qa` / `compensar-conocimiento`.
 - Excepción aprobada (2026-12-02): `overused-font=roboto`. `ai-color-palette` sigue activo; su aviso actual proviene de degradados decorativos del portal de documentación del DS (no del botón especial) y queda documentado como falso positivo pendiente de decisión.
 - Nadie añade `ignore-*` sin aprobación del usuario.
@@ -70,7 +71,13 @@ Reglas: usa **solo** las herramientas necesarias; nombra en la delegación la he
 - Nunca contra producción ni con datos reales; sin credenciales.
 
 ## 8. Kiro
-Kiro no ejecuta skills de Claude: sus agentes aplican estas reglas como directrices y marcan `no disponible (plataforma)`. Playwright en Kiro requiere un servidor `playwright` en `~/.kiro/settings/mcp.json` y `kiro.servidor` en `playwright-mcp.json`; mientras no exista, Kiro no recibe esas herramientas.
+Esta matriz (§2-§7) describe el ecosistema de **Claude Code**. En Kiro rige OneClickUX, herramienta corporativa obligatoria: `IA-Central/contexto/ONECLICKUX-KIRO.md` (reglas de plataforma), `UX-ENRUTAMIENTO.md` columna Kiro (skills `oneclick-ux-*` y workflows por disciplina) e `ONECLICKUX-INVENTARIO.md`.
+- No se usan en Kiro `ux-ui-master`, `impeccable`, `frontend-design` ni `emil-*` (instaladas en `~/.kiro/skills`, sin autorización; `skills-kiro.json`, `autorizado: false`).
+- Playwright MCP (`playwright-mcp.json`, `kiro.autorizado: false`) y el Design Hook de Kiro (`.kiro/hooks/compensar-design-hook.json`, `enabled: false`) están pendientes de autorización corporativa.
+- Figma MCP: misma conexión y restricciones (`figma-mcp.json`).
 
 ## 9. NARA
 Independiente. Ninguna herramienta de esta matriz lee, escribe ni ejecuta `Nara/`.
+
+## 10. Disciplinas UX más allá del diseño
+Research, estrategia, evaluación, métricas, síntesis, presentación y DesignOps: `IA-Central/contexto/UX-PROCESO.md` (procedimiento y reglas de evidencia compartidas) y `UX-ENRUTAMIENTO.md` (matriz por disciplina). No modifican §3-§4: los agentes Claude los reciben como conocimiento compartido y usan solo las herramientas de esta matriz (columna Claude de la matriz UX). Investigación con usuarios: `compensar-ux-research`; DesignOps: `compensar-conocimiento`.

@@ -27,7 +27,13 @@
     "file://IA-Central/contexto/HERRAMIENTAS-DISENO.md",
     "file://PRODUCT.md",
     "file://DESIGN.md",
-    "skill://.kiro/skills/*/SKILL.md"
+    "file://IA-Central/contexto/UX-PROCESO.md",
+    "file://IA-Central/contexto/ONECLICKUX-KIRO.md",
+    "skill://.kiro/skills/*/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-accessibility-audit/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-accessibility-test-plan/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-design-qa-checklist/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-fitts-law/SKILL.md"
   ],
   "permissions": {
     "rules": [

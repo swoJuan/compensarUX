@@ -1,0 +1,108 @@
+{
+  "_nota": "Generado por instalar-skills-kiro.mjs. Hash SHA-256 del SKILL.md instalado en ~/.kiro/skills; lo comprueba validar.mjs.",
+  "origenes": {
+    "emil": {
+      "repo": "https://github.com/emilkowalski/skills.git",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "licencia": "LICENSE"
+    },
+    "anthropic": {
+      "repo": "https://github.com/anthropics/skills.git",
+      "ref": "6e83444ffacecd38b93d1be8381967de84a427f6"
+    }
+  },
+  "skills": {
+    "emil-animate": {
+      "origen": "emil@f2a50de",
+      "sha256": "16970601a415a78b06256a30392b153ed26b111eb164181a5609dfb91bc2c22d"
+    },
+    "emil-animate-expo": {
+      "origen": "emil@f2a50de",
+      "sha256": "53e88ec53c2d47a1afa21125483c03157559b1e672522b19d7ba30fb82df1878"
+    },
+    "emil-animation-performance": {
+      "origen": "emil@f2a50de",
+      "sha256": "8f83ce6b5f856ff1068d5fab296088589aeb805d0ed3e694cfe19959bbc96153"
+    },
+    "emil-animation-vocabulary": {
+      "origen": "emil@f2a50de",
+      "sha256": "d1473a482658bf0a4158a974a0a60aa842d87ec104e448a44ca25a558c61e985"
+    },
+    "emil-apple-design": {
+      "origen": "emil@f2a50de",
+      "sha256": "db259f690231ac8af0fee7235c50bb9d2ea18c463833ac1675dfa773927b66ad"
+    },
+    "emil-ask-emil": {
+      "origen": "emil@f2a50de",
+      "sha256": "6a67010d0c169cebfbaab278e44e7c60ad7c73ebdf32142d5a251a0faa8f2829"
+    },
+    "emil-ask-sonner": {
+      "origen": "emil@f2a50de",
+      "sha256": "188c2a64c8eff5a4cc924f2aa79cfb5d4e3cf5a5ba240a3c28da565b8ca626fa"
+    },
+    "emil-break-ui": {
+      "origen": "emil@f2a50de",
+      "sha256": "c03b732bcdedc096c3d73ed197b77def987242d17ee0be7308c86eb42efa50bb"
+    },
+    "emil-choreograph": {
+      "origen": "emil@f2a50de",
+      "sha256": "fa565322aafe4b82e43e0d1176c714eaa8b0684c7ebcb82a04fa7c06416a9a6b"
+    },
+    "emil-design-eng": {
+      "origen": "emil@f2a50de",
+      "sha256": "9a1a7b1ac3087fb3c2bdee9380f19a85c252099e794abd3df0bfb8c1d483be56"
+    },
+    "emil-find-animation-opportunities": {
+      "origen": "emil@f2a50de",
+      "sha256": "fb3a86766cffffaadb41b7054020940ca8b567d48eac90b2695507020528b7d7"
+    },
+    "emil-fix-layout-shift": {
+      "origen": "emil@f2a50de",
+      "sha256": "8007d0c6098de4e0f7019bf58ccc3ac54efa80345d28656858d44817b425c52f"
+    },
+    "emil-gestures": {
+      "origen": "emil@f2a50de",
+      "sha256": "5416c49536edf18ba9967853253f26368e7824a8cd613ac1f908512d587cb439"
+    },
+    "emil-improve-animations": {
+      "origen": "emil@f2a50de",
+      "sha256": "f21bb4112f3f22546f2275ff9ed4f2acac9aa21c123f5103c5edc809ec6457b9"
+    },
+    "emil-learn-taste": {
+      "origen": "emil@f2a50de",
+      "sha256": "4ed60846a4705113d61c2a3430e874b01018e76fb78fc86987b2c0427f43b464"
+    },
+    "emil-mobile-native": {
+      "origen": "emil@f2a50de",
+      "sha256": "2b09a223eb775e01f655cec490d3f64c099882b48050c940247b19e28168a03c"
+    },
+    "emil-pick-ui-library": {
+      "origen": "emil@f2a50de",
+      "sha256": "0e7698a9131b026f9015eca14a38f78d41807b56be6dd2d01ac1042a1deaeb67"
+    },
+    "emil-prototype": {
+      "origen": "emil@f2a50de",
+      "sha256": "582427a8738b4f1df8d05ec30f414e5f493e6555ad192f36195f6aee4d5a0b7f"
+    },
+    "emil-remove-animations": {
+      "origen": "emil@f2a50de",
+      "sha256": "2ea12b1284f42a8ed21199f3a3888882068089f1c49eafa7cc916eca73c174fa"
+    },
+    "emil-review-animations": {
+      "origen": "emil@f2a50de",
+      "sha256": "fad49ab1699d0730d297ddbcd53f90b010c999d2f9ca4670d3c56e199a734f96"
+    },
+    "emil-write-swift": {
+      "origen": "emil@f2a50de",
+      "sha256": "172faf36423620284571a6996ad10ba6bb57729ac395ee97879119950e052a63"
+    },
+    "frontend-design": {
+      "origen": "anthropic@6e83444",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    },
+    "ux-ui-master": {
+      "origen": "derivada de ~/.claude/skills/ux-ui-master/SKILL.md",
+      "sha256": "4049f5f42fe7b7c6e2f098eb708645285eda0da06ffc5f43366ca58833405b45"
+    }
+  }
+}

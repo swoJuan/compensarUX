@@ -5,8 +5,16 @@
     "prefijo": "mcp__plugin_playwright_playwright__"
   },
   "kiro": {
-    "_nota": "Nombre del servidor en ~/.kiro/settings/mcp.json. null = no configurado en Kiro; los agentes Kiro no reciben herramientas Playwright hasta que exista.",
-    "servidor": null
+    "_nota": "Servidor MCP que se declararía dentro del perfil Kiro de cada agente con permisos.playwright. autorizado=false: PENDIENTE DE AUTORIZACIÓN CORPORATIVA (OneClickUX); no se genera en Kiro. Claude Code no depende de este bloque.",
+    "servidor": "playwright",
+    "comando": "npx",
+    "args": [
+      "-y",
+      "@playwright/mcp@0.0.86",
+      "--output-dir",
+      "/tmp/compensar-playwright-mcp"
+    ],
+    "autorizado": false
   },
   "lectura": [
     "browser_navigate",

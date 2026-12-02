@@ -1,0 +1,51 @@
+{
+  "_descripcion": "Skills externas de diseño instaladas globalmente (~/.kiro/skills) con instalar-skills-kiro.mjs. NO AUTORIZADAS en Kiro por la restricción corporativa OneClickUX (ux-skill-isolation-guard): ningún perfil Kiro las carga (validar.mjs lo comprueba). Se conservan solo para una futura autorización. Claude Code usa sus propias instalaciones y no depende de este archivo.",
+  "origenes": {
+    "emil": {
+      "repo": "https://github.com/emilkowalski/skills.git",
+      "ref": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "licencia": "LICENSE"
+    },
+    "anthropic": {
+      "repo": "https://github.com/anthropics/skills.git",
+      "ref": "6e83444ffacecd38b93d1be8381967de84a427f6"
+    }
+  },
+  "emil": {
+    "_nota": "Todas las skills del repositorio se instalan con prefijo emil- (equivale a emil:<nombre> en Claude Code). Las de invocación solo por el usuario no se asignan a agentes.",
+    "prefijo": "emil-",
+    "excluir": []
+  },
+  "anthropic": [
+    {
+      "claude": "frontend-design:frontend-design",
+      "kiro": "frontend-design",
+      "ruta": "skills/frontend-design"
+    }
+  ],
+  "derivadas": [
+    {
+      "claude": "ux-ui-master",
+      "kiro": "ux-ui-master",
+      "origen": "~/.claude/skills/ux-ui-master/SKILL.md",
+      "nota": "Se genera a partir de la skill de Claude Code con sustituciones de nombres de herramientas; no se mantiene una copia manual."
+    }
+  ],
+  "verificadas": [
+    {
+      "claude": "impeccable",
+      "kiro": "impeccable",
+      "ruta": "~/.kiro/skills/impeccable",
+      "nota": "Instalada globalmente para Kiro con el instalador oficial (npx impeccable). Solo se verifica; no se reinstala."
+    }
+  ],
+  "sin_equivalente_kiro": {
+    "figma:figma-use": "En Kiro la guía de use_figma llega por el servidor Figma MCP (parámetro skillNames); no es una skill instalable.",
+    "figma:figma-generate-design": "Ídem."
+  },
+  "autorizado": false,
+  "design_hook": {
+    "autorizado": false,
+    "nota": "Design Hook de Kiro (.kiro/hooks/compensar-design-hook.json) generado con enabled=false hasta autorización corporativa."
+  }
+}

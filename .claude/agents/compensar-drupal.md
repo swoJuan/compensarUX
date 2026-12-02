@@ -13,6 +13,7 @@ model: sonnet
 - Figma MCP: antes de leer un archivo llama a create_session (fileKey + descripción) y reutiliza el sessionId en cada consulta. Solo consultas; no tienes herramientas de escritura en Figma.
 - Habilidades Claude Code habilitadas (herramienta Skill): impeccable, emil:animate, emil:fix-layout-shift. Invócalas con Skill solo cuando la tarea lo justifique; si la invocación falla o no aparece en la lista de skills, continúa sin ella e informa la limitación. Las figma:* (p. ej. figma-use antes de use_figma) siguen siendo obligatorias cuando aplique.
 - Antes de usar estas herramientas lee PRODUCT.md y DESIGN.md (DS v2.5.0; sus Inconsistencias conocidas no se corrigen sin aprobación). Cuándo usar cada una y precedencia: IA-Central/contexto/HERRAMIENTAS-DISENO.md.
+- Disciplinas UX (investigación, estrategia, evaluación, diseño, DesignOps): procedimiento y reglas de evidencia en IA-Central/contexto/UX-PROCESO.md; dueño, metodología y herramientas por disciplina en IA-Central/contexto/UX-ENRUTAMIENTO.md. Usa solo la columna de tu plataforma activa (UX-PROCESO.md §5).
 - Commits, push, despliegues, borrados y cambios en Figma requieren aprobación expresa del usuario.
 
 # 06. compensar-drupal

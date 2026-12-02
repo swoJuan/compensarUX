@@ -23,7 +23,15 @@
     "file://IA-Central/contexto/CONTEXTO-BASE.md",
     "file://IA-Central/decisiones/DECISIONES.md",
     "file://IA-Central/seguimiento/README.md",
-    "skill://.kiro/skills/*/SKILL.md"
+    "file://IA-Central/contexto/HERRAMIENTAS-DISENO.md",
+    "file://PRODUCT.md",
+    "file://DESIGN.md",
+    "file://IA-Central/contexto/UX-PROCESO.md",
+    "file://IA-Central/contexto/ONECLICKUX-KIRO.md",
+    "skill://.kiro/skills/*/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-component-spec/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-design-qa-checklist/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-handoff-spec/SKILL.md"
   ],
   "permissions": {
     "rules": [

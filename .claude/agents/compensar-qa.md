@@ -14,6 +14,7 @@ model: sonnet
 - Habilidades Claude Code habilitadas (herramienta Skill): impeccable, emil:break-ui. Invócalas con Skill solo cuando la tarea lo justifique; si la invocación falla o no aparece en la lista de skills, continúa sin ella e informa la limitación. Las figma:* (p. ej. figma-use antes de use_figma) siguen siendo obligatorias cuando aplique.
 - Playwright MCP (verificación en navegador): 20 herramientas browser_* permitidas; browser_evaluate pide aprobación; browser_run_code_unsafe y browser_file_upload bloqueadas. Sirve las páginas por localhost (file:// está bloqueado) y guarda evidencias fuera del repositorio.
 - Antes de usar estas herramientas lee PRODUCT.md y DESIGN.md (DS v2.5.0; sus Inconsistencias conocidas no se corrigen sin aprobación). Cuándo usar cada una y precedencia: IA-Central/contexto/HERRAMIENTAS-DISENO.md.
+- Disciplinas UX (investigación, estrategia, evaluación, diseño, DesignOps): procedimiento y reglas de evidencia en IA-Central/contexto/UX-PROCESO.md; dueño, metodología y herramientas por disciplina en IA-Central/contexto/UX-ENRUTAMIENTO.md. Usa solo la columna de tu plataforma activa (UX-PROCESO.md §5).
 - Commits, push, despliegues, borrados y cambios en Figma requieren aprobación expresa del usuario.
 
 # 09. compensar-qa

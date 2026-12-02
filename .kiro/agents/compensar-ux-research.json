@@ -1,0 +1,97 @@
+{
+  "name": "compensar-ux-research",
+  "description": "Investigación UX cualitativa y cuantitativa: entrevistas, encuestas, benchmarking, usabilidad, Maze, síntesis y métricas.",
+  "prompt": "file://../../IA-Central/agentes/compensar-ux-research.md",
+  "tools": [
+    "read",
+    "shell",
+    "web",
+    "@figma/create_session",
+    "@figma/whoami",
+    "@figma/get_metadata",
+    "@figma/get_design_context",
+    "@figma/get_screenshot",
+    "@figma/get_variable_defs",
+    "@figma/search_design_system",
+    "@figma/get_libraries",
+    "@figma/get_code_connect_map",
+    "@figma/get_figjam",
+    "@figma/get_comments"
+  ],
+  "includeMcpJson": true,
+  "resources": [
+    "file://AGENTS.md",
+    "file://IA-Central/contexto/CONTEXTO-BASE.md",
+    "file://IA-Central/decisiones/DECISIONES.md",
+    "file://IA-Central/seguimiento/README.md",
+    "file://IA-Central/contexto/HERRAMIENTAS-DISENO.md",
+    "file://PRODUCT.md",
+    "file://DESIGN.md",
+    "file://IA-Central/contexto/UX-PROCESO.md",
+    "file://IA-Central/contexto/ONECLICKUX-KIRO.md",
+    "skill://.kiro/skills/*/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-a-b-test-design/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-accessibility-test-plan/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-affinity-diagram/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-card-sort-analysis/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-click-test-plan/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-competitive-analysis/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-critique-brand-consistency/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-data-visualization/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-design-impact-reporting/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-diary-study-plan/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-empathy-map/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-information-architecture/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-interview-script/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-jobs-to-be-done/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-metrics-definition/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-research-repository/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-summarize-interview/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-survey-design/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-test-scenario/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-usability-test-plan/SKILL.md",
+    "skill://~/.kiro/skills/oneclick-ux-user-persona/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          "*"
+        ],
+        "effect": "ask"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "*"
+        ],
+        "effect": "ask"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "figma/create_session",
+          "figma/whoami",
+          "figma/get_metadata",
+          "figma/get_design_context",
+          "figma/get_screenshot",
+          "figma/get_variable_defs",
+          "figma/search_design_system",
+          "figma/get_libraries",
+          "figma/get_code_connect_map",
+          "figma/get_figjam",
+          "figma/get_comments"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*"
+        ],
+        "effect": "ask"
+      }
+    ]
+  }
+}

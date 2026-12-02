@@ -10,6 +10,7 @@ model: sonnet
 ## Permisos de este agente (generado desde manifest.json)
 - Rol: entregas. Figma: ninguna.
 - Escritura local autorizada: Flujos/entregables/, Core-Design-System/dist/, Flujos/prototipos/dist/, Flujos/portal/versiones.json, Flujos/versiones/, Flujos/portal/catalogo.json, sitio/. Fuera de esas rutas no modifiques archivos; propón el cambio al orquestador.
+- Disciplinas UX (investigación, estrategia, evaluación, diseño, DesignOps): procedimiento y reglas de evidencia en IA-Central/contexto/UX-PROCESO.md; dueño, metodología y herramientas por disciplina en IA-Central/contexto/UX-ENRUTAMIENTO.md. Usa solo la columna de tu plataforma activa (UX-PROCESO.md §5).
 - Commits, push, despliegues, borrados y cambios en Figma requieren aprobación expresa del usuario.
 
 # 10. compensar-entregas
