@@ -27,7 +27,9 @@
       "mcp__0411c894-103e-4391-a44d-77cad5a56fc3__weave_run_tool",
       "mcp__0411c894-103e-4391-a44d-77cad5a56fc3__weave_run_model",
       "mcp__0411c894-103e-4391-a44d-77cad5a56fc3__weave_upload_asset",
-      "mcp__0411c894-103e-4391-a44d-77cad5a56fc3__weave_cancel_tool_run"
+      "mcp__0411c894-103e-4391-a44d-77cad5a56fc3__weave_cancel_tool_run",
+      "mcp__plugin_playwright_playwright__browser_run_code_unsafe",
+      "mcp__plugin_playwright_playwright__browser_file_upload"
     ],
     "ask": [
       "Bash(git commit:*)",
@@ -39,7 +41,8 @@
       "Bash(npm run deploy:*)",
       "mcp__0411c894-103e-4391-a44d-77cad5a56fc3__use_figma",
       "mcp__0411c894-103e-4391-a44d-77cad5a56fc3__send_code_to_figma",
-      "mcp__0411c894-103e-4391-a44d-77cad5a56fc3__generate_diagram"
+      "mcp__0411c894-103e-4391-a44d-77cad5a56fc3__generate_diagram",
+      "mcp__plugin_playwright_playwright__browser_evaluate"
     ]
   }
 }

@@ -35,7 +35,13 @@
         "Bash"
       ],
       "skills_claude": [
-        "frontend-design:frontend-design"
+        "ux-ui-master",
+        "frontend-design:frontend-design",
+        "impeccable",
+        "emil:emil-design-eng",
+        "emil:find-animation-opportunities",
+        "figma:figma-use",
+        "figma:figma-generate-design"
       ]
     }
   },
@@ -54,6 +60,10 @@
         "Grep",
         "Glob",
         "Bash"
+      ],
+      "skills_claude": [
+        "impeccable",
+        "emil:improve-animations"
       ]
     }
   },
@@ -79,6 +89,14 @@
         "Bash",
         "Write",
         "Edit"
+      ],
+      "skills_claude": [
+        "impeccable",
+        "emil:animate",
+        "emil:choreograph",
+        "emil:animation-performance",
+        "emil:fix-layout-shift",
+        "emil:remove-animations"
       ]
     }
   },
@@ -118,6 +136,11 @@
         "Bash",
         "Write",
         "Edit"
+      ],
+      "skills_claude": [
+        "impeccable",
+        "emil:animate",
+        "emil:fix-layout-shift"
       ]
     }
   },
@@ -140,6 +163,11 @@
         "Bash",
         "Write",
         "Edit"
+      ],
+      "skills_claude": [
+        "impeccable",
+        "emil:animate",
+        "emil:fix-layout-shift"
       ]
     }
   },
@@ -163,6 +191,14 @@
         "Bash",
         "Write",
         "Edit"
+      ],
+      "skills_claude": [
+        "impeccable",
+        "emil:animate",
+        "emil:fix-layout-shift",
+        "emil:mobile-native",
+        "emil:gestures",
+        "emil:apple-design"
       ]
     }
   },
@@ -181,7 +217,12 @@
         "Grep",
         "Glob",
         "Bash"
-      ]
+      ],
+      "skills_claude": [
+        "impeccable",
+        "emil:break-ui"
+      ],
+      "playwright": true
     }
   },
   {
@@ -233,6 +274,9 @@
         "Bash",
         "Write",
         "Edit"
+      ],
+      "skills_claude": [
+        "impeccable"
       ]
     }
   }

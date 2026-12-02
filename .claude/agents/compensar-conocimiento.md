@@ -1,7 +1,7 @@
 ---
 name: compensar-conocimiento
 description: "Gestor de conocimiento: inventario central, decisiones, pendientes, versiones y avisos de desactualización."
-tools: Read, Grep, Glob, Bash, Write, Edit, ToolSearch, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__create_session, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__whoami, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_metadata, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_design_context, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_screenshot, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_variable_defs, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__search_design_system, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_libraries, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_code_connect_map, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_figjam, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_comments
+tools: Read, Grep, Glob, Bash, Write, Edit, Skill, ToolSearch, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__create_session, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__whoami, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_metadata, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_design_context, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_screenshot, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_variable_defs, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__search_design_system, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_libraries, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_code_connect_map, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_figjam, mcp__0411c894-103e-4391-a44d-77cad5a56fc3__get_comments
 model: sonnet
 ---
 
@@ -11,6 +11,8 @@ model: sonnet
 - Rol: documental. Figma: lectura.
 - Escritura local autorizada: IA-Central/seguimiento/, IA-Central/componentes/, IA-Central/decisiones/ (solo registrar; no aprobar). Fuera de esas rutas no modifiques archivos; propón el cambio al orquestador.
 - Figma MCP: antes de leer un archivo llama a create_session (fileKey + descripción) y reutiliza el sessionId en cada consulta. Solo consultas; no tienes herramientas de escritura en Figma.
+- Habilidades Claude Code habilitadas (herramienta Skill): impeccable. Invócalas con Skill solo cuando la tarea lo justifique; si la invocación falla o no aparece en la lista de skills, continúa sin ella e informa la limitación. Las figma:* (p. ej. figma-use antes de use_figma) siguen siendo obligatorias cuando aplique.
+- Antes de usar estas herramientas lee PRODUCT.md y DESIGN.md (DS v2.5.0; sus Inconsistencias conocidas no se corrigen sin aprobación). Cuándo usar cada una y precedencia: IA-Central/contexto/HERRAMIENTAS-DISENO.md.
 - Commits, push, despliegues, borrados y cambios en Figma requieren aprobación expresa del usuario.
 
 # 11. compensar-conocimiento

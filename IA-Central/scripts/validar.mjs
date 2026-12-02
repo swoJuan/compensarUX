@@ -56,10 +56,44 @@ test('Habilidades Claude (Skill) por agente',()=>{
   if(sk.length&&!tools.includes('Skill'))throw Error(a.slug+' declara skills_claude pero no tiene la herramienta Skill');
   if(!sk.length&&tools.includes('Skill'))throw Error(a.slug+' tiene Skill sin declarar skills_claude');
   if(read('.kiro/agents/'+a.slug+'.json').tools.some(t=>/skill/i.test(t)))throw Error(a.slug+' (Kiro) no debe recibir herramientas de habilidades Claude');
-  for(const s of sk){const [plug,name]=s.split(':');const home=process.env.HOME||'';
-   const found=[path.join(home,'.claude/plugins/marketplaces')].some(d=>fs.existsSync(d)&&fs.readdirSync(d).some(mk=>fs.existsSync(path.join(d,mk,'plugins',plug,'skills',name||plug,'SKILL.md'))));
-   if(!found)console.warn('AVISO',a.slug+': no se encontró localmente el plugin '+s+' (puede estar deshabilitado; el agente debe informar la limitación)');}
+  for(const s of sk){const f=skillFile(s);
+   if(!f){console.warn('AVISO',a.slug+': no se encontró localmente la skill '+s+' (puede estar deshabilitada; el agente debe informar la limitación)');continue;}
+   if(/^disable-model-invocation:\s*true/m.test(fs.readFileSync(f,'utf8')))throw Error(a.slug+': '+s+' solo la puede invocar el usuario; no es asignable a un agente');}
  }
+});
+// Localiza el SKILL.md real: skill de usuario (~/.claude/skills/<n>) o de plugin (<plugin>:<n>) en marketplaces o caché.
+function skillFile(s){const home=process.env.HOME||'';const [plug,name]=s.includes(':')?s.split(':'):[null,s];
+ if(!plug){const p=path.join(home,'.claude/skills',name,'SKILL.md');return fs.existsSync(p)?p:null;}
+ const cands=[];const mk=path.join(home,'.claude/plugins/marketplaces');
+ if(fs.existsSync(mk))for(const m of fs.readdirSync(mk)){cands.push(path.join(mk,m,'plugins',plug,'skills',name,'SKILL.md'),path.join(mk,m,'external_plugins',plug,'skills',name,'SKILL.md'),path.join(mk,m,'skills',name,'SKILL.md'));}
+ const cache=path.join(home,'.claude/plugins/cache');
+ if(fs.existsSync(cache))for(const m of fs.readdirSync(cache)){const pd=path.join(cache,m,plug);if(fs.existsSync(pd))for(const v of fs.readdirSync(pd))cands.push(path.join(pd,v,'skills',name,'SKILL.md'));}
+ return cands.find(p=>fs.existsSync(p))||null;}
+test('Restricciones Playwright MCP (solo agentes autorizados)',()=>{
+ const pw=read('IA-Central/agentes/playwright-mcp.json');const pre=process.env.COMPENSAR_PLAYWRIGHT_MCP_PREFIX||pw.claude.prefijo;
+ const st=read('.claude/settings.json').permissions;
+ for(const t of pw.bloqueadas)if(!st.deny.includes(pre+t))throw Error('settings.json no bloquea '+pre+t);
+ for(const t of pw.con_aprobacion)if(!st.ask.includes(pre+t))throw Error('settings.json no pide aprobación para '+pre+t);
+ for(const a of m){
+  const md=fs.readFileSync(path.join(root,'.claude/agents',a.slug+'.md'),'utf8');const tools=(md.match(/^tools: (.*)$/m)||[,''])[1].split(', ');
+  const has=tools.filter(t=>t.startsWith(pre));
+  if(a.permisos.playwright!==true&&has.length)throw Error(a.slug+' tiene Playwright sin permisos.playwright');
+  if(a.permisos.playwright===true){
+   const falta=[...pw.lectura,...pw.con_aprobacion].filter(t=>!tools.includes(pre+t));if(falta.length)throw Error(a.slug+' sin '+falta.join(', '));
+   if(!tools.includes('ToolSearch'))throw Error(a.slug+' necesita ToolSearch para cargar Playwright');}
+  if(tools.some(t=>pw.bloqueadas.some(b=>t===pre+b)))throw Error(a.slug+' tiene una herramienta Playwright bloqueada');
+  const k=read('.kiro/agents/'+a.slug+'.json');
+  if(!pw.kiro.servidor&&k.tools.some(t=>/playwright/i.test(t)))throw Error(a.slug+' (Kiro) recibe Playwright sin servidor configurado');
+ }
+});
+test('Contexto de diseño (PRODUCT.md, DESIGN.md, matriz de herramientas)',()=>{
+ for(const f of ['PRODUCT.md','DESIGN.md','IA-Central/contexto/HERRAMIENTAS-DISENO.md'])if(!fs.existsSync(path.join(root,f)))throw Error('falta '+f);
+ const orq=fs.readFileSync(path.join(root,'IA-Central/agentes/compensar-orquestador.md'),'utf8');
+ if(!orq.includes('HERRAMIENTAS-DISENO.md'))throw Error('el orquestador no aplica la matriz de herramientas de diseño');
+ if(!fs.readFileSync(path.join(root,'AGENTS.md'),'utf8').includes('DESIGN.md'))throw Error('AGENTS.md no incluye DESIGN.md en el orden de lectura');
+ for(const a of m){const p=a.permisos;if(!(Array.isArray(p.skills_claude)&&p.skills_claude.length)&&p.playwright!==true)continue;
+  const md=fs.readFileSync(path.join(root,'.claude/agents',a.slug+'.md'),'utf8');if(!md.includes('HERRAMIENTAS-DISENO.md'))throw Error(a.slug+' (Claude) no referencia la matriz');
+  const r=read('.kiro/agents/'+a.slug+'.json').resources;for(const x of ['file://DESIGN.md','file://PRODUCT.md','file://IA-Central/contexto/HERRAMIENTAS-DISENO.md'])if(!r.includes(x))throw Error(a.slug+' (Kiro) sin recurso '+x);}
 });
 console.log(`\n${failures?'FALLÓ':'APROBADO'}: ${failures} validaciones fallidas`);
 process.exitCode=failures?1:0;

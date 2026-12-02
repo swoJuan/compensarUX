@@ -1,0 +1,896 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T16:31:49.499Z",
+  "title": "Design System: Compensar Medicina Prepagada",
+  "extensions": {
+    "colorMeta": {
+      "brand-40": {
+        "role": "primary",
+        "displayName": "Durazno Claro",
+        "tonalRamp": [
+          "#cc5200",
+          "#e63f0c",
+          "#ff6600",
+          "#ff8533",
+          "#ffa366",
+          "#ffc299",
+          "#ffe6d6"
+        ]
+      },
+      "brand-50": {
+        "role": "primary",
+        "displayName": "Durazno",
+        "tonalRamp": [
+          "#cc5200",
+          "#e63f0c",
+          "#ff6600",
+          "#ff8533",
+          "#ffa366",
+          "#ffc299",
+          "#ffe6d6"
+        ]
+      },
+      "brand-60": {
+        "role": "primary",
+        "displayName": "Naranja Suave",
+        "tonalRamp": [
+          "#cc5200",
+          "#e63f0c",
+          "#ff6600",
+          "#ff8533",
+          "#ffa366",
+          "#ffc299",
+          "#ffe6d6"
+        ]
+      },
+      "brand-70": {
+        "role": "primary",
+        "displayName": "Naranja Vivo",
+        "tonalRamp": [
+          "#cc5200",
+          "#e63f0c",
+          "#ff6600",
+          "#ff8533",
+          "#ffa366",
+          "#ffc299",
+          "#ffe6d6"
+        ]
+      },
+      "brand-80": {
+        "role": "primary",
+        "displayName": "Naranja Compensar",
+        "tonalRamp": [
+          "#cc5200",
+          "#e63f0c",
+          "#ff6600",
+          "#ff8533",
+          "#ffa366",
+          "#ffc299",
+          "#ffe6d6"
+        ]
+      },
+      "brand-90": {
+        "role": "primary",
+        "displayName": "Naranja Brasa",
+        "tonalRamp": [
+          "#cc5200",
+          "#e63f0c",
+          "#ff6600",
+          "#ff8533",
+          "#ffa366",
+          "#ffc299",
+          "#ffe6d6"
+        ]
+      },
+      "brand-100": {
+        "role": "primary",
+        "displayName": "Naranja Tostado",
+        "tonalRamp": [
+          "#cc5200",
+          "#e63f0c",
+          "#ff6600",
+          "#ff8533",
+          "#ffa366",
+          "#ffc299",
+          "#ffe6d6"
+        ]
+      },
+      "brand-80-dark": {
+        "role": "primary",
+        "displayName": "Naranja Durazno (Dark)",
+        "tonalRamp": [
+          "#cc5200",
+          "#e63f0c",
+          "#ff6600",
+          "#ff8533",
+          "#ffa366",
+          "#ffc299",
+          "#ffe6d6"
+        ]
+      },
+      "brand-80-hc": {
+        "role": "primary",
+        "displayName": "Amarillo Señal (Alto contraste)"
+      },
+      "violet-5": {
+        "role": "secondary",
+        "displayName": "Violeta Bruma",
+        "tonalRamp": [
+          "#322064",
+          "#4e3199",
+          "#5b3ab4",
+          "#6d4cc5",
+          "#8367ce",
+          "#c1b3e7",
+          "#e0d9f3",
+          "#efecf9"
+        ]
+      },
+      "violet-10": {
+        "role": "secondary",
+        "displayName": "Violeta Niebla",
+        "tonalRamp": [
+          "#322064",
+          "#4e3199",
+          "#5b3ab4",
+          "#6d4cc5",
+          "#8367ce",
+          "#c1b3e7",
+          "#e0d9f3",
+          "#efecf9"
+        ]
+      },
+      "violet-50": {
+        "role": "secondary",
+        "displayName": "Violeta Medicina",
+        "tonalRamp": [
+          "#322064",
+          "#4e3199",
+          "#5b3ab4",
+          "#6d4cc5",
+          "#8367ce",
+          "#c1b3e7",
+          "#e0d9f3",
+          "#efecf9"
+        ]
+      },
+      "violet-70": {
+        "role": "secondary",
+        "displayName": "Violeta Profundo",
+        "tonalRamp": [
+          "#322064",
+          "#4e3199",
+          "#5b3ab4",
+          "#6d4cc5",
+          "#8367ce",
+          "#c1b3e7",
+          "#e0d9f3",
+          "#efecf9"
+        ]
+      },
+      "accent-30": {
+        "role": "tertiary",
+        "displayName": "Teal Hielo",
+        "tonalRamp": [
+          "#03838a",
+          "#24939d",
+          "#47a4af",
+          "#6bb4c0",
+          "#8fc5d0",
+          "#b3d7e0",
+          "#e1f7fe",
+          "#f2fcff"
+        ]
+      },
+      "accent-90": {
+        "role": "tertiary",
+        "displayName": "Teal Hover",
+        "tonalRamp": [
+          "#03838a",
+          "#24939d",
+          "#47a4af",
+          "#6bb4c0",
+          "#8fc5d0",
+          "#b3d7e0",
+          "#e1f7fe",
+          "#f2fcff"
+        ]
+      },
+      "accent-100": {
+        "role": "tertiary",
+        "displayName": "Teal Acento",
+        "tonalRamp": [
+          "#03838a",
+          "#24939d",
+          "#47a4af",
+          "#6bb4c0",
+          "#8fc5d0",
+          "#b3d7e0",
+          "#e1f7fe",
+          "#f2fcff"
+        ]
+      },
+      "neutral-white": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "neutral-10": {
+        "role": "neutral",
+        "displayName": "Niebla",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "neutral-20": {
+        "role": "neutral",
+        "displayName": "Gris Línea",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "neutral-30": {
+        "role": "neutral",
+        "displayName": "Gris Borde",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "neutral-50": {
+        "role": "neutral",
+        "displayName": "Gris Deshabilitado",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "neutral-70": {
+        "role": "neutral",
+        "displayName": "Gris Medio",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "neutral-80": {
+        "role": "neutral",
+        "displayName": "Grafito",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "neutral-90": {
+        "role": "neutral",
+        "displayName": "Carbón (fondo Dark)",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "neutral-100-negro": {
+        "role": "neutral",
+        "displayName": "Negro Compensar",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "neutral-black": {
+        "role": "neutral",
+        "displayName": "Negro Puro (Alto contraste)",
+        "tonalRamp": [
+          "#111111",
+          "#292929",
+          "#333333",
+          "#666666",
+          "#a4a4a4",
+          "#cccccc",
+          "#e0e0e0",
+          "#f5f5f5"
+        ]
+      },
+      "gray-5": {
+        "role": "neutral",
+        "displayName": "Gris Cálido Claro",
+        "tonalRamp": [
+          "#383333",
+          "#4d4746",
+          "#786e6c",
+          "#a09796",
+          "#c6c1c0",
+          "#d9d5d5",
+          "#eceaea",
+          "#f8f7f7"
+        ]
+      },
+      "gray-20": {
+        "role": "neutral",
+        "displayName": "Gris Cálido",
+        "tonalRamp": [
+          "#383333",
+          "#4d4746",
+          "#786e6c",
+          "#a09796",
+          "#c6c1c0",
+          "#d9d5d5",
+          "#eceaea",
+          "#f8f7f7"
+        ]
+      },
+      "success-bg": {
+        "role": "state",
+        "displayName": "Éxito fondo",
+        "tonalRamp": [
+          "#0d3d1f",
+          "#166936",
+          "#0b853d",
+          "#22a152",
+          "#44bd75",
+          "#9fe0b8",
+          "#e6f7e8",
+          "#f7faf8"
+        ]
+      },
+      "success-border": {
+        "role": "state",
+        "displayName": "Éxito borde",
+        "tonalRamp": [
+          "#0d3d1f",
+          "#166936",
+          "#0b853d",
+          "#22a152",
+          "#44bd75",
+          "#9fe0b8",
+          "#e6f7e8",
+          "#f7faf8"
+        ]
+      },
+      "success-icon": {
+        "role": "state",
+        "displayName": "Éxito icono",
+        "tonalRamp": [
+          "#0d3d1f",
+          "#166936",
+          "#0b853d",
+          "#22a152",
+          "#44bd75",
+          "#9fe0b8",
+          "#e6f7e8",
+          "#f7faf8"
+        ]
+      },
+      "success-text": {
+        "role": "state",
+        "displayName": "Éxito texto",
+        "tonalRamp": [
+          "#0d3d1f",
+          "#166936",
+          "#0b853d",
+          "#22a152",
+          "#44bd75",
+          "#9fe0b8",
+          "#e6f7e8",
+          "#f7faf8"
+        ]
+      },
+      "error-bg": {
+        "role": "state",
+        "displayName": "Error fondo",
+        "tonalRamp": [
+          "#521a14",
+          "#7d291f",
+          "#9e3328",
+          "#d14434",
+          "#db7165",
+          "#ebada7",
+          "#f2d8d5",
+          "#f7eeed"
+        ]
+      },
+      "error-border": {
+        "role": "state",
+        "displayName": "Error borde",
+        "tonalRamp": [
+          "#521a14",
+          "#7d291f",
+          "#9e3328",
+          "#d14434",
+          "#db7165",
+          "#ebada7",
+          "#f2d8d5",
+          "#f7eeed"
+        ]
+      },
+      "error-icon": {
+        "role": "state",
+        "displayName": "Error icono",
+        "tonalRamp": [
+          "#521a14",
+          "#7d291f",
+          "#9e3328",
+          "#d14434",
+          "#db7165",
+          "#ebada7",
+          "#f2d8d5",
+          "#f7eeed"
+        ]
+      },
+      "error-field": {
+        "role": "state",
+        "displayName": "Error de campo",
+        "tonalRamp": [
+          "#521a14",
+          "#7d291f",
+          "#9e3328",
+          "#d14434",
+          "#db7165",
+          "#ebada7",
+          "#f2d8d5",
+          "#f7eeed"
+        ]
+      },
+      "error-text": {
+        "role": "state",
+        "displayName": "Error texto",
+        "tonalRamp": [
+          "#521a14",
+          "#7d291f",
+          "#9e3328",
+          "#d14434",
+          "#db7165",
+          "#ebada7",
+          "#f2d8d5",
+          "#f7eeed"
+        ]
+      },
+      "error-mandatory": {
+        "role": "state",
+        "displayName": "Obligatorio",
+        "tonalRamp": [
+          "#521a14",
+          "#7d291f",
+          "#9e3328",
+          "#d14434",
+          "#db7165",
+          "#ebada7",
+          "#f2d8d5",
+          "#f7eeed"
+        ]
+      },
+      "warning-bg": {
+        "role": "state",
+        "displayName": "Advertencia fondo",
+        "tonalRamp": [
+          "#634a1a",
+          "#967229",
+          "#bf9034",
+          "#ffc154",
+          "#fcce72",
+          "#fce1ac",
+          "#fff2d9",
+          "#fff9ef"
+        ]
+      },
+      "warning-border": {
+        "role": "state",
+        "displayName": "Advertencia borde",
+        "tonalRamp": [
+          "#634a1a",
+          "#967229",
+          "#bf9034",
+          "#ffc154",
+          "#fcce72",
+          "#fce1ac",
+          "#fff2d9",
+          "#fff9ef"
+        ]
+      },
+      "warning-icon-bg": {
+        "role": "state",
+        "displayName": "Advertencia icono",
+        "tonalRamp": [
+          "#634a1a",
+          "#967229",
+          "#bf9034",
+          "#ffc154",
+          "#fcce72",
+          "#fce1ac",
+          "#fff2d9",
+          "#fff9ef"
+        ]
+      },
+      "info-bg": {
+        "role": "state",
+        "displayName": "Información fondo",
+        "tonalRamp": [
+          "#2d4a67",
+          "#18428f",
+          "#1f53b5",
+          "#296ff0",
+          "#5c91f2",
+          "#9fbef5",
+          "#d4e2fa",
+          "#e6f1fb"
+        ]
+      },
+      "info-border": {
+        "role": "state",
+        "displayName": "Información borde"
+      },
+      "info-icon": {
+        "role": "state",
+        "displayName": "Información icono"
+      },
+      "info-text": {
+        "role": "state",
+        "displayName": "Información texto",
+        "tonalRamp": [
+          "#2d4a67",
+          "#18428f",
+          "#1f53b5",
+          "#296ff0",
+          "#5c91f2",
+          "#9fbef5",
+          "#d4e2fa",
+          "#e6f1fb"
+        ]
+      },
+      "table-head": {
+        "role": "neutral",
+        "displayName": "Cabecera de tabla"
+      },
+      "table-filter": {
+        "role": "neutral",
+        "displayName": "Filtro de tabla"
+      },
+      "table-stripe": {
+        "role": "neutral",
+        "displayName": "Franja de tabla"
+      }
+    },
+    "typographyMeta": {
+      "display-l": {
+        "displayName": "Display L",
+        "purpose": "Heros de Drupal (desktop)."
+      },
+      "h1": {
+        "displayName": "H1",
+        "purpose": "Título de página."
+      },
+      "h5": {
+        "displayName": "H5",
+        "purpose": "Títulos de tarjeta."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Antetítulo en mayúsculas."
+      },
+      "body-l": {
+        "displayName": "Body L",
+        "purpose": "Texto base de interfaz (16 px)."
+      },
+      "button": {
+        "displayName": "Botón",
+        "purpose": "Etiqueta de botones."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-1",
+        "value": "0.125rem 0.3125rem 1rem rgba(0,0,0,.15)",
+        "purpose": "Tarjetas estáticas."
+      },
+      {
+        "name": "shadow-2",
+        "value": "0 0.5rem 1.5rem rgba(0,0,0,.15)",
+        "purpose": "Dropdowns y popovers."
+      },
+      {
+        "name": "shadow-3",
+        "value": "0 1rem 2.5rem rgba(0,0,0,.20)",
+        "purpose": "Modales."
+      },
+      {
+        "name": "shadow-4",
+        "value": "0 1.25rem 3.125rem rgba(0,0,0,.20)",
+        "purpose": "Drawers."
+      },
+      {
+        "name": "shadow-header",
+        "value": "0 0.25rem 0.25rem rgba(0,0,0,.25)",
+        "purpose": "Header fijo."
+      },
+      {
+        "name": "shadow-button-hover",
+        "value": "0.125rem 0.125rem 0.1875rem #ff9d5c",
+        "purpose": "Hover de primario y secundario."
+      },
+      {
+        "name": "shadow-button-special-hover",
+        "value": "0.125rem 0.125rem 0.1875rem #a28dda",
+        "purpose": "Hover del botón especial."
+      },
+      {
+        "name": "shadow-button-pressed",
+        "value": "inset 0 0.25rem 0.25rem rgba(0,0,0,.25)",
+        "purpose": "Botón presionado."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "100-120ms",
+        "purpose": "Pulsación y feedback táctil."
+      },
+      {
+        "name": "micro",
+        "value": "150-180ms ease",
+        "purpose": "Hover, foco, color, borde y sombra (por defecto)."
+      },
+      {
+        "name": "state",
+        "value": "200-250ms",
+        "purpose": "Acordeón, switch, tabs, stepper."
+      },
+      {
+        "name": "surface",
+        "value": "280-320ms cubic-bezier(.4,0,.2,1)",
+        "purpose": "Drawer, sidebar, bottom sheet, modal."
+      },
+      {
+        "name": "loop",
+        "value": "600-900ms linear",
+        "purpose": "Solo loading."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "576px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px"
+      },
+      {
+        "name": "xl",
+        "value": "1200px"
+      },
+      {
+        "name": "xxl",
+        "value": "1400px"
+      }
+    ],
+    "themes": {
+      "dark": {
+        "selector": "[data-theme='dark']",
+        "primary": "#ff9d5c",
+        "page": "#292929"
+      },
+      "highContrast": {
+        "selector": "[data-theme='high-contrast']",
+        "primary": "#ffff00",
+        "page": "#000000"
+      }
+    },
+    "zIndex": {
+      "bootstrap": {
+        "dropdown": 1000,
+        "sticky": 1020,
+        "fixed": 1030,
+        "modalBackdrop": 1040,
+        "modal": 1050,
+        "popover": 1070,
+        "tooltip": 1080
+      },
+      "aliases": {
+        "dropdown": 100,
+        "sticky": 200,
+        "header": 300,
+        "overlay": 400,
+        "modal": 500,
+        "toast": 600,
+        "tooltip": 700
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primario",
+      "description": "Acción principal única por vista; degradado corporativo protegido (DEC-001).",
+      "html": "<button class=\"ds-btn ds-btn-primario\">Continuar</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 32px;border:1.5px solid transparent;border-radius:24px;font-family:Roboto,sans-serif;font-size:1rem;font-weight:700;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}.ds-btn:focus-visible{outline:3px solid var(--color-focus-ring, #ff6600);outline-offset:3px}.ds-btn-primario{background:linear-gradient(180deg,var(--use-primary-default, #ff6600) 0%,var(--use-primary-hover, #e63f0c) 100%);color:#fff}.ds-btn-primario:hover{background:linear-gradient(180deg,var(--use-primary-active, #cc5200) 0%,var(--use-primary-default, #ff6600) 100%);box-shadow:2px 2px 3px #ff9d5c}.ds-btn-primario:active{background:var(--use-primary-active, #cc5200);box-shadow:inset 0 4px 4px rgba(0,0,0,.25)}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secundario",
+      "description": "Acción de apoyo con borde naranja.",
+      "html": "<button class=\"ds-btn2 ds-btn-secundario\">Volver</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 32px;border-radius:24px;font-family:Roboto,sans-serif;font-size:1rem;font-weight:700;line-height:1;cursor:pointer;transition:background .2s,box-shadow .2s}.ds-btn-secundario{background:transparent;color:#ff6600;border:1.5px solid #ff6600}.ds-btn-secundario:hover{background:color-mix(in srgb,#ff6600 8%,transparent);box-shadow:2px 2px 3px #ff9d5c}.ds-btn-secundario:active{background:color-mix(in srgb,#ff6600 14%,transparent)}.ds-btn-secundario:focus-visible{outline:3px solid #ff6600;outline-offset:3px}"
+    },
+    {
+      "name": "Botón terciario",
+      "kind": "button",
+      "refersTo": "button-terciario",
+      "description": "Acción menor, solo texto.",
+      "html": "<button class=\"ds-btn-terciario\">Ver detalle</button>",
+      "css": ".ds-btn-terciario{min-height:48px;padding:10px 32px;border:0;border-radius:24px;background:transparent;color:#ff6600;font-family:Roboto,sans-serif;font-size:1rem;font-weight:700;line-height:1;cursor:pointer;transition:color .2s}.ds-btn-terciario:hover{color:#e63f0c}.ds-btn-terciario:focus-visible{outline:3px solid #ff6600;outline-offset:3px}"
+    },
+    {
+      "name": "Botón especial",
+      "kind": "button",
+      "refersTo": "button-especial",
+      "description": "Acción de producto destacada en violeta.",
+      "html": "<button class=\"ds-btn-especial\">Conoce tu plan</button>",
+      "css": ".ds-btn-especial{min-height:48px;padding:10px 32px;border:0;border-radius:24px;background:linear-gradient(180deg,#6d4cc5 0%,#4e3199 100%);color:#fff;font-family:Roboto,sans-serif;font-size:1rem;font-weight:700;line-height:1;cursor:pointer;transition:background .2s,box-shadow .2s}.ds-btn-especial:hover{background:linear-gradient(180deg,#4e3199 0%,#6d4cc5 100%);box-shadow:2px 2px 3px #a28dda}.ds-btn-especial:focus-visible{outline:3px solid #ff6600;outline-offset:3px}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Input de 56 px; borde normal protegido (DEC-002), foco Figma 4527:13793.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Número de documento</span><input class=\"ds-input\" placeholder=\"Escribe tu número\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font-family:Roboto,sans-serif}.ds-field-label{font-size:1rem;color:#111}.ds-input{height:56px;padding:0 16px;border:1px solid #e0e0e0;border-radius:16px;background:#fff;color:#111;font:400 1rem/1 Roboto,sans-serif;outline:none;transition:border-color .18s,box-shadow .18s}.ds-input:hover{border-color:#e63f0c}.ds-input:focus-visible{border-color:#e63f0c;box-shadow:0 0 0 4px #ffe6d6}"
+    },
+    {
+      "name": "Tarjeta",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Contenedor con sombra ambiental y esquinas de 24 px.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">Plan Familiar</h3><p class=\"ds-card-body\">Cobertura para ti y tu núcleo familiar.</p></article>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:16px;max-width:398px;padding:24px;border:1px solid #e0e0e0;border-radius:24px;background:#fff;box-shadow:2px 5px 16px rgba(0,0,0,.15);font-family:Roboto,sans-serif;transition:border-color .2s,box-shadow .2s}.ds-card:hover{border-color:#e63f0c}.ds-card-title{margin:0;font-size:1.5rem;font-weight:700;line-height:1.3;color:#111}.ds-card-body{margin:0;font-size:1rem;line-height:1.5;color:#333}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Etiqueta en píldora de 16 px de radio.",
+      "html": "<span class=\"ds-tag\">Activo</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;min-height:29px;padding:4px 12px;border-radius:16px;background:#e6f7e8;color:#0d3d1f;font:400 .875rem/1.5 Roboto,sans-serif}"
+    },
+    {
+      "name": "Alerta informativa",
+      "kind": "custom",
+      "refersTo": "alert-info",
+      "description": "Mensaje de estado con icono de 32 px y radio de 12 px (fuera de escala, I-06).",
+      "html": "<div class=\"ds-alert\" role=\"status\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#5286bc\"/><rect x=\"11\" y=\"10\" width=\"2\" height=\"7\" fill=\"#fff\"/><rect x=\"11\" y=\"7\" width=\"2\" height=\"2\" fill=\"#fff\"/></svg><div><strong>Recuerda</strong><p>Tu cita queda confirmada al recibir el correo.</p></div></div>",
+      "css": ".ds-alert{display:flex;gap:8px;align-items:flex-start;min-height:78px;padding:16px;border:1px solid #6c9fd0;border-radius:12px;background:#e6f1fb;color:#2d4a67;font-family:Roboto,sans-serif}.ds-alert p{margin:4px 0 0;font-size:.875rem;line-height:1.5}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Consulta Cálida",
+    "overview": "El sistema se siente como una buena consulta médica: alguien cercano que explica las cosas con calma y deja claro el siguiente paso. El naranja corporativo aporta la calidez y se concentra en la acción principal y en los enlaces. El resto de la interfaz es blanca, gris neutro y con mucho aire, para que el afiliado lea su trámite sin ruido. Las formas son suaves y generosas (botones en píldora de 48 px, campos de 56 px, tarjetas con esquinas de 24 px) y transmiten amabilidad sin perder la precisión que exige un servicio de salud.\n\nLa densidad es media. En Drupal hay espacio para tarjetas y titulares grandes. En la ZT y en la APP la ambición se expresa con precisión: una columna en móvil, etiquetas siempre visibles y estados de error inequívocos. El sistema funciona en tres modos con la misma estructura: Light, Dark y Alto contraste (amarillo `#ffff00` sobre negro).\n\nLa implementación se apoya en Bootstrap 5 (intocable) con una capa propia de componentes `.mp-*` que consume tokens semánticos (`--use-*` y `--color-*`). Los nombres de variantes están en español (`--primario`, `--secundario`, `--terciario`, `--especial`).",
+    "keyCharacteristics": [
+      "Naranja corporativo (`brand-80`) en degradado vertical solo en la acción primaria; el violeta queda para la acción «especial».",
+      "Roboto en todo el sistema y Roboto Mono para código; titulares en Bold 700.",
+      "Radios grandes y consistentes: 8, 16, 24 y 32 px.",
+      "Superficies blancas con sombra ambiental suave (`shadow-1`); bordes finos grises.",
+      "Tres temas con paridad funcional: Light, Dark y Alto contraste.",
+      "Iconografía propia `CompensarIcons` con respaldo en `Material Symbols Rounded`."
+    ],
+    "rules": [
+      {
+        "name": "The Una Llama Rule",
+        "body": "El naranja en degradado aparece en una sola acción principal por vista. Las acciones de apoyo son secundarias (borde naranja) o terciarias (solo texto).",
+        "section": "colors"
+      },
+      {
+        "name": "The Token Semántico Rule",
+        "body": "Los componentes consumen `--use-*` y `--color-*`, nunca valores base (`--base-*`) ni hex directos. Así los tres temas funcionan sin lógica por componente.",
+        "section": "colors"
+      },
+      {
+        "name": "The Global Intocable Rule (DEC-006)",
+        "body": "No se cambian los globales `green-2` ni `red` para resolver un caso puntual. Si hace falta, se crea un token local aprobado, como `use/text/badge/*`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Peso Figma Rule (DEC-005)",
+        "body": "Los pesos son los de Figma: titulares y botón en 700, eyebrow y label en 400. No se recuperan los pesos 900 ni 500 que existían antes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sin Escala Fluida Rule",
+        "body": "No se usa `clamp()` ni `vw` para el texto. Cada breakpoint usa un token fijo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Grilla Manda Rule",
+        "body": "El ancho lo define la grilla de columnas, no un ancho fijo en px.",
+        "section": "layout"
+      },
+      {
+        "name": "The Capa Con Nombre Rule",
+        "body": "Solo se usan las sombras del vocabulario, por su alias semántico (`--shadow-card`, `--shadow-dropdown`, `--shadow-modal`, `--shadow-drawer`). No se inventan sombras por componente.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usa los componentes `.mp-*` y los tokens `--use-*` y `--color-*` del DS v2.5.0 enlazado por versión exacta (`compensar.min.css` del paquete `Core-Design-System/dist/compensar/v2.5.0`).",
+      "**Do** mantén una sola acción primaria naranja por vista y resuelve las demás con secundario o terciario.",
+      "**Do** verifica cada pantalla en Light, Dark y Alto contraste, a 375/768/1280/1440 px, con zoom al 200 % y con teclado.",
+      "**Do** respeta los objetivos táctiles de 48 px (botones y Tabs) y de 44 px como mínimo en la APP.",
+      "**Do** documenta el riesgo de contraste de DEC-001 y DEC-002 cada vez que aparezcan, sin declarar conformidad WCAG.",
+      "**Do** sigue el ciclo para un componente nuevo: identificar → proponer → aprobar → Figma → DS en código → QA → catálogo → flujo.",
+      "**Do** usa solo las duraciones y curvas de la guía de motion y respeta `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** cambies los colores, el degradado ni el contraste del botón primario corporativo (DEC-001).",
+      "**Don't** cambies el borde normal `#e0e0e0` de los inputs (DEC-002).",
+      "**Don't** modifiques los globales `green-2` ni `red` por un caso puntual (DEC-006).",
+      "**Don't** edites Bootstrap, vendors, `Flujos/prototipos/shared/vendor`, `Flujos/prototipos/shared/icons` ni `sitio/` a mano.",
+      "**Don't** uses la API legacy `.btn` ni `.form-control` en trabajo nuevo.",
+      "**Don't** inventes colores de contorno de foco fuera de Figma (DEC-004).",
+      "**Don't** escales la tipografía con el viewport ni fijes anchos rígidos en px que rompan en móvil.",
+      "**Don't** uses rebotes, loops decorativos ni animación sobre texto de lectura, precios o errores."
+    ]
+  }
+}

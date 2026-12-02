@@ -8,6 +8,7 @@
 3. Consulta Figma oficial para diseño aprobado; los componentes maestros prevalecen sobre documentación antigua. Separa propuesta de aprobación.
 4. Consulta código real del Design System y sus cambios locales. No sobrescribas trabajo ajeno ni realices commits, push, deploy, tags, cambios Figma maestros o remotos sin aprobación.
 5. Sigue la ficha del flujo y los criterios de aceptación actuales de la HU. No uses datos personales reales en demos.
+6. En trabajo de diseño/UX/UI: `PRODUCT.md` (producto y usuarios) y `DESIGN.md` (sistema visual documentado del DS v2.5.0, con `Inconsistencias conocidas` que no se corrigen sin aprobación). Herramientas de diseño (skills, Playwright, Design Hook) y su asignación por agente: `IA-Central/contexto/HERRAMIENTAS-DISENO.md`.
 
 ## Arquitectura (verificada 2026-11-13)
 - `Core-Design-System/`: Design System v2.4.0 (código y docs). Fuente de verdad visual; no se editan sus versiones sin aprobación.

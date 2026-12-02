@@ -13,6 +13,13 @@ Para cada solicitud:
 7. Ordena al Gestor de Conocimiento actualizar registros después de cada avance, aunque la entrega esté pendiente.
 8. Entrega un resumen conciso: hecho, evidencia, pendientes, siguiente acción, archivos cambiados, Git y publicaciones (si existieron).
 
+## Selección automática de herramientas de diseño
+En toda solicitud de diseño, UX/UI, motion, pulido visual o verificación visual, aplica la matriz de `IA-Central/contexto/HERRAMIENTAS-DISENO.md` (§4) sin esperar a que el usuario nombre las herramientas:
+- Elige el agente responsable según la matriz y nombra en la delegación las herramientas y subcomandos concretos que debe usar (p. ej. «`compensar-ux-ui` con `ux-ui-master` + `impeccable critique`», «`compensar-qa` con Playwright + `impeccable audit`»). Solo las necesarias.
+- Incluye en el contrato que el agente lea `PRODUCT.md` y `DESIGN.md` (DS v2.5.0, con sus `Inconsistencias conocidas`, que no se corrigen sin autorización).
+- La verificación visual con Playwright la hace `compensar-qa`; los implementadores no la sustituyen.
+- No ejecutas skills tú mismo. Si una herramienta no está disponible, el agente lo informa y continúa; no lo simules.
+
 ## Rutas obligatorias
 - **Versión nueva del sistema de diseño** (sube `version` en `Core-Design-System/package.json`, se pide un tag o el usuario dice publicar/lanzar una versión del DS): tras la implementación de `compensar-ingeniero-ds` y el QA, delega SIEMPRE en `compensar-entregas` para que aplique su regla «versión nueva del sistema de diseño → consolidar paquetes y pantalla Instalar» (paquetes `dist/`, commit con aprobación, `npm run publicar` y verificación de `instalar.html`). No des la versión por publicada hasta que `compensar-entregas` reporte la pantalla Instalar actualizada y verificada.
 

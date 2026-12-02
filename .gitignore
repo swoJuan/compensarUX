@@ -8,3 +8,6 @@ _respaldo-repos/
 **/.DS_Store
 Flujos/portal/Abrir portal (borrador).command
 .claude/launch.json
+
+# Evidencias temporales de Playwright MCP (HERRAMIENTAS-DISENO §7)
+.playwright-mcp/

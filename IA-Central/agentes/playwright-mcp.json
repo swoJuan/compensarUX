@@ -1,0 +1,41 @@
+{
+  "_descripcion": "Fuente central de la integración Playwright MCP para los adaptadores. Editar aquí y regenerar con generar-adaptadores.mjs --aplicar. Solo reciben estas herramientas los agentes con permisos.playwright = true en manifest.json.",
+  "claude": {
+    "_nota": "Prefijo de las herramientas del plugin playwright de Claude Code (servidor MCP @playwright/mcp). Se puede sobrescribir con COMPENSAR_PLAYWRIGHT_MCP_PREFIX.",
+    "prefijo": "mcp__plugin_playwright_playwright__"
+  },
+  "kiro": {
+    "_nota": "Nombre del servidor en ~/.kiro/settings/mcp.json. null = no configurado en Kiro; los agentes Kiro no reciben herramientas Playwright hasta que exista.",
+    "servidor": null
+  },
+  "lectura": [
+    "browser_navigate",
+    "browser_navigate_back",
+    "browser_snapshot",
+    "browser_take_screenshot",
+    "browser_resize",
+    "browser_emulate_media",
+    "browser_console_messages",
+    "browser_network_requests",
+    "browser_network_request",
+    "browser_find",
+    "browser_wait_for",
+    "browser_tabs",
+    "browser_close",
+    "browser_hover",
+    "browser_press_key",
+    "browser_click",
+    "browser_type",
+    "browser_fill_form",
+    "browser_select_option",
+    "browser_handle_dialog"
+  ],
+  "con_aprobacion": [
+    "browser_evaluate"
+  ],
+  "bloqueadas": [
+    "browser_run_code_unsafe",
+    "browser_file_upload"
+  ],
+  "_no_asignadas": "browser_drag, browser_drop: no necesarias para QA actual. Clasificar aquí cualquier herramienta nueva del servidor antes de usarla."
+}

@@ -23,6 +23,7 @@
     "file://IA-Central/contexto/CONTEXTO-BASE.md",
     "file://IA-Central/decisiones/DECISIONES.md",
     "file://IA-Central/seguimiento/README.md",
+    "file://IA-Central/contexto/HERRAMIENTAS-DISENO.md",
     "skill://.kiro/skills/*/SKILL.md"
   ],
   "permissions": {
