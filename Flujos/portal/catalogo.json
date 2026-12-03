@@ -79,14 +79,16 @@
       "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17481-118761",
       "hu": [
         {
+          "id": "312827",
           "codigo": "HU-312",
-          "titulo": "Admin Storage - Módulo y navegación de administración - ZT"
+          "titulo": "Admin Storage - Módulo y navegación de administración - ZT",
+          "url": "https://dev.azure.com/CompensarSaludALM/Medicina_Prepagada/_workitems/edit/312827"
         },
         {
-          "id": "312579",
+          "id": "312828",
           "codigo": "HU-313",
           "titulo": "Admin Storage - Administración de mensajes parametrizables - ZT",
-          "url": "https://dev.azure.com/CompensarSaludALM/Medicina_Prepagada/_workitems/edit/312579"
+          "url": "https://dev.azure.com/CompensarSaludALM/Medicina_Prepagada/_workitems/edit/312828"
         }
       ],
       "publicar": true,
