@@ -63,7 +63,7 @@
       "shared/js/**",
       "shared/assets/**"
     ],
-    "excluir": []
+    "excluir": ["zt/storage-admin/knowledge/**"]
   },
 
   "$cdn": "Paquetes públicos versionados (estilo Bootstrap). Salen de Core-Design-System/dist/compensar/ y Flujos/prototipos/dist/compensar-<plataforma>/ y se publican en <destino>/<paquete>/v<x.y.z>/. 'base' es la URL pública donde se sirven; vacía = el propio portal (ruta relativa). Cuando exista la URL definitiva, ponla aquí sin barra final.",
