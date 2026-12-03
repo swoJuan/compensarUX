@@ -45,7 +45,7 @@
       "nombre": "Administración de Storage",
       "plataforma": "zt",
       "ruta": "Flujos/prototipos/zt/storage-admin/",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "estado": "entregado",
       "aprobadoUX": true,
       "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17481-118761",
@@ -722,12 +722,13 @@
       "id": "PEND-zt-storage-admin-publicar-0.1.0",
       "descripcion": "Publicar el portal con la versión 0.1.0 (sitio/ no actualizado).",
       "flujo": "zt-storage-admin",
-      "estado": "bloqueado",
+      "estado": "cerrado",
       "responsable": "compensar-entregas (autorización: Juan Carlos Soto)",
       "siguientePaso": "Cuando termine el otro proceso que edita portal-ux.css y ficha-flujo.js: `npm run publicar` en Flujos/portal, commit de sitio/ y `npm run version-verificar -- zt-storage-admin 0.1.0`.",
       "bloqueo": "Otro proceso edita Flujos/portal portal-ux.css y ficha-flujo.js",
       "verificadoEn": "2026-12-03",
-      "fuente": "Entrega HU-312, sesión 2026-12-03"
+      "fuente": "Entrega HU-312, sesión 2026-12-03",
+      "nota": "Portal regenerado con v0.1.1 (311fcaa); version-verificar 0.1.1 sin fallos."
     },
     {
       "id": "PEND-zt-storage-admin-hu312-azure-id",
@@ -754,22 +755,23 @@
       "id": "PEND-zt-storage-admin-logs-404-0.1.0",
       "descripcion": "El enlace «Logs de módulos» del menú lateral da 404 en la versión navegable 0.1.0 (la versión no incluye Logs, HU-314).",
       "flujo": "zt-storage-admin",
-      "estado": "aplazado",
+      "estado": "cerrado",
       "responsable": "Juan Carlos Soto / compensar-zt",
       "siguientePaso": "Decidir si se publica 0.1.1 con Logs o se oculta el enlace en la versión.",
       "verificadoEn": "2026-12-03",
       "fuente": "Entrega HU-312, sesión 2026-12-03",
-      "nota": "Decisión 2026-12-03: se deja así y se trabaja después (posible 0.1.1)."
+      "nota": "Resuelto en v0.1.1 (ebc7657): incluye shell ZT y Logs; recursos de la entrada responden 200."
     },
     {
       "id": "PEND-zt-storage-admin-cambios-ajenos-sin-commit",
       "descripcion": "Cambios sin commit de dueño por confirmar: Flujos/portal portal-ux.css y ficha-flujo.js (ediciones de otro proceso), Flujos/portal/.impeccable/, Flujos/portal/trazabilidad/zt-storage-admin.json y Flujos/prototipos/zt/storage-admin/logs/index.html. (git status 2026-12-03 solo muestra los tres últimos.)",
       "flujo": "zt-storage-admin",
-      "estado": "por_verificar",
+      "estado": "cerrado",
       "responsable": "Juan Carlos Soto",
       "siguientePaso": "Confirmar el dueño de cada cambio antes de cualquier commit; no se tocan.",
       "verificadoEn": "2026-12-03",
-      "fuente": "Entrega HU-312, sesión 2026-12-03"
+      "fuente": "Entrega HU-312, sesión 2026-12-03",
+      "nota": "Los cambios de este flujo están confirmados; lo que queda sin commit pertenece a otro trabajo (IA-Central, agente integraciones)."
     },
     {
       "id": "PEND-zt-storage-admin-home-revision-codigo",
