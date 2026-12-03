@@ -6427,6 +6427,7 @@ El menú lateral de ZT necesita declarar la ruta a la raíz del flujo: `<nav cla
 
 - Oficina virtual (inicio ZT)
 - Agendamiento de citas
+- Administración de Storage
 - Solicitud de historia clínica
 - Ventas y afiliación
 

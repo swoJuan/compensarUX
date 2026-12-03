@@ -1,0 +1,65 @@
+/* ============================================================
+ * Home de Administración de Storage (ZT) · HU-312
+ * Figma «02 - Administrador Storage» (17572:126705). Solo lo propio del módulo:
+ * el shell viene de ../shared/zt.css + ../inicio/css/custom.css. Mobile first.
+ * ============================================================ */
+.sa-wrap { gap: var(--space-24); }
+.sa-head { display: flex; flex-direction: column; gap: var(--space-8); }
+.sa-head .page-title { margin: 0; padding: 0; }
+.sa-lead { margin: 0; font-size: var(--font-size-lg); line-height: 1.3; color: var(--color-text-secondary, #333); }
+.sa-user { cursor: default; }
+/* Aviso de pantalla fuera de esta fase */
+.sa-notice {
+  padding: var(--space-12) var(--space-16);
+  background: var(--use-surface-violet);
+  border: 1px solid var(--use-border-violet-dark);
+  border-radius: var(--radius-sm, 12px);
+  color: var(--color-text-primary); font-size: var(--font-size-lg);
+}
+.sa-notice[hidden] { display: none; }
+/* Cards agrupadoras: 1 columna en mobile */
+.sa-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); align-items: stretch; }
+.sa-card {
+  display: flex; flex-direction: column; gap: var(--space-24); min-width: 0;
+  padding: var(--space-24); background: var(--use-surface-white, #fff);
+  /* Figma: trazo interior de 1 px (no suma al padding de 24) */
+  box-shadow: inset 0 0 0 1px var(--use-border-subtle, #e0e0e0); border-radius: 8px;
+}
+.sa-card__head { display: flex; flex-direction: column; gap: var(--space-8); }
+.sa-card__title-row { display: flex; align-items: center; gap: var(--space-12); }
+/* Icono de card (Figma «icon» 17587:127672): cuadro de 32 px, círculo de 24 px centrado
+   en use/surface/theme/orange/40 y glifo de trazo en use/text/secondary. */
+.sa-card__icon {
+  position: relative; flex: 0 0 auto; display: grid; place-items: center;
+  width: 2rem; height: 2rem; color: var(--use-text-secondary);
+}
+.sa-card__icon::before {
+  content: ""; position: absolute; inset: 50% auto auto 50%; width: 1.5rem; height: 1.5rem;
+  transform: translate(-50%, -50%); border-radius: 50%; background: var(--use-surface-theme-orange-40);
+}
+.sa-card__icon .icon { position: relative; color: inherit; }
+.sa-card__title { margin: 0; font-size: var(--font-size-xl, 18px); font-weight: 700; line-height: 1.3; color: var(--color-text-primary, #111); }
+.sa-card__desc { margin: 0; font-size: var(--font-size-md, 14px); line-height: 1.5; color: var(--use-text-tertiary, #666); }
+.sa-group { display: flex; flex-direction: column; gap: var(--space-8); }
+.sa-group__title { margin: 0; font-size: var(--font-size-lg, 16px); font-weight: 700; line-height: 1.3; color: var(--color-text-primary, #111); }
+.sa-links { margin: 0; padding: 0; list-style: none; }
+.sa-link {
+  display: flex; align-items: center; gap: var(--space-8); min-height: 48px; padding: var(--space-12) var(--space-8);
+  box-shadow: inset 0 -1px 0 var(--use-border-subtle, #e0e0e0);   /* Figma: trazo inferior interior; fila de 48 px */
+  color: var(--use-text-link, var(--brand, #f60)); font-size: var(--font-size-lg, 16px); line-height: 1.3;
+  text-decoration: none;
+}
+.sa-link__text { flex: 1 1 0; min-width: 0; }
+.sa-link:hover, .sa-link:focus { text-decoration: none; background: var(--use-surface-theme-gray-5, #f8f7f7); }
+.sa-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* Tablet: 2 columnas; la tercera card ocupa el ancho completo */
+@media (min-width: 768px) {
+  .sa-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sa-card:nth-child(3) { grid-column: 1 / -1; }
+}
+/* Desktop: 3 columnas (Figma) */
+@media (min-width: 1200px) {
+  .sa-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sa-card:nth-child(3) { grid-column: auto; }
+}
+@media (max-width: 680px) { .sa-wrap { padding: var(--space-20); } }

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Consultar y administrar mensajes · Administración de Storage · Compensar</title>
+<link rel="icon" href="../../favicon.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  Consultar y administrar mensajes (ZT · Administración de Storage · HU 03). Prototipo en revisión UX, NO aprobado.
+  Datos ficticios, sin backend: todo ocurre en memoria. Acceso simulado (sin autenticación ni permisos reales).
+  Figma: Compensar-ZT---Fase-2 · «Storage Admin Final» 17622:157968 · «Storage · Estados y escenarios UX» 17635:4820
+  Reutiliza el shell de ZT, mp-alert, ZTModal y ZTDropdown. Lo propio vive en css/mensajes.css y js/mensajes.js.
+  El panel flotante «Escenarios (demo)» NO es parte del producto: sirve para revisar los escenarios P01–P18.
+-->
+<link rel="stylesheet" href="../../../shared/vendor/core.css">
+<link rel="stylesheet" href="../../../shared/icons/icons.css">
+<link rel="stylesheet" href="../../shared/zt.css">
+<link rel="stylesheet" href="../../inicio/css/custom.css">
+<link rel="stylesheet" href="../css/shell.css">
+<link rel="stylesheet" href="../../shared/components/modal.css">
+<link rel="stylesheet" href="../../shared/components/dropdown.css">
+<link rel="stylesheet" href="css/mensajes.css">
+</head>
+<body class="zt-inicio zt-storage">
+<a class="visually-hidden-focusable zt-skip" href="#contenido">Saltar al contenido</a>
+<div class="app">
+  <!-- ── HEADER MOBILE ── -->
+  <header class="header-mobile">
+    <button class="icon-btn" type="button" aria-label="Abrir menú">
+      <svg class="icon icon-24 gs-inherit" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8ZM40 72h176a8 8 0 0 0 0-16H40a8 8 0 0 0 0 16Zm176 112H40a8 8 0 0 0 0 16h176a8 8 0 0 0 0-16Z"/></svg>
+    </button>
+    <img class="brand-logo brand-logo-mobile" src="../../../shared/assets/logo.svg" alt="Compensar medicina prepagada">
+    <button class="icon-btn hd-exit-mobile" type="button" aria-label="Salida" data-sa-logout>
+      <span class="icon icon-sign-out icon-24 gs-primary" aria-hidden="true"></span>
+    </button>
+  </header>
+  <!-- ── HEADER DESKTOP (Navegador ZT) · identidad del usuario autenticado (ficticia) ── -->
+  <header class="header-desktop">
+    <img class="brand-logo brand-logo-desktop" src="../../../shared/assets/logo.svg" alt="Compensar medicina prepagada">
+    <div class="hd-user">
+      <div class="hd-person">
+        <div class="hd-person__trigger sa-user" role="group" aria-label="Usuario autenticado: Margarita López Arenas, Administrador">
+          <span class="hd-person__info">
+            <span class="hd-person__name">Margarita López Arenas</span>
+            <span class="hd-person__plan">Administrador</span>
+          </span>
+          <span class="hd-person__avatar icon icon-user-circle icon-32 gs-primary" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="hd-divider" aria-hidden="true"></div>
+      <button class="hd-exit" type="button" data-sa-logout>
+        <span class="icon icon-sign-out icon-32 gs-primary" aria-hidden="true"></span>
+        Salida
+      </button>
+    </div>
+  </header>
+  <!-- ── LAYOUT ── -->
+  <div class="layout">
+    <nav class="sidebar" data-active="mensajes" aria-label="Menú de administración"></nav>
+    <main class="main" id="contenido" tabindex="-1">
+      <div class="home-wrap msg-wrap" id="msg-root">
+        <header class="msg-head">
+          <h1 class="page-title"><span class="orange">Consultar</span> <span class="dark">y administrar mensajes</span></h1>
+          <p class="msg-lead">Edita los textos directamente en la tabla. Los cambios se aplican solo cuando guardas.</p>
+        </header>
+        <!-- Banners persistentes (B01–B05): entre el encabezado y la barra de búsqueda -->
+        <div class="msg-banners" id="msg-banners"></div>
+        <!-- Barra superior -->
+        <section class="msg-card msg-toolbar" aria-label="Búsqueda y filtros">
+          <div class="msg-search">
+            <label class="msg-sr" for="msg-q">Buscar por mensaje o variable</label>
+            <input class="mp-input-field msg-search__input" id="msg-q" type="search" placeholder="Buscar por mensaje o variable" autocomplete="off">
+            <span class="icon icon-magnifying-glass icon-24 msg-search__icon" aria-hidden="true"></span>
+          </div>
+          <div class="msg-filter">
+            <label class="msg-sr" for="msg-mod">Módulo</label>
+            <select class="mp-input-field mp-select" id="msg-mod" data-zt-dropdown data-zt-dropdown-search="false">
+              <option value="all" selected>Todos los módulos</option>
+            </select>
+          </div>
+          <button class="mp-btn mp-btn--secundario mp-btn--icon-left msg-new-btn" id="msg-new-btn" type="button" aria-expanded="false" aria-controls="msg-new">
+            <i class="icon icon-plus icon-24" aria-hidden="true"></i>Nuevo mensaje
+          </button>
+          <!-- Filtros activos (HU-313 · escenario 12): visibles y con opción de limpiar todo -->
+          <div class="msg-active" id="msg-active" hidden></div>
+        </section>
+        <!-- Alta de mensaje (propuesto): panel en línea -->
+        <section class="msg-card msg-new" id="msg-new" aria-labelledby="msg-new-title" hidden>
+          <h2 class="msg-card__title msg-card__title--sm" id="msg-new-title">Nuevo mensaje</h2>
+          <form class="msg-new__form" id="msg-new-form" novalidate>
+            <div class="msg-field-group">
+              <label class="msg-label" for="msg-n-id">Identificador</label>
+              <input class="mp-input-field" id="msg-n-id" type="text" autocomplete="off" aria-describedby="msg-n-id-err">
+              <p class="msg-err" id="msg-n-id-err" hidden><span class="icon icon-warning-circle icon-16" aria-hidden="true"></span><span data-t></span></p>
+            </div>
+            <div class="msg-field-group">
+              <label class="msg-label" for="msg-n-mod">Módulo</label>
+              <select class="mp-input-field mp-select" id="msg-n-mod" data-zt-dropdown data-zt-dropdown-search="false" aria-describedby="msg-n-mod-err">
+                <option value="" selected disabled>Selecciona una opción</option>
+              </select>
+              <p class="msg-err" id="msg-n-mod-err" hidden><span class="icon icon-warning-circle icon-16" aria-hidden="true"></span><span data-t></span></p>
+            </div>
+            <div class="msg-field-group msg-field-group--full">
+              <label class="msg-label" for="msg-n-msg">Mensaje</label>
+              <textarea class="mp-input-field mp-input-field--textarea" id="msg-n-msg" rows="3" aria-describedby="msg-n-msg-err"></textarea>
+              <p class="msg-err" id="msg-n-msg-err" hidden><span class="icon icon-warning-circle icon-16" aria-hidden="true"></span><span data-t></span></p>
+            </div>
+            <div class="msg-new__actions">
+              <button class="mp-btn mp-btn--secundario" type="button" id="msg-n-cancel">Cancelar</button>
+              <button class="mp-btn mp-btn--primario" type="submit">Agregar mensaje</button>
+            </div>
+          </form>
+        </section>
+        <!-- Listado -->
+        <section class="msg-card msg-list" id="msg-list" aria-labelledby="msg-list-title">
+          <div class="msg-list__head">
+            <h2 class="msg-card__title" id="msg-list-title">Listado de mensajes</h2>
+            <p class="msg-count" id="msg-total"></p>
+          </div>
+          <div class="msg-tabs" role="tablist" aria-label="Filtrar mensajes">
+            <button class="mp-tab-xl is-active" type="button" role="tab" id="msg-tab-all" aria-selected="true" data-tab="all"><span class="mp-tab-xl__label">Todos (0)</span></button>
+            <button class="mp-tab-xl" type="button" role="tab" id="msg-tab-chg" aria-selected="false" data-tab="chg"><span class="mp-tab-xl__label">Con cambios (0)</span></button>
+          </div>
+          <div class="msg-table" id="msg-table" role="table" aria-label="Mensajes parametrizables" aria-live="off">
+            <div class="msg-thead" role="row">
+              <span role="columnheader">Variable / Módulo</span>
+              <span role="columnheader">Mensaje</span>
+              <span role="columnheader" class="msg-sr">Acciones</span>
+            </div>
+            <div class="msg-rows" id="msg-rows" role="rowgroup"></div>
+          </div>
+          <div class="msg-empty" id="msg-empty" hidden></div>
+          <div class="msg-tfoot" id="msg-tfoot">
+            <p class="msg-showing" id="msg-showing"></p>
+            <nav class="mp-pagination mp-pagination--compact msg-pager" id="msg-pager" aria-label="Paginación de mensajes"></nav>
+          </div>
+        </section>
+        <!-- Barra de guardado (sticky) -->
+        <section class="msg-savebar" id="msg-savebar" aria-label="Barra de guardado">
+          <span class="msg-savebar__status" id="msg-status"></span>
+          <div class="msg-savebar__actions">
+            <button class="mp-btn mp-btn--terciario" type="button" id="msg-discard">Descartar todo</button>
+            <button class="mp-btn mp-btn--primario" type="button" id="msg-save">Guardar cambios</button>
+          </div>
+        </section>
+      </div>
+      <!-- Región anunciable (cambios de estado) y toasts -->
+      <div class="msg-sr" id="msg-live" aria-live="polite" role="status"></div>
+      <div class="msg-toasts" id="msg-toasts" aria-live="polite"></div>
+    </main>
+  </div>
+  <!-- ═══ FOOTER (mp footer) ═══ -->
+  <footer class="ini-footer">
+    <div class="ini-footer__container">
+      <div class="ini-footer__col ini-footer__col--1">
+        <h2 class="ini-footer__title">Te puede interesar</h2>
+        <ul class="ini-footer__links">
+          <li><a href="javascript:void(0)">Derechos y deberes</a></li>
+          <li><a href="javascript:void(0)">Notificaciones judiciales</a></li>
+          <li><a href="javascript:void(0)">Políticas de privacidad y condiciones de uso</a></li>
+          <li><a href="javascript:void(0)">Transparencia y acceso a la información pública</a></li>
+          <li><a href="javascript:void(0)">Canal de denuncia</a></li>
+        </ul>
+      </div>
+      <div class="ini-footer__col ini-footer__col--2">
+        <h2 class="ini-footer__title">Conoce más</h2>
+        <ul class="ini-footer__links">
+          <li><a href="javascript:void(0)">Nuestra organización</a></li>
+          <li><a href="javascript:void(0)">Radicar PQRS</a></li>
+          <li><a href="javascript:void(0)">Consultar PQRS</a></li>
+          <li><a href="javascript:void(0)">Proveedores</a></li>
+          <li><a href="javascript:void(0)">Términos y condiciones</a></li>
+        </ul>
+      </div>
+      <div class="ini-footer__col ini-footer__col--3">
+        <h2 class="ini-footer__title">Síguenos</h2>
+        <ul class="ini-footer__social" aria-label="Redes sociales">
+          <li><a href="javascript:void(0)" aria-label="Facebook"><span class="icon icon-facebook-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="X"><span class="icon icon-x-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="YouTube"><span class="icon icon-youtube-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="LinkedIn"><span class="icon icon-linkedin-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="Instagram"><span class="icon icon-instagram-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="Spotify"><span class="icon icon-spotify-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="TikTok"><span class="icon icon-tiktok-logo icon-32" aria-hidden="true"></span></a></li>
+        </ul>
+        <address class="ini-footer__address">
+          <strong class="ini-footer__org">Caja de Compensación Familiar<br>Sede Principal</strong>
+          <span>Av. 68 # 49A - 47, Bogotá D.C.<br>Bogotá 601 3077001, Línea nacional 01 8000 967070</span>
+        </address>
+      </div>
+    </div>
+    <div class="ini-footer__vigilados">
+      <img src="../../../shared/assets/logo-supervigilado.svg" alt="Vigilado Supersalud" width="141" height="42">
+      <img src="../../../shared/assets/logo-vigilado.svg" alt="Vigilado Supersubsidio" width="209" height="30">
+    </div>
+  </footer>
+  <button class="ini-a11y" type="button" aria-label="Opciones de accesibilidad">
+    <span class="icon icon-person icon-32" aria-hidden="true"></span>
+  </button>
+  <button class="ini-top" type="button" aria-label="Volver arriba" data-ini-top>
+    <span class="icon icon-arrow-up icon-32" aria-hidden="true"></span>
+  </button>
+</div>
+<!-- Panel flotante de demostración (no forma parte del producto) -->
+<aside class="msg-demo" id="msg-demo" aria-label="Escenarios de demostración">
+  <button class="msg-demo__toggle" type="button" id="msg-demo-toggle" aria-expanded="false" aria-controls="msg-demo-body">
+    <span class="icon icon-sliders-horizontal icon-20" aria-hidden="true"></span>Escenarios (demo)
+  </button>
+  <div class="msg-demo__body" id="msg-demo-body" hidden>
+    <p class="msg-demo__note">Panel de demostración. No forma parte del producto.</p>
+    <label class="msg-demo__label" for="msg-demo-sel">Escenario</label>
+    <select class="mp-input-field mp-select msg-demo__select" id="msg-demo-sel"></select>
+    <p class="msg-demo__desc" id="msg-demo-desc"></p>
+    <div class="msg-demo__actions">
+      <button class="mp-btn mp-btn--primario" type="button" id="msg-demo-replay">Recrear</button>
+      <button class="mp-btn mp-btn--secundario" type="button" id="msg-demo-model">Crear información modelo</button>
+    </div>
+  </div>
+</aside>
+<script>
+  /* Menú lateral del módulo (misma generación que el resto de ZT). href relativo a zt/. */
+  window.ZT_MENU_LOCAL = [
+    { id: 'inicio',     label: 'Inicio',              icon: 'icon-house',                  href: 'storage-admin/index.html' },
+    { id: 'mensajes',   label: 'Mensajes',            icon: 'icon-chat-text',              href: 'storage-admin/mensajes/index.html' },
+    { id: 'parametros', label: 'Parametrizaciones',   icon: 'icon-gear' },
+    { id: 'logs',       label: 'Logs de módulos',     icon: 'icon-article',                href: 'storage-admin/logs/index.html' },
+    { id: 'historial',  label: 'Historial de cambios', icon: 'icon-clock-counter-clockwise' },
+    { id: 'usuarios',   label: 'Usuarios',            icon: 'icon-users' },
+    { id: 'roles',      label: 'Roles y permisos',    icon: 'icon-lock' }
+  ]
+</script>
+<script src="../../shared/zt-sidebar.js"></script>
+<script src="../../shared/components/alert.js"></script>
+<script src="../../shared/components/modal.js"></script>
+<script src="../../shared/components/dropdown.js"></script>
+<script src="js/mensajes.js"></script>
+</body>
+</html>

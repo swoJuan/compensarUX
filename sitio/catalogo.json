@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-03T19:37:17.229Z",
+  "generado": "2026-12-03T21:09:18.827Z",
   "fuentes": {
     "designSystem": {
       "id": "designSystem",
@@ -15,7 +15,7 @@
       "fecha": "2026-12-03T14:11:29-05:00",
       "cambiosSinCommit": false,
       "pendientesSinPublicar": 0,
-      "commitsSinSubir": 8,
+      "commitsSinSubir": 23,
       "cambios": [
         {
           "commit": "bdc12dd",
@@ -464,14 +464,50 @@
       "repositorioPropuesto": "compensar-ux-prototipos",
       "remoto": "https://github.com/swoJuan/compensarUX.git",
       "ref": "WORKTREE",
-      "commit": "3771347",
+      "commit": "6c24c9e",
       "version": null,
       "cambiosDesdeVersion": 0,
-      "fecha": "2026-12-03T14:11:30-05:00",
-      "cambiosSinCommit": true,
+      "fecha": "2026-12-03T16:08:03-05:00",
+      "cambiosSinCommit": false,
       "pendientesSinPublicar": 0,
-      "commitsSinSubir": 8,
+      "commitsSinSubir": 23,
       "cambios": [
+        {
+          "commit": "6c24c9e",
+          "fecha": "2026-12-03T16:08:03-05:00",
+          "mensaje": "fix(zt-storage-admin): el módulo lleva su copia del shell ZT para que sus versiones no den 404",
+          "archivos": 5
+        },
+        {
+          "commit": "ad0dff5",
+          "fecha": "2026-12-03T16:01:51-05:00",
+          "mensaje": "fix(zt-storage-admin): Home HU-312 solo con tokens del DS y flujo aprobado por UX",
+          "archivos": 1
+        },
+        {
+          "commit": "45c21ba",
+          "fecha": "2026-12-03T15:45:51-05:00",
+          "mensaje": "fix(zt-storage-admin): drawer de Logs como div con role=dialog (HU-314)",
+          "archivos": 1
+        },
+        {
+          "commit": "d3a6dfa",
+          "fecha": "2026-12-03T15:29:16-05:00",
+          "mensaje": "feat(zt-storage-admin): Pantalla Logs de módulos (trabajo de la HU 314, sin entrega)",
+          "archivos": 3
+        },
+        {
+          "commit": "8b57d5d",
+          "fecha": "2026-12-03T15:27:03-05:00",
+          "mensaje": "feat(zt-storage-admin): Entrega del diseño HU 312 (Home y navegación)",
+          "archivos": 5
+        },
+        {
+          "commit": "5c3a6f3",
+          "fecha": "2026-12-03T15:08:54-05:00",
+          "mensaje": "feat(zt-storage-admin): Entrega del flujo para HU 313",
+          "archivos": 6
+        },
         {
           "commit": "3771347",
           "fecha": "2026-12-03T14:11:30-05:00",
@@ -483,42 +519,6 @@
           "fecha": "2026-12-01T09:49:51-05:00",
           "mensaje": "feat(drupal): menú doble de Servicios de salud en revisión UX (grupos con enlaces al mismo nivel)",
           "archivos": 5
-        },
-        {
-          "commit": "cfd78fd",
-          "fecha": "2026-12-01T09:49:38-05:00",
-          "mensaje": "feat(drupal): actualiza landing Gestantes según Figma",
-          "archivos": 7
-        },
-        {
-          "commit": "8eaca3a",
-          "fecha": "2026-11-27T14:59:53-05:00",
-          "mensaje": "feat(drupal): landing Gestantes en construcción",
-          "archivos": 9
-        },
-        {
-          "commit": "e01d4d1",
-          "fecha": "2026-11-25T09:35:13-05:00",
-          "mensaje": "chore(prototipos): sincronizar shared/vendor con DS 21fa41a (v2.5.0, Tabs v2)",
-          "archivos": 3
-        },
-        {
-          "commit": "8d19294",
-          "fecha": "2026-11-24T16:01:23-05:00",
-          "mensaje": "feat(zt-ventas): paso 1 ajustado a Figma y layout del proceso a ancho completo",
-          "archivos": 5
-        },
-        {
-          "commit": "1cae8c1",
-          "fecha": "2026-11-24T14:59:43-05:00",
-          "mensaje": "DS · Sincronizar con sistema de diseño b4c8923",
-          "archivos": 1
-        },
-        {
-          "commit": "c857a5d",
-          "fecha": "2026-11-24T14:56:09-05:00",
-          "mensaje": "feat(app/efecto-swap): skeleton de primera carga y estado vacío",
-          "archivos": 3
         }
       ]
     }
@@ -879,12 +879,12 @@
     "tokens": 238,
     "completo": {
       "archivo": "compensar-design-system-ia-v2.5.1.md",
-      "bytes": 241272,
+      "bytes": 241301,
       "url": "descargas/ia/compensar-design-system-ia-v2.5.1.md"
     },
     "paquete": {
       "archivo": "compensar-design-system-ia-v2.5.1.zip",
-      "bytes": 111805,
+      "bytes": 111818,
       "url": "descargas/ia/compensar-design-system-ia-v2.5.1.zip"
     },
     "arbol": [
@@ -1007,7 +1007,7 @@
       "url": "p/zt/inicio/index.html",
       "descarga": {
         "archivo": "zt-oficina-virtual-v0.1.0.zip",
-        "bytes": 5804965,
+        "bytes": 5804963,
         "url": "descargas/flujos/zt-oficina-virtual-v0.1.0.zip"
       },
       "consumo": {
@@ -1166,7 +1166,7 @@
       "url": "p/zt/agendamiento-de-citas/index.html",
       "descarga": {
         "archivo": "zt-agendamiento-de-citas-v0.1.0.zip",
-        "bytes": 6827537,
+        "bytes": 6827535,
         "url": "descargas/flujos/zt-agendamiento-de-citas-v0.1.0.zip"
       },
       "consumo": {
@@ -1185,6 +1185,10 @@
             {
               "ruta": "zt/inicio/index.html",
               "destino": "portal"
+            },
+            {
+              "ruta": "zt/storage-admin/index.html",
+              "destino": "vigente"
             },
             {
               "ruta": "zt/historia-clinica/index.html",
@@ -1486,6 +1490,525 @@
       }
     },
     {
+      "id": "zt-storage-admin",
+      "nombre": "Administración de Storage",
+      "descripcion": "Página inicial del módulo administrativo de Storage de ZT (Fase 01). Propuestas A (Claude) y B (Kiro) en Figma, en revisión UX.",
+      "plataforma": "zt",
+      "version": "0.1.1",
+      "estado": "entregado",
+      "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17481-118761",
+      "hu": [
+        {
+          "id": "312827",
+          "codigo": "HU-312",
+          "titulo": "Admin Storage - Módulo y navegación de administración - ZT",
+          "url": "https://dev.azure.com/CompensarSaludALM/Medicina_Prepagada/_workitems/edit/312827",
+          "pantallas": [
+            "scr-f9dbc413"
+          ]
+        },
+        {
+          "id": "312828",
+          "codigo": "HU-313",
+          "titulo": "Admin Storage - Administración de mensajes parametrizables - ZT",
+          "url": "https://dev.azure.com/CompensarSaludALM/Medicina_Prepagada/_workitems/edit/312828",
+          "pantallas": [
+            "scr-293209e4"
+          ]
+        }
+      ],
+      "categorias": [],
+      "publicado": true,
+      "entrega": {
+        "estado": "ninguna",
+        "fecha": null,
+        "por": null,
+        "nota": null
+      },
+      "url": "p/zt/storage-admin/index.html",
+      "descarga": {
+        "archivo": "zt-storage-admin-v0.1.1.zip",
+        "bytes": 5850116,
+        "url": "descargas/flujos/zt-storage-admin-v0.1.1.zip"
+      },
+      "consumo": {
+        "modo": "local",
+        "pantallas": 4,
+        "ds": [],
+        "plataforma": []
+      },
+      "versiones": [
+        {
+          "salidas": [
+            {
+              "ruta": "zt/index.html",
+              "destino": "portal"
+            },
+            {
+              "ruta": "zt/inicio/index.html",
+              "destino": "portal"
+            },
+            {
+              "ruta": "zt/agendamiento-de-citas/index.html",
+              "destino": "vigente"
+            },
+            {
+              "ruta": "zt/historia-clinica/index.html",
+              "destino": "vigente"
+            },
+            {
+              "ruta": "zt/ventas-y-afiliacion/index.html",
+              "destino": "vigente"
+            },
+            {
+              "ruta": "zt/ventas-y-afiliacion/inicio-comercial/index.html",
+              "destino": "vigente"
+            }
+          ],
+          "version": "0.1.1",
+          "publicadaEl": "2026-12-03T21:09:10.510Z",
+          "commit": "6c24c9e",
+          "commitCompleto": "6c24c9ea8b22f3c0f809c829b725563ee0fda682",
+          "commitEnlace": {
+            "subido": false,
+            "url": null
+          },
+          "mensajeCommit": "fix(zt-storage-admin): el módulo lleva su copia del shell ZT para que sus versiones no den 404",
+          "fechaCommit": "2026-12-03T16:08:03-05:00",
+          "artefacto": "Flujos/versiones/zt-storage-admin/v0.1.1",
+          "pantallas": [
+            {
+              "ruta": "zt/storage-admin/index.html",
+              "huella": "4f40031d0a0d"
+            },
+            {
+              "ruta": "zt/storage-admin/inicio/index.html",
+              "huella": "0f3030e3ec8d"
+            },
+            {
+              "ruta": "zt/storage-admin/logs/index.html",
+              "huella": "e70be08202bb"
+            },
+            {
+              "ruta": "zt/storage-admin/mensajes/index.html",
+              "huella": "2b1532cc4221"
+            }
+          ],
+          "notas": "Corrige la v0.1.0: el módulo incluye su copia del shell ZT (sin 404 de estilos) y la pantalla Logs de módulos (HU-314, en trabajo) para que el menú no tenga enlaces rotos. Home HU-312 solo con tokens del DS. Ids Azure: HU-312 = 312827, HU-313 = 312828.",
+          "estadoUX": {
+            "estado": "entregado",
+            "aprobacionUX": {
+              "aprobado": true,
+              "por": "Juan Carlos Soto",
+              "fecha": "2026-12-03"
+            }
+          },
+          "ds": {
+            "tag": "v2.4.0",
+            "commit": "27767a7",
+            "fecha": "2026-11-11T21:29:14+00:00"
+          },
+          "paquetesCdn": {},
+          "recursos": {
+            "hash": "303a52a84bd1",
+            "archivos": 49
+          },
+          "url": "versiones/zt-storage-admin/v0.1.1/zt/storage-admin/index.html",
+          "vigente": true,
+          "cambiosSinVersion": 0
+        },
+        {
+          "salidas": [
+            {
+              "ruta": "zt/index.html",
+              "destino": "portal"
+            },
+            {
+              "ruta": "zt/inicio/index.html",
+              "destino": "portal"
+            },
+            {
+              "ruta": "zt/agendamiento-de-citas/index.html",
+              "destino": "vigente"
+            },
+            {
+              "ruta": "zt/historia-clinica/index.html",
+              "destino": "vigente"
+            },
+            {
+              "ruta": "zt/ventas-y-afiliacion/index.html",
+              "destino": "vigente"
+            },
+            {
+              "ruta": "zt/ventas-y-afiliacion/inicio-comercial/index.html",
+              "destino": "vigente"
+            }
+          ],
+          "version": "0.1.0",
+          "publicadaEl": "2026-12-03T20:34:07.582Z",
+          "commit": "8b57d5d",
+          "commitCompleto": "8b57d5d8d4349bcdd2c3cbc78ce6cc486781a016",
+          "commitEnlace": {
+            "subido": false,
+            "url": null
+          },
+          "mensajeCommit": "feat(zt-storage-admin): Entrega del diseño HU 312 (Home y navegación)",
+          "fechaCommit": "2026-12-03T15:27:03-05:00",
+          "artefacto": "Flujos/versiones/zt-storage-admin/v0.1.0",
+          "pantallas": [
+            {
+              "ruta": "zt/storage-admin/index.html",
+              "huella": "2780370dd2f1"
+            },
+            {
+              "ruta": "zt/storage-admin/inicio/index.html",
+              "huella": "5898e4f36c9e"
+            },
+            {
+              "ruta": "zt/storage-admin/mensajes/index.html",
+              "huella": "daf980ffc026"
+            }
+          ],
+          "notas": "Primera versión publicada de «Administración de Storage». Incluye: Entrega del diseño HU 312 (Home y navegación) y Entrega del flujo para HU 313 (Mensajes parametrizables).",
+          "estadoUX": {
+            "estado": "validacion-ux",
+            "aprobacionUX": {
+              "aprobado": false,
+              "por": null,
+              "fecha": null
+            }
+          },
+          "ds": {
+            "tag": "v2.4.0",
+            "commit": "27767a7",
+            "fecha": "2026-11-11T21:29:14+00:00"
+          },
+          "paquetesCdn": {},
+          "recursos": {
+            "hash": "303a52a84bd1",
+            "archivos": 49
+          },
+          "url": "versiones/zt-storage-admin/v0.1.0/zt/storage-admin/index.html",
+          "vigente": false,
+          "cambiosSinVersion": 4
+        }
+      ],
+      "pantallas": [
+        {
+          "id": "scr-f9dbc413",
+          "flujo": "zt-storage-admin",
+          "nombre": "Home de Administración de Storage",
+          "ruta": "zt/storage-admin/index.html",
+          "registradaEl": "2026-12-03T17:00:15.338Z",
+          "descripcion": "Página inicial del módulo: tarjetas de acceso agrupadas (Administración, Monitoreo, Seguridad), menú lateral, identidad del usuario y navegación a las secciones.",
+          "actualizadaEl": "2026-12-03T17:11:21.568Z",
+          "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17572-126705&m=dev",
+          "entrega": "zt-storage-admin-hu312.zip",
+          "existe": true,
+          "entregaExiste": true,
+          "hu": [
+            "HU-312"
+          ],
+          "entregaUrl": "descargas/entregas/zt-storage-admin-hu312.zip",
+          "entregaBytes": 964833
+        },
+        {
+          "id": "scr-293209e4",
+          "flujo": "zt-storage-admin",
+          "nombre": "Mensajes parametrizables",
+          "ruta": "zt/storage-admin/mensajes/index.html",
+          "registradaEl": "2026-12-03T17:00:15.383Z",
+          "descripcion": "Consulta y edición directa de mensajes en tabla, con búsqueda transversal, estados de fila, validaciones, confirmaciones y barra de guardado.",
+          "actualizadaEl": "2026-12-03T20:34:16.799Z",
+          "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17622-157968&m=dev",
+          "entrega": "zt-storage-admin-hu313.zip",
+          "existe": true,
+          "entregaExiste": true,
+          "hu": [
+            "HU-313"
+          ],
+          "entregaUrl": "descargas/entregas/zt-storage-admin-hu313.zip",
+          "entregaBytes": 961158
+        },
+        {
+          "id": "scr-36e3494f",
+          "flujo": "zt-storage-admin",
+          "nombre": "Logs de módulos",
+          "ruta": "zt/storage-admin/logs/index.html",
+          "registradaEl": "2026-12-03T17:00:15.412Z",
+          "descripcion": "Consulta de solo lectura de logs por módulo con filtros, detalle en panel lateral y estados de carga, vacío, sin resultados y error.",
+          "actualizadaEl": "2026-12-03T17:11:21.648Z",
+          "existe": true,
+          "hu": []
+        }
+      ],
+      "pantallasDetectadas": [
+        "zt/storage-admin/inicio/index.html"
+      ],
+      "relaciones": [
+        {
+          "hu": "HU-312",
+          "pantalla": "scr-f9dbc413",
+          "flujo": "zt-storage-admin",
+          "creadaEl": "2026-12-03T17:00:21.350Z"
+        },
+        {
+          "hu": "HU-313",
+          "pantalla": "scr-293209e4",
+          "flujo": "zt-storage-admin",
+          "creadaEl": "2026-12-03T17:00:21.466Z"
+        }
+      ],
+      "commits": {
+        "propios": [
+          {
+            "hash": "6c24c9ea8b22f3c0f809c829b725563ee0fda682",
+            "corto": "6c24c9e",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T16:08:03-05:00",
+            "mensaje": "fix(zt-storage-admin): el módulo lleva su copia del shell ZT para que sus versiones no den 404",
+            "alcance": "propio",
+            "archivos": [
+              "zt/storage-admin/css/zt-shell.css",
+              "zt/storage-admin/index.html",
+              "zt/storage-admin/inicio/index.html",
+              "zt/storage-admin/logs/index.html",
+              "zt/storage-admin/mensajes/index.html"
+            ],
+            "totalArchivos": 5,
+            "subido": false,
+            "url": null
+          },
+          {
+            "hash": "ad0dff5ee913de13913c93c119030097a85d5486",
+            "corto": "ad0dff5",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T16:01:51-05:00",
+            "mensaje": "fix(zt-storage-admin): Home HU-312 solo con tokens del DS y flujo aprobado por UX",
+            "alcance": "propio",
+            "archivos": [
+              "zt/storage-admin/css/custom.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
+          {
+            "hash": "45c21ba0fb3711feaa0be99b37ba987e8c0928e4",
+            "corto": "45c21ba",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T15:45:51-05:00",
+            "mensaje": "fix(zt-storage-admin): drawer de Logs como div con role=dialog (HU-314)",
+            "alcance": "propio",
+            "archivos": [
+              "zt/storage-admin/logs/index.html"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
+          {
+            "hash": "d3a6dfab661565b61f6f32afd99971dac2294eb4",
+            "corto": "d3a6dfa",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T15:29:16-05:00",
+            "mensaje": "feat(zt-storage-admin): Pantalla Logs de módulos (trabajo de la HU 314, sin entrega)",
+            "alcance": "propio",
+            "archivos": [
+              "zt/storage-admin/logs/css/logs.css",
+              "zt/storage-admin/logs/index.html",
+              "zt/storage-admin/logs/js/logs.js"
+            ],
+            "totalArchivos": 3,
+            "subido": false,
+            "url": null
+          },
+          {
+            "hash": "8b57d5d8d4349bcdd2c3cbc78ce6cc486781a016",
+            "corto": "8b57d5d",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T15:27:03-05:00",
+            "mensaje": "feat(zt-storage-admin): Entrega del diseño HU 312 (Home y navegación)",
+            "alcance": "propio",
+            "archivos": [
+              "zt/storage-admin/css/custom.css",
+              "zt/storage-admin/index.html",
+              "zt/storage-admin/inicio/css/home-admin.css",
+              "zt/storage-admin/inicio/index.html",
+              "zt/storage-admin/js/custom.js"
+            ],
+            "totalArchivos": 5,
+            "subido": false,
+            "url": null
+          },
+          {
+            "hash": "5c3a6f3dd7671ba48dad4f01fcc18192cfe7d2ab",
+            "corto": "5c3a6f3",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T15:08:54-05:00",
+            "mensaje": "feat(zt-storage-admin): Entrega del flujo para HU 313",
+            "alcance": "propio",
+            "archivos": [
+              "zt/storage-admin/css/shell.css",
+              "zt/storage-admin/mensajes/assets/delete.svg",
+              "zt/storage-admin/mensajes/assets/filecopy.svg",
+              "zt/storage-admin/mensajes/css/mensajes.css",
+              "zt/storage-admin/mensajes/index.html",
+              "zt/storage-admin/mensajes/js/mensajes.js"
+            ],
+            "totalArchivos": 6,
+            "subido": false,
+            "url": null
+          }
+        ],
+        "transversales": [
+          {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
+          {
+            "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
+            "corto": "e01d4d1",
+            "autor": "swoJuan",
+            "fecha": "2026-11-25T09:35:13-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS 21fa41a (v2.5.0, Tabs v2)",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/e01d4d18e00e3c5efe5eeb13ec715b0319dab265"
+          },
+          {
+            "hash": "50db88ba32a1da2fb1c35438ad9eee1df1601c2c",
+            "corto": "50db88b",
+            "autor": "swoJuan",
+            "fecha": "2026-11-17T08:29:44-05:00",
+            "mensaje": "feat(zt): inicio Comercial, validación de Iniciar afiliación y alerta del DS",
+            "alcance": "transversal",
+            "archivos": [
+              "zt/shared/components/alert.js"
+            ],
+            "totalArchivos": 1,
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/50db88ba32a1da2fb1c35438ad9eee1df1601c2c"
+          },
+          {
+            "hash": "63bd56e4bd8be6325e0040291a2972fd70f3ef10",
+            "corto": "63bd56e",
+            "autor": "swoJuan",
+            "fecha": "2026-11-13T17:50:15-05:00",
+            "mensaje": "feat(ds): paquetes CSS/JS versionados y página Instalar en el portal",
+            "alcance": "transversal",
+            "archivos": [
+              "zt/shared/zt-sidebar.js"
+            ],
+            "totalArchivos": 1,
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/63bd56e4bd8be6325e0040291a2972fd70f3ef10"
+          },
+          {
+            "hash": "d983b20d9d03c1fc43914056146c29521efccede",
+            "corto": "d983b20",
+            "autor": "swoJuan",
+            "fecha": "2026-11-13T10:18:37-05:00",
+            "mensaje": "Portal UX: estados, HU y Figma por flujo; Inicio ZT Fase 2 y menú Drupal",
+            "alcance": "transversal",
+            "archivos": [
+              "zt/shared/zt-sidebar.js"
+            ],
+            "totalArchivos": 1,
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/d983b20d9d03c1fc43914056146c29521efccede"
+          },
+          {
+            "hash": "d4cefd313152dea41aa4bd5bda2731d7eac5a920",
+            "corto": "d4cefd3",
+            "autor": "swoJuan",
+            "fecha": "2026-11-12T12:28:42-05:00",
+            "mensaje": "Commit inicial",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/assets/logo-supervigilado.svg",
+              "shared/assets/logo-vigilado.svg",
+              "shared/assets/logo.svg",
+              "shared/icons/icons.css",
+              "shared/vendor/core.css",
+              "zt/shared/components/alert.js",
+              "zt/shared/components/datepicker.css",
+              "zt/shared/components/datepicker.js",
+              "zt/shared/components/dropdown.css",
+              "zt/shared/components/dropdown.js",
+              "zt/shared/components/modal.css",
+              "zt/shared/components/modal.js",
+              "zt/shared/zt-sidebar.js",
+              "zt/shared/zt.css"
+            ],
+            "totalArchivos": 14,
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/d4cefd313152dea41aa4bd5bda2731d7eac5a920"
+          }
+        ],
+        "recursosCompartidosUsados": 14
+      },
+      "despliegues": [],
+      "actualizado": "2026-12-03T16:08:03-05:00",
+      "cambios": [
+        {
+          "commit": "6c24c9e",
+          "fecha": "2026-12-03T16:08:03-05:00",
+          "mensaje": "fix(zt-storage-admin): el módulo lleva su copia del shell ZT para que sus versiones no den 404",
+          "archivos": 5
+        },
+        {
+          "commit": "ad0dff5",
+          "fecha": "2026-12-03T16:01:51-05:00",
+          "mensaje": "fix(zt-storage-admin): Home HU-312 solo con tokens del DS y flujo aprobado por UX",
+          "archivos": 1
+        },
+        {
+          "commit": "45c21ba",
+          "fecha": "2026-12-03T15:45:51-05:00",
+          "mensaje": "fix(zt-storage-admin): drawer de Logs como div con role=dialog (HU-314)",
+          "archivos": 1
+        },
+        {
+          "commit": "d3a6dfa",
+          "fecha": "2026-12-03T15:29:16-05:00",
+          "mensaje": "feat(zt-storage-admin): Pantalla Logs de módulos (trabajo de la HU 314, sin entrega)",
+          "archivos": 3
+        },
+        {
+          "commit": "8b57d5d",
+          "fecha": "2026-12-03T15:27:03-05:00",
+          "mensaje": "feat(zt-storage-admin): Entrega del diseño HU 312 (Home y navegación)",
+          "archivos": 5
+        },
+        {
+          "commit": "5c3a6f3",
+          "fecha": "2026-12-03T15:08:54-05:00",
+          "mensaje": "feat(zt-storage-admin): Entrega del flujo para HU 313",
+          "archivos": 6
+        }
+      ],
+      "aprobacionUX": {
+        "aprobado": true,
+        "por": "Juan Carlos Soto",
+        "fecha": "2026-12-03"
+      }
+    },
+    {
       "id": "zt-historia-clinica",
       "nombre": "Solicitud de historia clínica",
       "descripcion": "Solicitud de copia de historia clínica, seguimiento en mis solicitudes y confirmación de radicado.",
@@ -1513,7 +2036,7 @@
       "url": "p/zt/historia-clinica/index.html",
       "descarga": {
         "archivo": "zt-historia-clinica-v0.1.0.zip",
-        "bytes": 5822834,
+        "bytes": 5822832,
         "url": "descargas/flujos/zt-historia-clinica-v0.1.0.zip"
       },
       "consumo": {
@@ -1683,7 +2206,7 @@
       "url": "p/zt/ventas-y-afiliacion/inicio-comercial/index.html",
       "descarga": {
         "archivo": "zt-ventas-y-afiliacion-v0.1.0.zip",
-        "bytes": 5990616,
+        "bytes": 5990614,
         "url": "descargas/flujos/zt-ventas-y-afiliacion-v0.1.0.zip"
       },
       "consumo": {
@@ -1957,7 +2480,7 @@
       "url": "p/drupal/navegacion/menu-2.html",
       "descarga": {
         "archivo": "drupal-navegacion-v0.1.0.zip",
-        "bytes": 856904,
+        "bytes": 856903,
         "url": "descargas/flujos/drupal-navegacion-v0.1.0.zip"
       },
       "consumo": {
@@ -2133,7 +2656,7 @@
       "url": "p/app/index.html",
       "descarga": {
         "archivo": "app-inicio-v0.1.0.zip",
-        "bytes": 824965,
+        "bytes": 824964,
         "url": "descargas/flujos/app-inicio-v0.1.0.zip"
       },
       "consumo": {
@@ -2235,7 +2758,7 @@
       "url": "p/app/historia-clinica/index.html",
       "descarga": {
         "archivo": "app-historia-clinica-v0.1.0.zip",
-        "bytes": 844009,
+        "bytes": 844007,
         "url": "descargas/flujos/app-historia-clinica-v0.1.0.zip"
       },
       "consumo": {
@@ -2785,7 +3308,7 @@
       "url": "p/drupal/navegacion/menu-3.html",
       "descarga": {
         "archivo": "drupal-navegacion-doble-v0.1.0.zip",
-        "bytes": 846818,
+        "bytes": 846817,
         "url": "descargas/flujos/drupal-navegacion-doble-v0.1.0.zip"
       },
       "consumo": {

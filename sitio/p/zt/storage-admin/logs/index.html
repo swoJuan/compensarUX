@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Logs de módulos · Administración de Storage · Compensar</title>
+<link rel="icon" href="../../favicon.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  Logs de módulos (ZT · Administración de Storage · HU 04). Prototipo en revisión UX, NO aprobado.
+  Vista de solo lectura, datos ficticios, sin backend. Acceso simulado (sin autenticación ni permisos reales).
+  Figma: Compensar-ZT---Fase-2 · sección «Fase 04 · Logs · Kiro» 17613:153975 (principal 17616:4662, drawer 17618:674,
+         cargando 17617:454, sin registros 17617:914, sin resultados 17617:1351, error 17617:1793).
+  Reutiliza el shell de ZT, ZTDropdown, ZTDatePicker y mp-badge. Lo propio vive en css/logs.css y js/logs.js.
+  El panel flotante «Estados (demo)» NO es parte del producto.
+-->
+<link rel="stylesheet" href="../../../shared/vendor/core.css">
+<link rel="stylesheet" href="../../../shared/icons/icons.css">
+<link rel="stylesheet" href="../../shared/zt.css">
+<link rel="stylesheet" href="../css/zt-shell.css">
+<link rel="stylesheet" href="../css/shell.css">
+<link rel="stylesheet" href="../../shared/components/modal.css">
+<link rel="stylesheet" href="../../shared/components/dropdown.css">
+<link rel="stylesheet" href="../../shared/components/datepicker.css">
+<link rel="stylesheet" href="css/logs.css">
+</head>
+<body class="zt-inicio zt-storage">
+<a class="visually-hidden-focusable zt-skip" href="#contenido">Saltar al contenido</a>
+<div class="app">
+  <!-- ── HEADER MOBILE ── -->
+  <header class="header-mobile">
+    <button class="icon-btn" type="button" aria-label="Abrir menú">
+      <svg class="icon icon-24 gs-inherit" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8ZM40 72h176a8 8 0 0 0 0-16H40a8 8 0 0 0 0 16Zm176 112H40a8 8 0 0 0 0 16h176a8 8 0 0 0 0-16Z"/></svg>
+    </button>
+    <img class="brand-logo brand-logo-mobile" src="../../../shared/assets/logo.svg" alt="Compensar medicina prepagada">
+    <button class="icon-btn hd-exit-mobile" type="button" aria-label="Salida" data-sa-logout>
+      <span class="icon icon-sign-out icon-24 gs-primary" aria-hidden="true"></span>
+    </button>
+  </header>
+  <!-- ── HEADER DESKTOP (Navegador ZT) · identidad del usuario autenticado (ficticia) ── -->
+  <header class="header-desktop">
+    <img class="brand-logo brand-logo-desktop" src="../../../shared/assets/logo.svg" alt="Compensar medicina prepagada">
+    <div class="hd-user">
+      <div class="hd-person">
+        <div class="hd-person__trigger sa-user" role="group" aria-label="Usuario autenticado: Margarita López Arenas, Administrador">
+          <span class="hd-person__info">
+            <span class="hd-person__name">Margarita López Arenas</span>
+            <span class="hd-person__plan">Administrador</span>
+          </span>
+          <span class="hd-person__avatar icon icon-user-circle icon-32 gs-primary" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="hd-divider" aria-hidden="true"></div>
+      <button class="hd-exit" type="button" data-sa-logout>
+        <span class="icon icon-sign-out icon-32 gs-primary" aria-hidden="true"></span>
+        Salida
+      </button>
+    </div>
+  </header>
+  <!-- ── LAYOUT ── -->
+  <div class="layout">
+    <nav class="sidebar" data-active="logs" aria-label="Menú de administración"></nav>
+    <main class="main" id="contenido" tabindex="-1">
+      <div class="home-wrap lg-wrap" id="lg-root">
+        <nav class="breadcrumb lg-bc" aria-label="Ruta de navegación">
+          <span class="bc-home icon icon-house icon-20 gs-inherit" aria-hidden="true"></span>
+          <a href="../index.html">Administración de Storage</a>
+          <span class="sep icon icon-caret-right icon-16 gs-inherit" aria-hidden="true"></span>
+          <span class="current" aria-current="page">Logs de módulos</span>
+        </nav>
+        <header class="lg-head">
+          <h1 class="page-title"><span class="orange">Logs</span> <span class="dark">de módulos</span></h1>
+          <p class="lg-lead">Consulta los registros de actividad de cada módulo. Es una vista de solo lectura.</p>
+        </header>
+        <!-- Filtros -->
+        <section class="lg-card lg-filters" aria-label="Filtros de la consulta">
+          <div class="lg-filters__row">
+            <div class="lg-field">
+              <label class="lg-label" for="lg-log">Log o módulo</label>
+              <select class="mp-input-field mp-select" id="lg-log" data-zt-dropdown data-zt-dropdown-search="false"></select>
+            </div>
+            <div class="lg-field">
+              <label class="lg-label" for="lg-from">Desde</label>
+              <div class="mp-input-wrapper"><input class="mp-input-field" id="lg-from" type="date" data-zt-datepicker data-zt-datepicker-title="Seleccione la fecha inicial"></div>
+            </div>
+            <div class="lg-field">
+              <label class="lg-label" for="lg-to">Hasta</label>
+              <div class="mp-input-wrapper"><input class="mp-input-field" id="lg-to" type="date" data-zt-datepicker data-zt-datepicker-title="Seleccione la fecha final"></div>
+            </div>
+            <div class="lg-field">
+              <label class="lg-label" for="lg-type">Tipo de registro</label>
+              <select class="mp-input-field mp-select" id="lg-type" data-zt-dropdown data-zt-dropdown-search="false">
+                <option value="all" selected>Todos los tipos</option>
+                <option value="info">Información</option>
+                <option value="warn">Advertencia</option>
+                <option value="error">Error</option>
+              </select>
+            </div>
+          </div>
+          <div class="lg-filters__row lg-filters__row--search">
+            <div class="lg-search">
+              <label class="lg-sr" for="lg-q">Buscar en los registros</label>
+              <input class="mp-input-field lg-search__input" id="lg-q" type="search" placeholder="Buscar en los registros" autocomplete="off">
+              <span class="icon icon-magnifying-glass icon-24 lg-search__icon" aria-hidden="true"></span>
+            </div>
+            <button class="mp-btn mp-btn--terciario lg-clear" type="button" id="lg-clear">Limpiar filtros</button>
+          </div>
+        </section>
+        <!-- Tabla de registros (solo lectura) -->
+        <section class="lg-card lg-table-card" aria-labelledby="lg-sum-log">
+          <div class="lg-summary">
+            <strong class="lg-summary__log" id="lg-sum-log">Log de módulo 1</strong>
+            <span class="lg-summary__ord" id="lg-sum-ord">Más recientes primero</span>
+            <span class="mp-badge mp-badge--info lg-readonly">Solo lectura</span>
+          </div>
+          <div class="lg-table" id="lg-table" role="table" aria-label="Registros del log" aria-busy="false">
+            <div class="lg-thead" role="row">
+              <span role="columnheader">Fecha y hora</span>
+              <span role="columnheader">Tipo</span>
+              <span role="columnheader">Descripción</span>
+              <span role="columnheader">Acción</span>
+            </div>
+            <div class="lg-rows" id="lg-rows" role="rowgroup"></div>
+          </div>
+          <div class="lg-state" id="lg-state" hidden></div>
+          <div class="lg-tfoot" id="lg-tfoot">
+            <p class="lg-showing" id="lg-showing"></p>
+            <div class="lg-pager">
+              <button class="mp-btn mp-btn--terciario" type="button" id="lg-prev">Anterior</button>
+              <button class="mp-btn mp-btn--terciario" type="button" id="lg-next">Siguiente</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="lg-sr" id="lg-live" aria-live="polite" role="status"></div>
+      <div class="lg-toasts" id="lg-toasts" aria-live="polite"></div>
+      <!-- Drawer de detalle (solo lectura) -->
+      <div class="lg-scrim" id="lg-scrim" hidden></div>
+      <div class="lg-drawer" id="lg-drawer" role="dialog" aria-modal="true" aria-labelledby="lg-dr-title" aria-describedby="lg-dr-sub" hidden>
+        <div class="lg-drawer__head">
+          <div>
+            <h2 class="lg-drawer__title" id="lg-dr-title">Detalle del registro</h2>
+            <p class="lg-drawer__sub" id="lg-dr-sub"></p>
+          </div>
+          <button class="mp-btn mp-btn--terciario" type="button" id="lg-dr-close">Cerrar</button>
+        </div>
+        <section class="lg-drawer__sec" aria-labelledby="lg-dr-s1">
+          <h3 class="lg-drawer__h" id="lg-dr-s1">Información del evento</h3>
+          <dl class="lg-dl">
+            <div><dt>Fecha y hora</dt><dd id="lg-dr-date"></dd></div>
+            <div><dt>Tipo</dt><dd id="lg-dr-type"></dd></div>
+            <div><dt>Log o módulo</dt><dd id="lg-dr-log"></dd></div>
+            <div><dt>Descripción</dt><dd id="lg-dr-desc"></dd></div>
+          </dl>
+        </section>
+        <section class="lg-drawer__sec" aria-labelledby="lg-dr-s2">
+          <h3 class="lg-drawer__h" id="lg-dr-s2">Datos técnicos autorizados</h3>
+          <p class="lg-drawer__p">Solo se muestran los datos que el usuario puede consultar. Los campos reales se definirán con el esquema de cada log.</p>
+          <ul class="lg-tech" id="lg-tech"></ul>
+        </section>
+        <div class="lg-drawer__foot">
+          <button class="mp-btn mp-btn--secundario" type="button" id="lg-dr-copyall">Copiar datos técnicos</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- ═══ FOOTER (mp footer) ═══ -->
+  <footer class="ini-footer">
+    <div class="ini-footer__container">
+      <div class="ini-footer__col ini-footer__col--1">
+        <h2 class="ini-footer__title">Te puede interesar</h2>
+        <ul class="ini-footer__links">
+          <li><a href="javascript:void(0)">Derechos y deberes</a></li>
+          <li><a href="javascript:void(0)">Notificaciones judiciales</a></li>
+          <li><a href="javascript:void(0)">Políticas de privacidad y condiciones de uso</a></li>
+          <li><a href="javascript:void(0)">Transparencia y acceso a la información pública</a></li>
+          <li><a href="javascript:void(0)">Canal de denuncia</a></li>
+        </ul>
+      </div>
+      <div class="ini-footer__col ini-footer__col--2">
+        <h2 class="ini-footer__title">Conoce más</h2>
+        <ul class="ini-footer__links">
+          <li><a href="javascript:void(0)">Nuestra organización</a></li>
+          <li><a href="javascript:void(0)">Radicar PQRS</a></li>
+          <li><a href="javascript:void(0)">Consultar PQRS</a></li>
+          <li><a href="javascript:void(0)">Proveedores</a></li>
+          <li><a href="javascript:void(0)">Términos y condiciones</a></li>
+        </ul>
+      </div>
+      <div class="ini-footer__col ini-footer__col--3">
+        <h2 class="ini-footer__title">Síguenos</h2>
+        <ul class="ini-footer__social" aria-label="Redes sociales">
+          <li><a href="javascript:void(0)" aria-label="Facebook"><span class="icon icon-facebook-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="X"><span class="icon icon-x-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="YouTube"><span class="icon icon-youtube-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="LinkedIn"><span class="icon icon-linkedin-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="Instagram"><span class="icon icon-instagram-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="Spotify"><span class="icon icon-spotify-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="TikTok"><span class="icon icon-tiktok-logo icon-32" aria-hidden="true"></span></a></li>
+        </ul>
+        <address class="ini-footer__address">
+          <strong class="ini-footer__org">Caja de Compensación Familiar<br>Sede Principal</strong>
+          <span>Av. 68 # 49A - 47, Bogotá D.C.<br>Bogotá 601 3077001, Línea nacional 01 8000 967070</span>
+        </address>
+      </div>
+    </div>
+    <div class="ini-footer__vigilados">
+      <img src="../../../shared/assets/logo-supervigilado.svg" alt="Vigilado Supersalud" width="141" height="42">
+      <img src="../../../shared/assets/logo-vigilado.svg" alt="Vigilado Supersubsidio" width="209" height="30">
+    </div>
+  </footer>
+  <button class="ini-a11y" type="button" aria-label="Opciones de accesibilidad">
+    <span class="icon icon-person icon-32" aria-hidden="true"></span>
+  </button>
+  <button class="ini-top" type="button" aria-label="Volver arriba" data-ini-top>
+    <span class="icon icon-arrow-up icon-32" aria-hidden="true"></span>
+  </button>
+</div>
+<!-- Panel flotante de demostración (no forma parte del producto) -->
+<aside class="lg-demo" id="lg-demo" aria-label="Estados de demostración">
+  <button class="lg-demo__toggle" type="button" id="lg-demo-toggle" aria-expanded="false" aria-controls="lg-demo-body">
+    <span class="icon icon-sliders-horizontal icon-20" aria-hidden="true"></span>Estados (demo)
+  </button>
+  <div class="lg-demo__body" id="lg-demo-body" hidden>
+    <p class="lg-demo__note">Panel de demostración. No forma parte del producto.</p>
+    <label class="lg-demo__label" for="lg-demo-sel">Estado</label>
+    <select class="mp-input-field mp-select" id="lg-demo-sel">
+      <option value="main">Principal con datos</option>
+      <option value="drawer">Detalle del registro (drawer)</option>
+      <option value="loading">Cargando</option>
+      <option value="empty">Log sin registros</option>
+      <option value="noresults">Sin resultados</option>
+      <option value="error">Error al consultar</option>
+    </select>
+    <div class="lg-demo__actions">
+      <button class="mp-btn mp-btn--primario" type="button" id="lg-demo-replay">Recrear</button>
+      <button class="mp-btn mp-btn--secundario" type="button" id="lg-demo-model">Crear información modelo</button>
+    </div>
+  </div>
+</aside>
+<script>
+  /* Menú lateral del módulo (misma generación que el resto de ZT). href relativo a zt/. */
+  window.ZT_MENU_LOCAL = [
+    { id: 'inicio',     label: 'Inicio',              icon: 'icon-house',                  href: 'storage-admin/index.html' },
+    { id: 'mensajes',   label: 'Mensajes',            icon: 'icon-chat-text',              href: 'storage-admin/mensajes/index.html' },
+    { id: 'parametros', label: 'Parametrizaciones',   icon: 'icon-gear' },
+    { id: 'logs',       label: 'Logs de módulos',     icon: 'icon-article',                href: 'storage-admin/logs/index.html' },
+    { id: 'historial',  label: 'Historial de cambios', icon: 'icon-clock-counter-clockwise' },
+    { id: 'usuarios',   label: 'Usuarios',            icon: 'icon-users' },
+    { id: 'roles',      label: 'Roles y permisos',    icon: 'icon-lock' }
+  ]
+</script>
+<script src="../../shared/zt-sidebar.js"></script>
+<script src="../../shared/components/alert.js"></script>
+<script src="../../shared/components/modal.js"></script>
+<script src="../../shared/components/dropdown.js"></script>
+<script src="../../shared/components/datepicker.js"></script>
+<script src="js/logs.js"></script>
+</body>
+</html>

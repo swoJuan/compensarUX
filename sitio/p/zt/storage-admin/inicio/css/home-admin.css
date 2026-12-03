@@ -1,0 +1,13 @@
+/* Opción «Administrador de Storage» del menú de perfil (solo este Home).
+   Reutiliza la apariencia de .person-opt (zt.css) con tokens existentes; no es una persona seleccionable. */
+.person-admin-sep { border-top: 1px solid var(--use-border-subtle, #e0e0e0); margin: 4px 0 0; }
+.person-admin {
+  display: flex; align-items: center; gap: 16px; padding: 8px; width: 100%;
+  text-decoration: none; color: inherit; transition: background .12s;
+}
+.person-admin:hover { background: var(--use-surface-theme-gray-5, #f8f7f7); }
+.person-admin:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.person-admin:hover,
+.person-admin:focus,
+.person-admin:hover *,
+.person-admin:focus * { text-decoration: none; }
