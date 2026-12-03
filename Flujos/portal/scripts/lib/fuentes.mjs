@@ -138,7 +138,8 @@ export class Fuente {
     return r.status === 0;
   }
   /** Última versión etiquetada que alcanza la ref publicada (por ejemplo "v2.4.0"). */
-  versionPublicada() { return gitTxt(this.repo, ['describe', '--tags', '--abbrev=0', this.gitRef]); }
+  /*  Solo etiquetas de versión (vX.Y.Z): las etiquetas de entregas de flujos (p. ej. "zt-…-entrega") no son versiones. */
+  versionPublicada() { return gitTxt(this.repo, ['describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*', this.gitRef]); }
   /** Commits posteriores a una versión que TOCAN esta carpeta. Comparar el commit del
    *  tag con el último de la carpeta da falsos positivos: un commit de release puede no
    *  tocar la carpeta, y entonces parecen distintos sin que haya cambios reales. */
@@ -190,7 +191,7 @@ export class Fuente {
    */
   versiones(n = 20) {
     const campos = ['%(refname:short)', '%(creatordate:iso-strict)', '%(*objectname:short)', '%(objectname:short)', '%(contents:subject)', '%(contents:body)'];
-    const crudo = gitTxt(this.repo, ['for-each-ref', 'refs/tags', '--sort=-creatordate', '--format=%1e' + campos.join('%1f')]) || '';
+    const crudo = gitTxt(this.repo, ['for-each-ref', 'refs/tags/v[0-9]*', '--sort=-creatordate', '--format=%1e' + campos.join('%1f')]) || '';
     const lista = crudo.split('\x1e').filter((b) => b.trim()).map((bloque) => {
       const [tag, fecha, commitDelTag, objeto, titulo, cuerpo] = bloque.replace(/\n$/, '').split('\x1f');
       return {
