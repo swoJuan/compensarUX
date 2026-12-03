@@ -133,59 +133,102 @@
 
   /* ---------- Pantallas y HU ---------- */
   function chipHu(codigo) { return U.tag(codigo, 'info'); }
-  function huDePantalla(p) {
-    var rels = (F.relaciones || []).filter(function (r) { return r.pantalla === p.id; });
-    var agregar = api.escritura
-      ? '<button class="mp-btn mp-btn--terciario mp-btn--sm pux-ficha-hu__agregar" type="button" data-vincular-pantalla="' + esc(p.id) + '"><i class="icon icon-plus icon-16" aria-hidden="true"></i> Agregar historia<span class="visually-hidden"> a ' + esc(p.nombre) + '</span></button>' : '';
-    var lista = rels.length
-      ? '<ul class="pux-ficha-hu" role="list">' + rels.map(function (r) {
-          var h = huPorCodigo(r.hu) || { codigo: r.hu };
-          var u = urlPantalla(p.ruta);
-          var inicio = r.inicio
-            ? (u && p.existe
-              ? '<a class="pux-ficha-hu__inicio" href="' + esc(u + r.inicio) + '" target="_blank" rel="noopener" title="Abrir la pantalla en el punto de inicio de ' + esc(r.hu) + '"><i class="icon icon-play-circle icon-16" aria-hidden="true"></i> Inicia en <code>' + esc(r.inicio) + '</code><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>'
-              : '<span class="pux-ficha-hu__inicio">Inicia en <code>' + esc(r.inicio) + '</code></span>')
-            : '';
-          return '<li><span>' + chipHu(r.hu) + '</span><span class="pux-ficha-hu__t">' + esc(h.titulo || '') + inicio + (r.nota ? '<span class="pux-datos__sub">' + esc(r.nota) + '</span>' : '') + '</span>' +
-            '<span class="pux-ficha-hu__acc">' +
-            (api.escritura ? '<button class="pux-icon-btn" type="button" data-relacion="' + esc(r.hu) + '|' + esc(p.id) + '" title="Editar punto de inicio, nota o desvincular"><i class="icon icon-pencil-simple icon-20" aria-hidden="true"></i><span class="visually-hidden">Editar la relación de ' + esc(r.hu) + ' con ' + esc(p.nombre) + '</span></button>' : '') +
-            '</span></li>';
-        }).join('') + '</ul>'
-      : '<p class="pux-muted pux-ficha-hu__vacio">Sin historias</p>';
-    return lista + agregar;
+  /* Una fila por cada relación pantalla–HU: cada registro lleva una sola historia.
+     Si la pantalla tiene varias HU, la pantalla se repite atenuada en las filas siguientes. */
+  function celdaHu(p, r) {
+    if (!r) return '<p class="pux-muted pux-ficha-hu__vacio">Sin historia</p>';
+    var h = huPorCodigo(r.hu) || { codigo: r.hu };
+    var u = urlPantalla(p.ruta);
+    var inicio = r.inicio
+      ? (u && p.existe
+        ? '<a class="pux-ficha-hu__inicio" href="' + esc(u + r.inicio) + '" target="_blank" rel="noopener" title="Abrir la pantalla en el punto de inicio de ' + esc(r.hu) + '"><i class="icon icon-play-circle icon-16" aria-hidden="true"></i> Inicia en <code>' + esc(r.inicio) + '</code><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>'
+        : '<span class="pux-ficha-hu__inicio">Inicia en <code>' + esc(r.inicio) + '</code></span>')
+      : '';
+    return '<div class="pux-ficha-hu"><span>' + chipHu(r.hu) + '</span><span class="pux-ficha-hu__t">' + esc(h.titulo || '') + inicio + (r.nota ? '<span class="pux-datos__sub">' + esc(r.nota) + '</span>' : '') + '</span>' +
+      (api.escritura ? '<span class="pux-ficha-hu__acc"><button class="pux-icon-btn" type="button" data-relacion="' + esc(r.hu) + '|' + esc(p.id) + '" title="Editar punto de inicio, nota o desvincular"><i class="icon icon-pencil-simple icon-20" aria-hidden="true"></i><span class="visually-hidden">Editar la relación de ' + esc(r.hu) + ' con ' + esc(p.nombre) + '</span></button></span>' : '') +
+      '</div>';
   }
-  /* Enlace a Azure DevOps de cada HU de la pantalla, dentro de Recursos */
-  function verHu(p) {
-    var codigos = (F.relaciones || []).filter(function (r) { return r.pantalla === p.id; }).map(function (r) { return r.hu; });
-    if (!codigos.length) return '<li><span class="pux-recurso is-vacio"><i class="icon icon-article icon-20" aria-hidden="true"></i><span>Sin HU</span></span></li>';
-    return codigos.map(function (c) {
-      var h = huPorCodigo(c) || { codigo: c };
-      var etiqueta = 'Ver ' + esc(c);
-      return /^https:\/\//.test(h.url || '')
-        ? '<li><a class="pux-recurso" href="' + esc(h.url) + '" target="_blank" rel="noopener"><i class="icon icon-article icon-20" aria-hidden="true"></i><span>' + etiqueta + '<span class="visually-hidden"> en Azure DevOps (se abre en una pestaña nueva)</span> <i class="icon icon-arrow-up-right icon-16 pux-recurso__ext" aria-hidden="true"></i></span></a></li>'
-        : '<li><span class="pux-recurso is-vacio" title="Sin enlace a Azure DevOps"><i class="icon icon-article icon-20" aria-hidden="true"></i><span>' + esc(c) + ' sin enlace</span></span></li>';
-    }).join('');
+  function recurso(href, icono, texto, extra, vacio) {
+    return href
+      ? '<li><a class="pux-recurso" href="' + esc(href) + '"' + extra + '><i class="icon ' + icono + ' icon-20" aria-hidden="true"></i><span>' + texto + '</span></a></li>'
+      : '<li><span class="pux-recurso is-vacio"><i class="icon ' + icono + ' icon-20" aria-hidden="true"></i><span>' + vacio + '</span></span></li>';
+  }
+  /* Recursos del registro: siempre los mismos cuatro, en el mismo orden y con el mismo peso visual.
+     Si falta uno se muestra atenuado, para que la columna se lea igual en todas las filas. */
+  function recursos(p, r) {
+    var u = urlPantalla(p.ruta);
+    var ext = ' <i class="icon icon-arrow-up-right icon-16 pux-recurso__ext" aria-hidden="true"></i>';
+    var nueva = '<span class="visually-hidden"> de ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span>';
+    var h = r ? (huPorCodigo(r.hu) || { codigo: r.hu }) : null;
+    return '<ul class="pux-recursos" role="list" aria-label="Recursos de ' + esc(p.nombre) + (r ? ' · ' + esc(r.hu) : '') + '">' +
+      recurso(u && p.existe ? u + ((r && r.inicio) || '') : '', 'icon-browser', 'Prototipo HTML' + nueva + ext, ' target="_blank" rel="noopener"', p.existe ? 'HTML no publicado' : 'HTML no encontrado') +
+      recurso(/^https:\/\//.test(p.figma || '') ? p.figma : '', 'icon-figma-logo', 'Figma' + nueva + ext, ' target="_blank" rel="noopener"', 'Sin Figma') +
+      recurso(p.entregaUrl || '', 'icon-download-simple', 'Entrega ZIP<span class="visually-hidden"> de ' + esc(p.nombre) + '</span>', ' download', 'Sin entrega') +
+      recurso(h && /^https:\/\//.test(h.url || '') ? h.url : '', 'icon-article', 'Ver ' + esc(r ? r.hu : '') + '<span class="visually-hidden"> en Azure DevOps (se abre en una pestaña nueva)</span>' + ext, ' target="_blank" rel="noopener"', r ? esc(r.hu) + ' sin enlace' : 'Sin HU') +
+      '</ul>';
+  }
+  /* Qué le falta a un registro (pantalla + HU). Lo usan el resumen y sus filtros. */
+  var FALTAS = [
+    { id: 'hu', label: 'Sin historia', nivel: 'pantalla' },
+    { id: 'azure', label: 'HU sin enlace a Azure', nivel: 'fila' },
+    { id: 'figma', label: 'Sin Figma', nivel: 'pantalla' },
+    { id: 'entrega', label: 'Sin entrega', nivel: 'pantalla' },
+    { id: 'html', label: 'HTML no publicado', nivel: 'pantalla' }
+  ];
+  function faltantes(p, r) {
+    var f = [];
+    if (!r) f.push('hu');
+    else { var h = huPorCodigo(r.hu) || {}; if (!/^https:\/\//.test(h.url || '')) f.push('azure'); }
+    if (!/^https:\/\//.test(p.figma || '')) f.push('figma');
+    if (!p.entregaUrl) f.push('entrega');
+    if (!(urlPantalla(p.ruta) && p.existe)) f.push('html');
+    return f;
+  }
+  function resumenFaltantes() {
+    var ps = F.pantallas || [];
+    var cuenta = {};
+    FALTAS.forEach(function (x) { cuenta[x.id] = 0; });
+    ps.forEach(function (p) {
+      var rels = (F.relaciones || []).filter(function (r) { return r.pantalla === p.id; });
+      var filas = rels.length ? rels : [null];
+      var dePantalla = {};
+      filas.forEach(function (r) {
+        faltantes(p, r).forEach(function (id) {
+          var def = FALTAS.filter(function (x) { return x.id === id; })[0];
+          if (def.nivel === 'fila') cuenta[id]++; else dePantalla[id] = true;
+        });
+      });
+      Object.keys(dePantalla).forEach(function (id) { cuenta[id]++; });
+    });
+    var conHu = ps.filter(function (p) { return (F.relaciones || []).some(function (r) { return r.pantalla === p.id; }); }).length;
+    var pend = FALTAS.filter(function (x) { return cuenta[x.id] > 0; });
+    var datos = '<p class="pux-ficha-resumen__datos"><strong>' + ps.length + '</strong> ' + (ps.length === 1 ? 'pantalla' : 'pantallas') + ' · <strong>' + conHu + '</strong> con historia</p>';
+    if (!pend.length) return '<div class="pux-ficha-resumen">' + datos + '<p class="pux-ficha-resumen__ok"><i class="icon icon-check-circle icon-20" aria-hidden="true"></i> Todo completo</p></div>';
+    return '<div class="pux-ficha-resumen">' + datos +
+      '<div class="pux-ficha-filtros" role="group" aria-label="Filtrar por lo que falta">' +
+        '<span class="pux-ficha-filtros__t">Falta:</span>' +
+        pend.map(function (x) {
+          return '<button class="pux-filtro" type="button" aria-pressed="false" data-filtro-falta="' + x.id + '">' + esc(x.label) + ' <span class="pux-filtro__n">' + cuenta[x.id] + '</span></button>';
+        }).join('') +
+        '<button class="mp-btn mp-btn--terciario mp-btn--sm pux-ficha-filtros__limpiar" type="button" data-filtro-limpiar hidden>Ver todas</button>' +
+      '</div></div>';
   }
   function filaPantalla(p) {
-    var u = urlPantalla(p.ruta);
-    /* Recursos de la pantalla: siempre los mismos tres, en el mismo orden y con el mismo peso visual.
-       Si falta uno se muestra atenuado, para que la columna se lea igual en todas las filas. */
-    function recurso(href, icono, texto, extra, vacio) {
-      return href
-        ? '<li><a class="pux-recurso" href="' + esc(href) + '"' + extra + '><i class="icon ' + icono + ' icon-20" aria-hidden="true"></i><span>' + texto + '</span></a></li>'
-        : '<li><span class="pux-recurso is-vacio"><i class="icon ' + icono + ' icon-20" aria-hidden="true"></i><span>' + vacio + '</span></span></li>';
-    }
-    var nueva = '<span class="visually-hidden"> de ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span>';
-    var abrir = '<ul class="pux-recursos" role="list" aria-label="Recursos de ' + esc(p.nombre) + '">' +
-      recurso(u && p.existe ? u : '', 'icon-browser', 'Prototipo HTML' + nueva + ' <i class="icon icon-arrow-up-right icon-16 pux-recurso__ext" aria-hidden="true"></i>', ' target="_blank" rel="noopener"', p.existe ? 'HTML no publicado' : 'HTML no encontrado') +
-      recurso(/^https:\/\//.test(p.figma || '') ? p.figma : '', 'icon-figma-logo', 'Figma' + nueva + ' <i class="icon icon-arrow-up-right icon-16 pux-recurso__ext" aria-hidden="true"></i>', ' target="_blank" rel="noopener"', 'Sin Figma') +
-      recurso(p.entregaUrl || '', 'icon-download-simple', 'Entrega ZIP<span class="visually-hidden"> de ' + esc(p.nombre) + '</span>', ' download', 'Sin entrega') +
-      verHu(p) + '</ul>';
-    var busca = [p.nombre, p.ruta, p.descripcion].concat(p.hu || []).join(' ');
-    return '<tr data-fila-pantalla data-busca="' + esc(busca.toLowerCase()) + '">' +
-      '<th scope="row">' + esc(p.nombre) + (p.descripcion ? '<span class="pux-catalogo__desc">' + esc(p.descripcion) + '</span>' : '') + '<code class="pux-ficha-ruta">' + esc(p.ruta) + '</code></th>' +
-      '<td data-label="Historias">' + huDePantalla(p) + '</td>' +
-      '<td class="pux-ficha-col-rec" data-label="Recursos">' + abrir + '</td></tr>';
+    var rels = (F.relaciones || []).filter(function (r) { return r.pantalla === p.id; });
+    var filas = rels.length ? rels : [null];
+    var base = [p.nombre, p.ruta, p.descripcion].join(' ');
+    return filas.map(function (r, k) {
+      var repetida = k > 0;
+      var ultima = k === filas.length - 1;
+      var pantalla = repetida
+        ? '<th scope="row" class="is-repetida">' + esc(p.nombre) + '<span class="pux-ficha-repetida">Misma pantalla · otra historia</span></th>'
+        : '<th scope="row">' + esc(p.nombre) + (p.descripcion ? '<span class="pux-catalogo__desc">' + esc(p.descripcion) + '</span>' : '') + '<code class="pux-ficha-ruta">' + esc(p.ruta) + '</code></th>';
+      var busca = (base + ' ' + (r ? r.hu : '')).toLowerCase();
+      return '<tr data-fila-pantalla data-busca="' + esc(busca) + '" data-falta="' + faltantes(p, r).join(' ') + '"' + (repetida ? ' class="pux-ficha-fila--repetida"' : '') + (filas.length > 1 && !ultima ? ' data-grupo-sigue' : '') + '>' +
+        pantalla +
+        '<td data-label="Historia">' + celdaHu(p, r) + '</td>' +
+        '<td class="pux-ficha-col-rec" data-label="Recursos">' + recursos(p, r) + '</td></tr>';
+    }).join('');
   }
   function tablaPantallas() {
     var ps = F.pantallas || [];
@@ -200,18 +243,21 @@
         '<i class="icon icon-magnifying-glass icon-20 mp-input-icon mp-input-icon--left" aria-hidden="true"></i>' +
         '<input class="mp-input-field has-icon-left" type="search" id="fp-q" placeholder="Nombre, ruta o HU-000" autocomplete="off" data-ficha-q></div></div>' : '';
     return buscador + '<div class="mp-table-wrap pux-table pux-ficha-tabla-wrap"><table class="mp-table mp-table--hover pux-ficha-tabla"><caption class="visually-hidden">Pantallas registradas de ' + esc(F.nombre) + '</caption>' +
-      '<thead><tr><th scope="col">Pantalla</th><th scope="col">Historias de usuario</th><th scope="col" class="pux-ficha-col-rec">Recursos</th></tr></thead><tbody>' +
+      '<thead><tr><th scope="col">Pantalla</th><th scope="col">Historia de usuario</th><th scope="col" class="pux-ficha-col-rec">Recursos</th></tr></thead><tbody>' +
       ps.map(filaPantalla).join('') + '</tbody></table></div>' +
       '<p class="pux-muted pux-note" data-ficha-sin-resultados hidden>Ninguna pantalla coincide con la búsqueda.</p>';
   }
+  /* Pantallas que existen en el prototipo pero no están registradas: aviso arriba, con la acción a mano */
   function detectadas() {
     var ds = F.pantallasDetectadas || [];
     if (!ds.length) return '';
-    return '<details class="pux-ficha-det pux-ficha-detectadas"' + ((F.pantallas || []).length ? '' : ' open') + '><summary>Pantallas detectadas sin registrar <span class="pux-count">' + ds.length + '</span></summary>' +
-      '<p class="pux-muted pux-note">Son archivos HTML que existen en la carpeta del flujo. Ninguna se registra sola: confirma cada una.</p>' +
+    var n = ds.length;
+    return '<div class="mp-alert mp-alert--warning pux-ficha-detectadas" role="note"><i class="icon icon-warning icon-32 mp-alert__icon" aria-hidden="true"></i><div class="mp-alert__content">' +
+      '<p class="mp-alert__title">' + (n === 1 ? 'Hay 1 pantalla del prototipo sin registrar' : 'Hay ' + n + ' pantallas del prototipo sin registrar') + '</p>' +
+      '<p class="mp-alert__body">Mientras no se registren no pueden tener historias ni aparecer en la tabla.</p>' +
       '<ul class="pux-ficha-rel" role="list">' + ds.map(function (r) {
-        return '<li><code>' + esc(r) + '</code>' + (api.escritura ? '<button class="mp-btn mp-btn--terciario" type="button" data-registrar-ruta="' + esc(r) + '">Registrar<span class="visually-hidden"> ' + esc(r) + '</span></button>' : '') + '</li>';
-      }).join('') + '</ul></details>';
+        return '<li><code>' + esc(r) + '</code>' + (api.escritura ? '<button class="mp-btn mp-btn--secundario mp-btn--sm" type="button" data-registrar-ruta="' + esc(r) + '">Registrar<span class="visually-hidden"> ' + esc(r) + '</span></button>' : '') + '</li>';
+      }).join('') + '</ul></div></div>';
   }
   function listaHu(hus) {
     return '<ul class="pux-hu-lista" role="list">' + hus.map(function (h) {
@@ -232,13 +278,16 @@
     var aviso = api.escritura ? '' : '<div class="mp-alert mp-alert--info" role="status"><i class="icon icon-info icon-32 mp-alert__icon" aria-hidden="true"></i><div class="mp-alert__content"><p class="mp-alert__title">Solo lectura</p><p class="mp-alert__body">Para registrar pantallas o vincular historias abre el portal local (<code>npm run dev</code>). Los cambios quedan en archivos del repositorio.</p></div></div>';
     var hayPantallas = (F.pantallas || []).length > 0;
     var sueltas = (F.hu || []).filter(function (h) { return !(h.pantallas || []).length; });
-    var boton = !hayPantallas
-      ? '<button class="mp-btn mp-btn--primario" type="button" data-abrir-vincular' + (api.escritura ? '' : ' disabled aria-disabled="true"') + '>+ Vincular historia de usuario</button>' : '';
+    /* Una sola acción para agregar, arriba de la tabla: el formulario deja elegir la pantalla o registrar una nueva */
+    var boton = api.escritura
+      ? '<button class="mp-btn ' + (hayPantallas ? 'mp-btn--secundario mp-btn--sm' : 'mp-btn--primario') + '" type="button" data-abrir-vincular><i class="icon icon-plus icon-20" aria-hidden="true"></i> Agregar historia o pantalla</button>'
+      : (hayPantallas ? '' : '<button class="mp-btn mp-btn--primario" type="button" data-abrir-vincular disabled aria-disabled="true">+ Vincular historia de usuario</button>');
     return aviso +
       '<section class="pux-panel pux-ficha-card" aria-labelledby="fp-pant"><div class="pux-ficha-barra">' +
         '<h2 class="mp-h6 pux-ficha__titulo" id="fp-pant" tabindex="-1">Pantallas e historias de usuario' + (hayPantallas ? ' <span class="pux-count">' + F.pantallas.length + '</span>' : '') + '</h2>' + boton + '</div>' +
-        (hayPantallas ? '<p class="pux-muted">Cada pantalla muestra sus historias. Una misma historia puede estar en varias pantallas.</p>' : '') +
-        tablaPantallas() + detectadas() +
+        (hayPantallas ? '<p class="pux-muted">Cada fila es una pantalla con una historia. Si una pantalla tiene varias historias, aparece una fila por cada una.</p>' : '') +
+        detectadas() + (hayPantallas ? resumenFaltantes() : '') +
+        tablaPantallas() +
         (sueltas.length ? '<div class="pux-ficha-sueltas"><h3 class="mp-h6">Historias sin pantalla <span class="pux-count">' + sueltas.length + '</span></h3>' + listaHu(sueltas) + '</div>' : '') +
       '</section>';
   }
@@ -388,6 +437,7 @@
   function aplicarProyeccion(p) {
     F.hu = p.hu; F.pantallas = p.pantallas; F.relaciones = p.relaciones; F.pantallasDetectadas = p.pantallasDetectadas;
     var g = $('[data-ficha-grid]'); if (g) g.innerHTML = resumenPartes().grid;
+    filtro.q = ''; filtro.falta = ''; /* el panel se repinta: los filtros vuelven a «todas» */
     pintarPanel('pantallas');
   }
   function resolverUrl(form) {
@@ -480,16 +530,32 @@
     });
     if (!sinUrl) { try { history.replaceState(null, '', window.location.pathname + window.location.search + '#' + id); } catch (e) { /* file:// */ } }
   }
+  var filtro = { q: '', falta: '' };
   function filtrarPantallas(q) {
-    var t = q.toLowerCase().trim(); var n = 0;
-    $all('[data-fila-pantalla]').forEach(function (tr) { var ok = !t || tr.getAttribute('data-busca').indexOf(t) >= 0; tr.hidden = !ok; if (ok) n++; });
+    if (typeof q === 'string') filtro.q = q.toLowerCase().trim();
+    var n = 0;
+    $all('[data-fila-pantalla]').forEach(function (tr) {
+      var ok = (!filtro.q || tr.getAttribute('data-busca').indexOf(filtro.q) >= 0) &&
+        (!filtro.falta || (' ' + tr.getAttribute('data-falta') + ' ').indexOf(' ' + filtro.falta + ' ') >= 0);
+      tr.hidden = !ok; if (ok) n++;
+    });
     var s = $('[data-ficha-sin-resultados]'); if (s) s.hidden = n > 0;
+    return n;
+  }
+  function filtrarFalta(id) {
+    filtro.falta = filtro.falta === id ? '' : id;
+    $all('[data-filtro-falta]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filtro-falta') === filtro.falta ? 'true' : 'false'); });
+    var l = $('[data-filtro-limpiar]'); if (l) l.hidden = !filtro.falta;
+    var n = filtrarPantallas();
+    anunciar(filtro.falta ? n + (n === 1 ? ' fila' : ' filas') + ' con este faltante.' : 'Mostrando todas las filas.');
   }
   function eventos(cont) {
     cont.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('button, a[data-ir-ftab]'); if (!t) return;
       if (t.hasAttribute('data-ftab')) { mostrarTab(t.getAttribute('data-ftab')); return; }
       if (t.hasAttribute('data-ir-ftab')) { e.preventDefault(); mostrarTab(t.getAttribute('data-ir-ftab'), true); return; }
+      if (t.hasAttribute('data-filtro-falta')) { filtrarFalta(t.getAttribute('data-filtro-falta')); return; }
+      if (t.hasAttribute('data-filtro-limpiar')) { filtrarFalta(filtro.falta); return; }
       if (t.hasAttribute('data-abrir-vincular')) { abrirVincular({}, t); return; }
       if (t.hasAttribute('data-vincular-pantalla')) { abrirVincular({ pantalla: t.getAttribute('data-vincular-pantalla') }, t); return; }
       if (t.hasAttribute('data-registrar-ruta')) { abrirRegistrar(t.getAttribute('data-registrar-ruta'), t); return; }
