@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-03T19:16:23.680Z",
+  "generado": "2026-12-03T19:37:17.229Z",
   "fuentes": {
     "designSystem": {
       "id": "designSystem",
@@ -15,7 +15,7 @@
       "fecha": "2026-12-03T14:11:29-05:00",
       "cambiosSinCommit": false,
       "pendientesSinPublicar": 0,
-      "commitsSinSubir": 6,
+      "commitsSinSubir": 8,
       "cambios": [
         {
           "commit": "bdc12dd",
@@ -470,7 +470,7 @@
       "fecha": "2026-12-03T14:11:30-05:00",
       "cambiosSinCommit": true,
       "pendientesSinPublicar": 0,
-      "commitsSinSubir": 6,
+      "commitsSinSubir": 8,
       "cambios": [
         {
           "commit": "3771347",

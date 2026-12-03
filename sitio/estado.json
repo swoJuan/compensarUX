@@ -1,14 +1,14 @@
 {
-  "generado": "2026-12-03T19:16:23.680Z",
+  "generado": "2026-12-03T19:37:17.229Z",
   "repositorio": {
     "unico": true,
     "nombre": "compensarUX",
     "rama": "main",
     "remoto": "https://github.com/swoJuan/compensarUX.git",
     "version": "v2.5.1",
-    "commits": 72,
-    "commitsSinSubir": 6,
-    "pendientes": 33,
+    "commits": 74,
+    "commitsSinSubir": 8,
+    "pendientes": 7,
     "carpetas": [
       {
         "id": "designSystem",
@@ -26,7 +26,7 @@
         "carpeta": "Flujos/prototipos",
         "commit": "3771347",
         "fecha": "2026-12-03T14:11:30-05:00",
-        "pendientes": 2
+        "pendientes": 1
       },
       {
         "id": "portal",
@@ -78,7 +78,7 @@
     ],
     "version": null,
     "versionPrototipos": "v2.4.0",
-    "verificado": "2026-12-03T19:16:23.680Z",
+    "verificado": "2026-12-03T19:37:17.229Z",
     "comando": "npm run ds:sincronizar"
   },
   "componentes": {
