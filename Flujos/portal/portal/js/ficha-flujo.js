@@ -160,9 +160,13 @@
   }
   function filaPantalla(p) {
     var u = urlPantalla(p.ruta);
+    var figma = /^https:\/\//.test(p.figma || '')
+      ? '<a class="mp-btn mp-btn--secundario mp-btn--sm" href="' + esc(p.figma) + '" target="_blank" rel="noopener"><i class="icon icon-figma-logo icon-20" aria-hidden="true"></i> Ir a Figma<span class="visually-hidden"> de ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span></a>'
+      : '';
     var abrir = u && p.existe
-      ? '<a class="mp-btn mp-btn--terciario" href="' + esc(u) + '" target="_blank" rel="noopener">Abrir pantalla<span class="visually-hidden"> ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span></a>'
+      ? '<a class="mp-btn mp-btn--terciario mp-btn--sm" href="' + esc(u) + '" target="_blank" rel="noopener">Ir a Prototipo HTML<span class="visually-hidden"> de ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span></a>'
       : '<span class="pux-muted">' + (p.existe ? 'No publicada' : 'Archivo no encontrado') + '</span>';
+    abrir = figma + abrir;
     var busca = [p.nombre, p.ruta, p.descripcion].concat(p.hu || []).join(' ');
     return '<tr data-fila-pantalla data-busca="' + esc(busca.toLowerCase()) + '">' +
       '<th scope="row">' + esc(p.nombre) + (p.descripcion ? '<span class="pux-catalogo__desc">' + esc(p.descripcion) + '</span>' : '') + '<code class="pux-ficha-ruta">' + esc(p.ruta) + '</code></th>' +

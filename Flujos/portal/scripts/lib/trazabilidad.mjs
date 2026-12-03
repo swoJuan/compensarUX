@@ -204,6 +204,15 @@ function prepararHu(cat, f, datos, ctx) {
 }
 
 /* ---------- pantallas ---------- */
+/** URL de Figma de una pantalla: https y host figma.com. Devuelve '' si viene vacía. */
+export function validarUrlFigma(entrada) {
+  const s = String(entrada ?? '').trim();
+  if (!s) return '';
+  if (s.length > 2048 || /[\u0000-\u001f\u007f\\\s]/.test(s)) fallo('figma_invalida', 'La URL de Figma no es válida.');
+  let u; try { u = new URL(s); } catch { fallo('figma_invalida', 'La URL de Figma no es válida.'); }
+  if (u.protocol !== 'https:' || u.username || u.password || !/^(www\.)?figma\.com$/i.test(u.hostname)) fallo('figma_invalida', 'Usa un enlace https de figma.com.');
+  return u.href;
+}
 const nuevoIdPantalla = () => 'scr-' + crypto.randomBytes(4).toString('hex');
 function prepararPantalla(reg, f, res, datos) {
   const nombre = String(datos.nombre ?? '').trim();
@@ -214,6 +223,7 @@ function prepararPantalla(reg, f, res, datos) {
   if (reg.pantallas.some((p) => p.ruta === res.rel)) fallo('pantalla_duplicada', 'Esa pantalla ya está registrada en este flujo.');
   const p = { id: nuevoIdPantalla(), flujo: f.id, nombre, ruta: res.rel, registradaEl: ahora() };
   if (descripcion) p.descripcion = descripcion;
+  const figma = validarUrlFigma(datos.figma); if (figma) p.figma = figma;
   return p;
 }
 export function registrarPantalla(flujoId, datos, ctx) {
@@ -237,6 +247,7 @@ export function editarPantalla(flujoId, datos, ctx) {
     if (reg.pantallas.some((x) => x.id !== p.id && x.ruta === res.rel)) fallo('pantalla_duplicada', 'Esa ruta ya está registrada en otra pantalla.');
     p.ruta = res.rel; // el identificador no cambia: las relaciones se conservan
   }
+  if (datos.figma !== undefined) { const g = validarUrlFigma(datos.figma); if (g) p.figma = g; else delete p.figma; }
   p.actualizadaEl = ahora();
   escribirJson(archivoRegistro(ctx, flujoId), reg);
   return { pantalla: p, proyeccion: proyeccion(flujoId, ctx) };

@@ -9,8 +9,8 @@
  *   GET  /api/trazabilidad/estado                      → { escritura }
  *   GET  /api/trazabilidad/<flujo>                     → proyección actual del flujo
  *   POST /api/trazabilidad/<flujo>/resolver            { url }
- *   POST /api/trazabilidad/<flujo>/pantalla            { url, nombre, descripcion? }
- *   POST /api/trazabilidad/<flujo>/pantalla-editar     { id, nombre?, descripcion?, url? }
+ *   POST /api/trazabilidad/<flujo>/pantalla            { url, nombre, descripcion?, figma? }
+ *   POST /api/trazabilidad/<flujo>/pantalla-editar     { id, nombre?, descripcion?, url?, figma? }
  *   POST /api/trazabilidad/<flujo>/vincular            { pantalla:{id|url}, hu:{…}, nota?, inicio?, registrarPantalla? }
  *   POST /api/trazabilidad/<flujo>/relacion-editar     { hu, pantalla, nota, inicio? }
  *   POST /api/trazabilidad/<flujo>/desvincular         { hu, pantalla }
