@@ -782,7 +782,7 @@
       "refersTo": "button-terciario",
       "description": "Acción menor, solo texto.",
       "html": "<button class=\"ds-btn-terciario\">Ver detalle</button>",
-      "css": ".ds-btn-terciario{min-height:48px;padding:10px 32px;border:0;border-radius:24px;background:transparent;color:#ff6600;font-family:Roboto,sans-serif;font-size:1rem;font-weight:700;line-height:1;cursor:pointer;transition:color .2s}.ds-btn-terciario:hover{color:#e63f0c}.ds-btn-terciario:focus-visible{outline:3px solid #ff6600;outline-offset:3px}"
+      "css": ".ds-btn-terciario{min-height:48px;padding:16px 8px;border:0;border-radius:24px;background:transparent;color:#ff6600;font-family:Roboto,sans-serif;font-size:1rem;font-weight:700;line-height:1;cursor:pointer;transition:color .2s}.ds-btn-terciario:hover{color:#e63f0c}.ds-btn-terciario:focus-visible{outline:3px solid #ff6600;outline-offset:3px}"
     },
     {
       "name": "Botón especial",
@@ -874,7 +874,7 @@
       }
     ],
     "dos": [
-      "**Do** usa los componentes `.mp-*` y los tokens `--use-*` y `--color-*` del DS v2.5.0 enlazado por versión exacta (`compensar.min.css` del paquete `Core-Design-System/dist/compensar/v2.5.0`).",
+      "**Do** usa los componentes `.mp-*` y los tokens `--use-*` y `--color-*` del DS v2.5.1 enlazado por versión exacta (`compensar.min.css` del paquete `Core-Design-System/dist/compensar/v2.5.1`).",
       "**Do** mantén una sola acción primaria naranja por vista y resuelve las demás con secundario o terciario.",
       "**Do** verifica cada pantalla en Light, Dark y Alto contraste, a 375/768/1280/1440 px, con zoom al 200 % y con teclado.",
       "**Do** respeta los objetivos táctiles de 48 px (botones y Tabs) y de 44 px como mínimo en la APP.",

@@ -1,6 +1,6 @@
 ---
 name: Compensar Medicina Prepagada — Design System
-description: Sistema de diseño oficial v2.5.0 para los canales Drupal, ZT y APP de Compensar Medicina Prepagada.
+description: Sistema de diseño oficial v2.5.1 para los canales Drupal, ZT y APP de Compensar Medicina Prepagada.
 colors:
   brand-40: "#ffe6d6"
   brand-50: "#ffc299"
@@ -193,10 +193,13 @@ components:
     textColor: "{colors.brand-80}"
     typography: "{typography.button}"
     rounded: "{rounded.md}"
-    padding: "10px 32px"
+    padding: "16px 8px"
     height: "48px"
   button-terciario-hover:
     textColor: "{colors.brand-90}"
+  button-terciario-disabled:
+    backgroundColor: "transparent"
+    textColor: "{colors.brand-80}"
   button-especial:
     backgroundColor: "{colors.violet-50}"
     textColor: "{colors.neutral-white}"
@@ -213,6 +216,13 @@ components:
     rounded: "{rounded.sm}"
     padding: "0 16px"
     height: "56px"
+  textarea:
+    backgroundColor: "{colors.neutral-white}"
+    textColor: "{colors.neutral-100-negro}"
+    typography: "{typography.body-l}"
+    rounded: "{rounded.sm}"
+    padding: "16px"
+    height: "72px"
   input-field-error:
     backgroundColor: "{colors.neutral-white}"
     textColor: "{colors.error-field}"
@@ -246,7 +256,7 @@ components:
 
 # Design System: Compensar Medicina Prepagada
 
-> **Versión oficial documentada: v2.5.0** (confirmada por el usuario el 2026-12-02; respaldo: `Core-Design-System/package.json`, paquete `Core-Design-System/dist/compensar/v2.5.0/` generado desde el commit `62e78d4` «versión 2.5.0 con Tabs v2 aprobado por UX»).
+> **Versión oficial documentada: v2.5.1** (aprobada por Juan Soto, director UX; respaldo: `Core-Design-System/package.json`, `Core-Design-System/CHANGELOG.md` y paquete `Core-Design-System/dist/compensar/v2.5.1/`; fuentes en el commit `edbde62` y paquete `dist` en el commit `bdc12dd`). Historia: la v2.5.0 (commit `62e78d4`, «versión 2.5.0 con Tabs v2 aprobado por UX») introdujo Tabs v2; la v2.5.1 ajusta el botón terciario y el textarea según Figma (nodos `4498:2274`, `2249:22974` y `2057:17807`).
 > **Este archivo describe; no decide.** La fuente de verdad visual es Figma oficial (`1zVGMpzqBgiBUqhmfFEAoT`) y el código de `Core-Design-System/` (Sass en `Core-Design-System/core/`, tokens exportados en `Core-Design-System/tokens/compensar.tokens.json`). Ante conflicto prevalecen los componentes maestros de Figma, las decisiones DEC-001 a DEC-012 (`IA-Central/decisiones/DECISIONES.md` y `Core-Design-System/docs/auditoria-design-system/00-Estado-Maestro.md`) y `AGENTS.md`. Ningún valor de este documento autoriza a cambiar tokens, componentes base, Bootstrap ni vendors.
 > Los valores del frontmatter son los del modo **Light**. Dark y Alto contraste se resuelven con `[data-theme='dark']` y `[data-theme='high-contrast']` en `Core-Design-System/core/base/_theme.scss`.
 
@@ -369,10 +379,10 @@ Los bordes son finos: 1 px en inputs y tarjetas, 1.5 px en botones secundarios. 
 
 ### Buttons
 **Cálidos y seguros: una píldora con peso, fácil de encontrar y de pulsar.**
-- **Forma:** píldora; radio de 24 px (`--radius-md`) y alto mínimo de 48 px (DEC-008). Padding de 10 × 32 px, que pasa a 16 px en el lado del icono. Icono de 24 px con separación de 8 px.
+- **Forma:** píldora; radio de 24 px (`--radius-md`) y alto mínimo de 48 px (DEC-008). Padding de 10 × 32 px, que pasa a 16 px en el lado del icono (el terciario tiene padding propio, ver abajo). Icono de 24 px con separación de 8 px.
 - **Primario** (`.mp-btn--primario`): degradado vertical de `brand-80` a `brand-90` con texto blanco. En hover el degradado se invierte (de `brand-100` a `brand-80`) con el halo naranja. Al presionar queda en `brand-100` con sombra interior. **Protegido por DEC-001:** el texto blanco sobre `#ff6600` da 2,93:1. Es un riesgo de contraste conocido y documentado; no se declara conforme ni se modifica.
 - **Secundario** (`.mp-btn--secundario`): transparente con borde de 1.5 px y texto en `brand-80`. En hover se tiñe al 8 % y al presionar al 14 %.
-- **Terciario** (`.mp-btn--terciario`): solo texto en `brand-80`, que pasa a `brand-90` en hover; sin borde ni halo. La versión solo icono mide 48 × 48 px.
+- **Terciario** (`.mp-btn--terciario`): solo texto en `brand-80`, que pasa a `brand-90` en hover; sin borde ni halo. Padding horizontal de 8 px (v2.5.1): solo texto 16 × 8 px, con icono (izquierda, derecha o ambos) 12 × 8 px, siempre con alto mínimo de 48 px (DEC-008). La versión solo icono mide 48 × 48 px. **Deshabilitado en Light:** sin fondo ni borde y texto `brand-80` al 50 % por la opacidad global de `[disabled]` y `[aria-disabled='true']`. En Dark y Alto contraste conserva el aspecto genérico anterior (fondo `neutral-30`, texto `neutral-50`), pendiente de definición en Figma (I-17).
 - **Especial** (`.mp-btn--especial`): degradado violeta (`violet-50` a `violet-70`) con halo violeta. Se usa para acciones de producto destacadas.
 - **Foco:** contorno de 3 px con 3 px de separación en `--color-focus-ring`.
 - **Deshabilitado:** fondo `neutral-30`, sin sombra.
@@ -392,6 +402,7 @@ Los bordes son finos: 1 px en inputs y tarjetas, 1.5 px en botones secundarios. 
 
 ### Inputs / Fields
 - **Estilo** (`.mp-input-field`): 56 px de alto, radio de 16 px, fondo blanco, borde de 1 px `use/border/subtle` (`#e0e0e0`, **protegido por DEC-002**, contraste bajo y documentado) y padding horizontal de 16 px.
+- **Textarea** (`.mp-input-field--textarea` / `.mp-textarea`, v2.5.1, Figma `2057:17807`): padding de 16 px en los cuatro lados (`space-16`), alto mínimo de 72 px (`space-72`) e interlineado 1.3 (`line-height-normal`). El borde no cambia (DEC-002).
 - **Hover:** el borde pasa a `use/border/hover`.
 - **Foco (DEC-003/004, Figma 4527:13793):** borde `use/border/hover` (`brand-90`) más un anillo de 4 px en `use/focus/border` (`brand-40`).
 - **Error:** borde `use/state/error/border` y mensaje en `error-field`. Con foco conserva el borde de error. En Dark y Alto contraste el error necesita una señal no cromática (DS-05, pendiente).
@@ -421,7 +432,7 @@ La animación orienta y confirma; no decora.
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usa los componentes `.mp-*` y los tokens `--use-*` y `--color-*` del DS v2.5.0 enlazado por versión exacta (`compensar.min.css` del paquete `Core-Design-System/dist/compensar/v2.5.0`).
+- **Do** usa los componentes `.mp-*` y los tokens `--use-*` y `--color-*` del DS v2.5.1 enlazado por versión exacta (`compensar.min.css` del paquete `Core-Design-System/dist/compensar/v2.5.1`).
 - **Do** mantén una sola acción primaria naranja por vista y resuelve las demás con secundario o terciario.
 - **Do** verifica cada pantalla en Light, Dark y Alto contraste, a 375/768/1280/1440 px, con zoom al 200 % y con teclado.
 - **Do** respeta los objetivos táctiles de 48 px (botones y Tabs) y de 44 px como mínimo en la APP.
@@ -445,7 +456,7 @@ Se detectaron al documentar y **no se ha corregido ninguna**. Hasta que se aprue
 
 | Id | Hallazgo | Evidencia |
 |---|---|---|
-| I-01 | **La versión del DS no coincide entre fuentes.** Oficial: 2.5.0. `AGENTS.md` y `00-Estado-Maestro.md` dicen v2.4.0; `Core-Design-System/README.md` dice 2.1.0; los ejemplos de `Core-Design-System/dist/README.md` y los 26 enlaces de `Flujos/prototipos` apuntan a `v2.4.0`. Fijar versión en los flujos es intencional; el resto está desactualizado. | `package.json`, `Core-Design-System/dist/compensar/v2.5.0/manifest.json` |
+| I-01 | **La versión del DS no coincide entre fuentes.** Oficial: 2.5.1. `AGENTS.md` y `00-Estado-Maestro.md` dicen v2.4.0; `Core-Design-System/README.md` dice 2.1.0; los ejemplos de `Core-Design-System/dist/README.md` y los 26 enlaces de `Flujos/prototipos` apuntan a `v2.4.0`. Fijar versión en los flujos es intencional; el resto está desactualizado. | `package.json`, `Core-Design-System/dist/compensar/v2.5.1/manifest.json` |
 | I-02 | **Dos APIs de botón.** Conviven `.mp-btn` (oficial: 24 px de radio, 48 px de alto) y `.btn` legacy (8 px de radio, padding 12/24 y sombras en hex fijo, por ejemplo `rgba(255,102,0,.35)`). | `Core-Design-System/core/components/web/_buttons.scss` (líneas 269-388) |
 | I-03 | **Dos APIs de input.** `.form-control` legacy usa borde de 1.5 px `#cccccc`, radio de 8 px y foco `brand-80` con anillo de 3 px; `.mp-input-field` usa 1 px `#e0e0e0`, radio de 16 px y foco `brand-90` con anillo de 4 px. | `_inputs.scss:51-64` frente a `:233-281` |
 | I-04 | **«Secundario» significa dos cosas.** En Bootstrap `$secondary` es `violet-70`; en el sistema `--color-secondary` es `accent-100` (teal). | `_variables.scss:15`, `_theme.scss:61` |
@@ -461,5 +472,6 @@ Se detectaron al documentar y **no se ha corregido ninguna**. Hasta que se aprue
 | I-14 | **La opacidad global de deshabilitados baja el contraste.** `[disabled]{opacity:.5}` deja el texto de campos deshabilitados en 2,05:1 en Light (DS-18, abierto). | `_accessibility.scss` |
 | I-15 | **Valores sin token en componentes.** `#fff` en el knob del switch y en el skip-link, flecha del select en `#666` y fallbacks en px dentro de `var()`. | `_inputs.scss:121,167`, `_accessibility.scss` |
 | I-16 | **El estado documental no está sincronizado.** `estado.mjs` marca las 12 DEC como `por_verificar`, mientras que `00-Estado-Maestro.md` da varias como implementadas o cerradas. | `IA-Central` frente a `Core-Design-System/docs/auditoria-design-system` |
+| I-17 | **Pendiente: terciario deshabilitado en Dark y Alto contraste.** La v2.5.1 solo redefine el estado Light; en Dark y Alto contraste se conserva el aspecto genérico anterior (fondo `neutral-30`, texto `neutral-50`). La doc Figma 2.1 muestra solo el terciario habilitado en esos modos. Sin resolver hasta que UX defina el diseño. | `_buttons.scss:233-236,280-282`, Figma `4498:2274` |
 
 **No verificado:** la comparación se hizo con `compensar.tokens.json` (la exportación local de Figma), no con el archivo Figma en vivo; el conector de Figma requiere autorización. Tampoco se revisaron renders en el navegador para este documento.
