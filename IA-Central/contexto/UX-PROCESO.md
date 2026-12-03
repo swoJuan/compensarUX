@@ -10,7 +10,7 @@ Se carga en ambas plataformas: perfiles Kiro (recursos) y adaptadores de Claude 
 2. **Disciplina**: fila de la matriz (si hay dos, la principal y la de apoyo; si ninguna aplica, se clasifica por frente según `AGENTS.md`).
 3. **Metodología** recomendada de esa fila, justificada por la pregunta, no por costumbre.
 4. **Información faltante**: columna «Información necesaria»; solo se pregunta lo que bloquea; el resto se declara como supuesto.
-5. **Agente** responsable y de apoyo de la fila (12 agentes de `manifest.json`; ninguno nuevo sin aprobación).
+5. **Agente** responsable y de apoyo de la fila (13 agentes de `manifest.json`; ninguno nuevo sin aprobación).
 6. **Herramientas de la plataforma activa** (§5): en Kiro, skills y workflows OneClickUX de la fila; en Claude Code, las de `HERRAMIENTAS-DISENO.md`.
 7. **Plan de trabajo** breve: pasos, entregables, aprobaciones necesarias y lo que no se hará.
 8. **Ejecutar solo lo autorizado**: sin contacto con usuarios, servicios externos, escritura en Figma, cambios del DS, commits ni publicaciones sin aprobación expresa.

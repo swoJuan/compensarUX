@@ -16,7 +16,8 @@
     "subagent/compensar-qa",
     "subagent/compensar-entregas",
     "subagent/compensar-conocimiento",
-    "subagent/compensar-ux-research"
+    "subagent/compensar-ux-research",
+    "subagent/compensar-integraciones"
   ],
   "includeMcpJson": true,
   "resources": [

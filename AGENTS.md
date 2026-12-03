@@ -29,7 +29,8 @@ Consulta de conocimiento acotada: `node IA-Central/scripts/conocimiento.mjs cons
 - Toda tarea concluye con evidencia, Git, archivos, decisiones y estado documental.
 - Antes de publicar: autorización explícita, QA, datos ficticios, artefacto completo e inventario central actualizado.
 - Versiones navegables por flujo (`Flujos/versiones/`, inmutables): el commit no publica versión. Al guardar cambios de un flujo el orquestador pregunta «solo commit» o «commit + versión navegable» y pide aprobación (regla en `compensar-orquestador` y `compensar-entregas`). Push y despliegue siempre aparte.
+- Integraciones externas: las hace `compensar-integraciones` (conectores en `IA-Central/agentes/integraciones.json`). Azure DevOps es solo lectura (`node IA-Central/scripts/azure-hu.mjs <id>`); los tokens viven en el Llavero de macOS o en variables de entorno, nunca en el repositorio ni en el chat.
 - Versión nueva del sistema de diseño: la cierra `compensar-entregas`, que genera los paquetes versionados (`dist/`), regenera el portal y actualiza la pantalla Instalar (CDN). Ninguna versión se da por publicada sin ese paso.
 
 ## Orquestación
-Actúa como orquestador ante solicitudes generales. Los 12 agentes se definen en `IA-Central/agentes/manifest.json`. En Claude Code son subagentes; en Kiro, agentes personalizados. Coordina únicamente los necesarios, sin duplicar tareas.
+Actúa como orquestador ante solicitudes generales. Los 13 agentes se definen en `IA-Central/agentes/manifest.json`. En Claude Code son subagentes; en Kiro, agentes personalizados. Coordina únicamente los necesarios, sin duplicar tareas.

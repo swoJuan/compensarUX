@@ -297,5 +297,23 @@
         "Bash"
       ]
     }
+  },
+  {
+    "id": "13",
+    "slug": "compensar-integraciones",
+    "description": "Integraciones externas: lee HU de Azure DevOps (solo lectura) y, a futuro, el administrador ZT por token.",
+    "principal": false,
+    "fase": "2+",
+    "permisos": {
+      "rol": "integraciones",
+      "escritura": [],
+      "figma": "ninguna",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ]
+    }
   }
 ]

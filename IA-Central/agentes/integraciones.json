@@ -1,0 +1,26 @@
+{
+  "_descripcion": "Conectores externos del agente compensar-integraciones. Aquí NO van secretos: los tokens viven en el Llavero de macOS (servicio indicado) o en la variable de entorno indicada.",
+  "azure": {
+    "estado": "activo",
+    "modo": "solo_lectura",
+    "host": "dev.azure.com",
+    "organizacion": "CompensarSaludALM",
+    "proyecto": "d808522e-dbd0-4850-b1ec-65fef6aebfd5",
+    "apiVersion": "7.1",
+    "token": {
+      "variable": "AZURE_DEVOPS_PAT",
+      "llavero": "compensar-azure-devops-pat",
+      "alcance": "Work Items: Read"
+    },
+    "campoCriterios": "Microsoft.VSTS.Common.AcceptanceCriteria",
+    "tiposHijosRelevantes": ["Bug", "Task", "Issue"],
+    "maxHijos": 30,
+    "timeoutMs": 15000,
+    "reintentos": 2
+  },
+  "zt": {
+    "estado": "pendiente",
+    "modo": "solo_lectura",
+    "_nota": "Fase siguiente: conexión por token al administrador de ZT. Definir host, endpoints permitidos y servicio de Llavero antes de activarlo."
+  }
+}
