@@ -46,8 +46,8 @@
       "plataforma": "zt",
       "ruta": "Flujos/prototipos/zt/storage-admin/",
       "version": "0.1.0",
-      "estado": "en-revision",
-      "aprobadoUX": false,
+      "estado": "entregado",
+      "aprobadoUX": true,
       "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17481-118761",
       "hu": [
         "HU-312 Admin Storage - Módulo y navegación de administración - ZT",
@@ -56,7 +56,9 @@
       "publicar": true,
       "verificadoEn": "2026-12-03",
       "fuente": "Flujos/portal/catalogo.json",
-      "nota": "En revisión UX. Fase 01: página inicial del módulo. Propuesta A (Claude) en Section 17560:2170; propuesta B (Kiro) en el mismo destino. Ver Flujos/prototipos/zt/storage-admin/knowledge/ZT-STORAGE-MAESTRO.md | 2026-12-03: HU-312 (solo Home) con diseño entregado a desarrollo y versión navegable 0.1.0 commiteada (bd5197e). catalogo.json mantiene aprobacionUX.aprobado=false: no sincronizado con la aprobación indicada en chat. Sin publicación en sitio/, push ni despliegue."
+      "nota": "En revisión UX. Fase 01: página inicial del módulo. Propuesta A (Claude) en Section 17560:2170; propuesta B (Kiro) en el mismo destino. Ver Flujos/prototipos/zt/storage-admin/knowledge/ZT-STORAGE-MAESTRO.md | 2026-12-03: HU-312 (solo Home) con diseño entregado a desarrollo y versión navegable 0.1.0 commiteada (bd5197e). catalogo.json mantiene aprobacionUX.aprobado=false: no sincronizado con la aprobación indicada en chat. Sin publicación en sitio/, push ni despliegue.",
+      "aprobadoPor": "Juan Carlos Soto",
+      "aprobadoEn": "2026-12-03"
     },
     {
       "id": "zt-historia-clinica",
@@ -701,11 +703,11 @@
       "id": "APR-zt-storage-admin",
       "descripcion": "Aprobación UX pendiente: Administración de Storage (Fase 01, propuestas A y B)",
       "flujo": "zt-storage-admin",
-      "estado": "por_verificar",
+      "estado": "cerrado",
       "responsable": "Juan Carlos Soto",
       "fuente": "Flujos/portal/catalogo.json",
       "verificadoEn": "2026-12-03",
-      "nota": "2026-12-03: Juan Carlos Soto aprobó (por petición de entregar/versionar, regla «desplegar = aprobado») el diseño del Home HU-312 y la versión 0.1.0. Aprobación dada en chat; catalogo.json aún muestra aprobacionUX.aprobado=false. Decidir si se registra en catalogo.json."
+      "nota": "Aprobado por Juan Carlos Soto el 2026-12-03 (flujo con varias HU; se deja aprobado)."
     },
     {
       "id": "R07-zt-storage-admin",
@@ -741,21 +743,23 @@
       "id": "PEND-zt-storage-admin-hu312-criterios",
       "descripcion": "Criterios de aceptación de HU-312 pendientes de recibir; TRAZABILIDAD-HU-312.md incompleta.",
       "flujo": "zt-storage-admin",
-      "estado": "por_verificar",
+      "estado": "aplazado",
       "responsable": "Juan Carlos Soto / analista",
       "siguientePaso": "Recibir los criterios y completar la trazabilidad; no se inventan.",
       "verificadoEn": "2026-12-03",
-      "fuente": "Entrega HU-312, sesión 2026-12-03"
+      "fuente": "Entrega HU-312, sesión 2026-12-03",
+      "nota": "El usuario pidió no incluirlo en esta revisión (2026-12-03)."
     },
     {
       "id": "PEND-zt-storage-admin-logs-404-0.1.0",
       "descripcion": "El enlace «Logs de módulos» del menú lateral da 404 en la versión navegable 0.1.0 (la versión no incluye Logs, HU-314).",
       "flujo": "zt-storage-admin",
-      "estado": "por_verificar",
+      "estado": "aplazado",
       "responsable": "Juan Carlos Soto / compensar-zt",
       "siguientePaso": "Decidir si se publica 0.1.1 con Logs o se oculta el enlace en la versión.",
       "verificadoEn": "2026-12-03",
-      "fuente": "Entrega HU-312, sesión 2026-12-03"
+      "fuente": "Entrega HU-312, sesión 2026-12-03",
+      "nota": "Decisión 2026-12-03: se deja así y se trabaja después (posible 0.1.1)."
     },
     {
       "id": "PEND-zt-storage-admin-cambios-ajenos-sin-commit",
@@ -771,21 +775,23 @@
       "id": "PEND-zt-storage-admin-home-revision-codigo",
       "descripcion": "Revisión del Home HU-312: (a) quitar respaldos de color/hex escritos a mano y el radio 8px literal en .sa-card (usar var(--use-*) y var(--radius-xs)); (b) subtítulo usa --font-size-lg (16) y Figma pide 18 (--font-size-xl); (c) «Plan Familiar» (Figma) vs «Administrador» (HTML) por decidir con diseño; (d) menú lateral compartido sin revisar a fondo.",
       "flujo": "zt-storage-admin",
-      "estado": "por_verificar",
+      "estado": "cerrado",
       "responsable": "compensar-zt / compensar-ux-ui",
       "siguientePaso": "Corregir (a) y (b) en un cambio aprobado; resolver (c) con diseño; revisar (d).",
       "verificadoEn": "2026-12-03",
-      "fuente": "Entrega HU-312, sesión 2026-12-03"
+      "fuente": "Entrega HU-312, sesión 2026-12-03",
+      "nota": "Home sin colores ni medidas literales: tokens del DS. Header se queda en «Administrador» (decidido 2026-12-03). Menú lateral aceptado."
     },
     {
       "id": "PEND-zt-storage-admin-verificacion-visual",
       "descripcion": "Verificación visual en navegador del icono de card y el padding de 8px sin ejecutar: Playwright no autorizado en Kiro.",
       "flujo": "zt-storage-admin",
-      "estado": "por_verificar",
+      "estado": "cerrado",
       "responsable": "compensar-qa",
       "siguientePaso": "Ejecutar en una plataforma con Playwright autorizado o revisión manual.",
       "verificadoEn": "2026-12-03",
-      "fuente": "Entrega HU-312, sesión 2026-12-03"
+      "fuente": "Entrega HU-312, sesión 2026-12-03",
+      "nota": "Icono con círculo y padding verificados por el director UX el 2026-12-03."
     }
   ],
   "entregas": [

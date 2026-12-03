@@ -75,7 +75,7 @@
       "ruta": "zt/storage-admin/",
       "entrada": "index.html",
       "version": "0.1.0",
-      "estado": "validacion-ux",
+      "estado": "entregado",
       "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17481-118761",
       "hu": [
         {
@@ -93,9 +93,9 @@
       ],
       "publicar": true,
       "aprobacionUX": {
-        "aprobado": false,
-        "por": null,
-        "fecha": null
+        "aprobado": true,
+        "por": "Juan Carlos Soto",
+        "fecha": "2026-12-03"
       }
     },
     {

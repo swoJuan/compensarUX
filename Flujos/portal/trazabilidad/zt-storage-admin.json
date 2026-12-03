@@ -20,7 +20,7 @@
       "ruta": "zt/storage-admin/mensajes/index.html",
       "registradaEl": "2026-12-03T17:00:15.383Z",
       "descripcion": "Consulta y edición directa de mensajes en tabla, con búsqueda transversal, estados de fila, validaciones, confirmaciones y barra de guardado.",
-      "actualizadaEl": "2026-12-03T17:11:21.615Z",
+      "actualizadaEl": "2026-12-03T20:34:16.799Z",
       "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17622-157968&m=dev",
       "entrega": "zt-storage-admin-hu313.zip"
     },
