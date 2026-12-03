@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Administración de Storage · Compensar</title>
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  Home de Administración de Storage (ZT) · HU-312. Prototipo en revisión UX, NO aprobado. Datos ficticios, sin backend.
+  Figma: Compensar-ZT---Fase-2 · frame «02 - Administrador Storage»
+         https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17572-126705
+  Reutiliza el shell de ZT (header, menú, footer, botones flotantes) con ../shared/ y ../inicio/css/custom.css.
+  Lo propio del módulo vive en css/custom.css. Acceso desde el menú de perfil de storage-admin/inicio/ (simulado).
+  Cascada: Design System → iconos → shell ZT → shell Inicio → custom del módulo
+-->
+<link rel="stylesheet" href="../../shared/vendor/core.css">
+<link rel="stylesheet" href="../../shared/icons/icons.css">
+<link rel="stylesheet" href="../shared/zt.css">
+<link rel="stylesheet" href="../inicio/css/custom.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="zt-inicio zt-storage">
+<a class="visually-hidden-focusable zt-skip" href="#contenido">Saltar al contenido</a>
+<div class="app">
+  <!-- ── HEADER MOBILE ── -->
+  <header class="header-mobile">
+    <button class="icon-btn" type="button" aria-label="Abrir menú">
+      <svg class="icon icon-24 gs-inherit" width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8ZM40 72h176a8 8 0 0 0 0-16H40a8 8 0 0 0 0 16Zm176 112H40a8 8 0 0 0 0 16h176a8 8 0 0 0 0-16Z"/></svg>
+    </button>
+    <img class="brand-logo brand-logo-mobile" src="../../shared/assets/logo.svg" alt="Compensar medicina prepagada">
+    <button class="icon-btn hd-exit-mobile" type="button" aria-label="Salida" data-sa-logout>
+      <span class="icon icon-sign-out icon-24 gs-primary" aria-hidden="true"></span>
+    </button>
+  </header>
+  <!-- ── HEADER DESKTOP (Navegador ZT) · identidad del usuario autenticado (ficticia) ── -->
+  <header class="header-desktop">
+    <img class="brand-logo brand-logo-desktop" src="../../shared/assets/logo.svg" alt="Compensar medicina prepagada">
+    <div class="hd-user">
+      <div class="hd-person">
+        <div class="hd-person__trigger sa-user" role="group" aria-label="Usuario autenticado: Margarita López Arenas, Administrador">
+          <span class="hd-person__info">
+            <span class="hd-person__name">Margarita López Arenas</span>
+            <span class="hd-person__plan">Administrador</span>
+          </span>
+          <span class="hd-person__avatar icon icon-user-circle icon-32 gs-primary" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="hd-divider" aria-hidden="true"></div>
+      <button class="hd-exit" type="button" data-sa-logout>
+        <span class="icon icon-sign-out icon-32 gs-primary" aria-hidden="true"></span>
+        Salida
+      </button>
+    </div>
+  </header>
+  <!-- ── LAYOUT ── -->
+  <div class="layout">
+    <nav class="sidebar" data-active="inicio" aria-label="Menú de administración"></nav>
+    <main class="main" id="contenido" tabindex="-1">
+      <div class="home-wrap sa-wrap">
+        <header class="sa-head">
+          <h1 class="page-title"><span class="orange">Administración</span> <span class="dark">de Storage</span></h1>
+          <p class="sa-lead">Elige un área para administrar el Storage de la Zona Transaccional.</p>
+        </header>
+        <!-- Aviso de pantalla fuera de esta fase -->
+        <div class="sa-notice" role="status" aria-live="polite" hidden></div>
+        <div class="sa-cards">
+          <article class="sa-card" aria-labelledby="sa-admin">
+            <header class="sa-card__head">
+              <div class="sa-card__title-row">
+                <span class="sa-card__icon" aria-hidden="true"><span class="icon icon-grid-four icon-32"></span></span>
+                <h2 class="sa-card__title" id="sa-admin">Administración</h2>
+              </div>
+              <p class="sa-card__desc">Gestiona los mensajes y las configuraciones de la Zona Transaccional.</p>
+            </header>
+            <section class="sa-group" aria-labelledby="sa-g-msg">
+              <h3 class="sa-group__title" id="sa-g-msg">Mensajes parametrizables</h3>
+              <ul class="sa-links">
+              <li><a class="sa-link" href="mensajes/index.html"><span class="sa-link__text">Consultar y administrar mensajes</span><span class="icon icon-caret-right icon-24 gs-inherit" aria-hidden="true"></span></a></li>
+              </ul>
+            </section>
+            <section class="sa-group" aria-labelledby="sa-g-par">
+              <h3 class="sa-group__title" id="sa-g-par">Parametrizaciones</h3>
+              <ul class="sa-links">
+              <li><a class="sa-link sa-pending" href="#" data-pending="Tarjetas y navegación (HU 03)"><span class="sa-link__text">Tarjetas y navegación</span><span class="icon icon-caret-right icon-24 gs-inherit" aria-hidden="true"></span></a></li>
+              <li><a class="sa-link sa-pending" href="#" data-pending="Centros médicos (HU 03)"><span class="sa-link__text">Centros médicos</span><span class="icon icon-caret-right icon-24 gs-inherit" aria-hidden="true"></span></a></li>
+              <li><a class="sa-link sa-pending" href="#" data-pending="Roles de acceso ZT (HU 03)"><span class="sa-link__text">Roles de acceso ZT</span><span class="icon icon-caret-right icon-24 gs-inherit" aria-hidden="true"></span></a></li>
+              </ul>
+            </section>
+          </article>
+          <article class="sa-card" aria-labelledby="sa-mon">
+            <header class="sa-card__head">
+              <div class="sa-card__title-row">
+                <span class="sa-card__icon" aria-hidden="true"><span class="icon icon-receipt icon-32"></span></span>
+                <h2 class="sa-card__title" id="sa-mon">Monitoreo</h2>
+              </div>
+              <p class="sa-card__desc">Consulta los registros de actividad y realiza seguimiento a los cambios en Storage.</p>
+            </header>
+            <section class="sa-group" aria-labelledby="sa-g-log">
+              <h3 class="sa-group__title" id="sa-g-log">Registros de actividad</h3>
+              <ul class="sa-links">
+              <li><a class="sa-link" href="logs/index.html"><span class="sa-link__text">Logs de módulos</span><span class="icon icon-caret-right icon-24 gs-inherit" aria-hidden="true"></span></a></li>
+              </ul>
+            </section>
+            <section class="sa-group" aria-labelledby="sa-g-tra">
+              <h3 class="sa-group__title" id="sa-g-tra">Trazabilidad</h3>
+              <ul class="sa-links">
+              <li><a class="sa-link sa-pending" href="#" data-pending="Historial de cambios (HU 06)"><span class="sa-link__text">Historial de cambios</span><span class="icon icon-caret-right icon-24 gs-inherit" aria-hidden="true"></span></a></li>
+              </ul>
+            </section>
+          </article>
+          <article class="sa-card" aria-labelledby="sa-seg">
+            <header class="sa-card__head">
+              <div class="sa-card__title-row">
+                <span class="sa-card__icon" aria-hidden="true"><span class="icon icon-shield-checkered icon-32"></span></span>
+                <h2 class="sa-card__title" id="sa-seg">Seguridad</h2>
+              </div>
+              <p class="sa-card__desc">Administra los usuarios autorizados y sus permisos dentro del módulo.</p>
+            </header>
+            <section class="sa-group" aria-labelledby="sa-g-acc">
+              <h3 class="sa-group__title" id="sa-g-acc">Control de accesos</h3>
+              <ul class="sa-links">
+              <li><a class="sa-link sa-pending" href="#" data-pending="Usuarios (HU 05)"><span class="sa-link__text">Usuarios</span><span class="icon icon-caret-right icon-24 gs-inherit" aria-hidden="true"></span></a></li>
+              <li><a class="sa-link sa-pending" href="#" data-pending="Roles y permisos (HU 05)"><span class="sa-link__text">Roles y permisos</span><span class="icon icon-caret-right icon-24 gs-inherit" aria-hidden="true"></span></a></li>
+              </ul>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- ═══ FOOTER (mp footer) ═══ -->
+  <footer class="ini-footer">
+    <div class="ini-footer__container">
+      <div class="ini-footer__col ini-footer__col--1">
+        <h2 class="ini-footer__title">Te puede interesar</h2>
+        <ul class="ini-footer__links">
+          <li><a href="javascript:void(0)">Derechos y deberes</a></li>
+          <li><a href="javascript:void(0)">Notificaciones judiciales</a></li>
+          <li><a href="javascript:void(0)">Políticas de privacidad y condiciones de uso</a></li>
+          <li><a href="javascript:void(0)">Transparencia y acceso a la información pública</a></li>
+          <li><a href="javascript:void(0)">Canal de denuncia</a></li>
+        </ul>
+      </div>
+      <div class="ini-footer__col ini-footer__col--2">
+        <h2 class="ini-footer__title">Conoce más</h2>
+        <ul class="ini-footer__links">
+          <li><a href="javascript:void(0)">Nuestra organización</a></li>
+          <li><a href="javascript:void(0)">Radicar PQRS</a></li>
+          <li><a href="javascript:void(0)">Consultar PQRS</a></li>
+          <li><a href="javascript:void(0)">Proveedores</a></li>
+          <li><a href="javascript:void(0)">Términos y condiciones</a></li>
+        </ul>
+      </div>
+      <div class="ini-footer__col ini-footer__col--3">
+        <h2 class="ini-footer__title">Síguenos</h2>
+        <ul class="ini-footer__social" aria-label="Redes sociales">
+          <li><a href="javascript:void(0)" aria-label="Facebook"><span class="icon icon-facebook-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="X"><span class="icon icon-x-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="YouTube"><span class="icon icon-youtube-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="LinkedIn"><span class="icon icon-linkedin-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="Instagram"><span class="icon icon-instagram-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="Spotify"><span class="icon icon-spotify-logo icon-32" aria-hidden="true"></span></a></li>
+          <li><a href="javascript:void(0)" aria-label="TikTok"><span class="icon icon-tiktok-logo icon-32" aria-hidden="true"></span></a></li>
+        </ul>
+        <address class="ini-footer__address">
+          <strong class="ini-footer__org">Caja de Compensación Familiar<br>Sede Principal</strong>
+          <span>Av. 68 # 49A - 47, Bogotá D.C.<br>Bogotá 601 3077001, Línea nacional 01 8000 967070</span>
+        </address>
+      </div>
+    </div>
+    <div class="ini-footer__vigilados">
+      <img src="../../shared/assets/logo-supervigilado.svg" alt="Vigilado Supersalud" width="141" height="42">
+      <img src="../../shared/assets/logo-vigilado.svg" alt="Vigilado Supersubsidio" width="209" height="30">
+    </div>
+  </footer>
+  <button class="ini-a11y" type="button" aria-label="Opciones de accesibilidad">
+    <span class="icon icon-person icon-32" aria-hidden="true"></span>
+  </button>
+  <button class="ini-top" type="button" aria-label="Volver arriba" data-ini-top>
+    <span class="icon icon-arrow-up icon-32" aria-hidden="true"></span>
+  </button>
+</div>
+<script>
+  /* Menú lateral del módulo (misma generación que el resto de ZT). href relativo a zt/. */
+  window.ZT_MENU_LOCAL = [
+    { id: 'inicio',     label: 'Inicio',              icon: 'icon-house',                  href: 'storage-admin/index.html' },
+    { id: 'mensajes',   label: 'Mensajes',            icon: 'icon-chat-text',              href: 'storage-admin/mensajes/index.html' },
+    { id: 'parametros', label: 'Parametrizaciones',   icon: 'icon-gear' },
+    { id: 'logs',       label: 'Logs de módulos',     icon: 'icon-article',                href: 'storage-admin/logs/index.html' },
+    { id: 'historial',  label: 'Historial de cambios', icon: 'icon-clock-counter-clockwise' },
+    { id: 'usuarios',   label: 'Usuarios',            icon: 'icon-users' },
+    { id: 'roles',      label: 'Roles y permisos',    icon: 'icon-lock' }
+  ]
+</script>
+<script src="../shared/zt-sidebar.js"></script>
+<script src="js/custom.js"></script>
+</body>
+</html>
