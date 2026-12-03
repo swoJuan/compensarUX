@@ -1,0 +1,60 @@
+{
+  "id": "zt-storage-admin",
+  "version": "0.1.1",
+  "nombre": "Administración de Storage",
+  "plataforma": "zt",
+  "publicadaEl": "2026-12-03T21:09:10.510Z",
+  "aprobacionPublicacion": {
+    "por": "Juan Carlos Soto",
+    "fecha": "2026-12-03"
+  },
+  "commit": {
+    "completo": "6c24c9ea8b22f3c0f809c829b725563ee0fda682",
+    "corto": "6c24c9e",
+    "fecha": "2026-12-03T16:08:03-05:00",
+    "mensaje": "fix(zt-storage-admin): el módulo lleva su copia del shell ZT para que sus versiones no den 404"
+  },
+  "entrada": "zt/storage-admin/index.html",
+  "notas": "Corrige la v0.1.0: el módulo incluye su copia del shell ZT (sin 404 de estilos) y la pantalla Logs de módulos (HU-314, en trabajo) para que el menú no tenga enlaces rotos. Home HU-312 solo con tokens del DS. Ids Azure: HU-312 = 312827, HU-313 = 312828.",
+  "estadoUX": {
+    "estado": "entregado",
+    "aprobacionUX": {
+      "aprobado": true,
+      "por": "Juan Carlos Soto",
+      "fecha": "2026-12-03"
+    }
+  },
+  "ds": {
+    "tag": "v2.4.0",
+    "commit": "27767a7",
+    "fecha": "2026-11-11T21:29:14+00:00"
+  },
+  "paquetesCdn": {},
+  "recursos": {
+    "hash": "303a52a84bd1",
+    "archivos": 49
+  },
+  "enlacesExternos": [
+    {
+      "desde": "zt/storage-admin/inicio/index.html",
+      "hacia": "zt/agendamiento-de-citas/index.html"
+    }
+  ],
+  "archivos": {
+    "zt/storage-admin/css/custom.css": "5c3efe032e009554cac6e1d54b1e0c7a118a0dafba365963bcf2a6c9a6c96ded",
+    "zt/storage-admin/css/shell.css": "cdd519a2992ec8e74673adbc932cd079e2022c86430bfef663086079ff5b763c",
+    "zt/storage-admin/css/zt-shell.css": "8fcb7a66e7ca0eedce1ad3fad2b22fab79d7bdc4cd0099ab666d688fea35c2d1",
+    "zt/storage-admin/index.html": "4f40031d0a0d459ebdabc09009875b9a9973008da853fe76da8d7a165c2e3af3",
+    "zt/storage-admin/inicio/css/home-admin.css": "30e708af28b40569618891d769b2b67df9efd98f6b5d91cd0242f56f858a710f",
+    "zt/storage-admin/inicio/index.html": "0f3030e3ec8debb98d535e0f6b0f3ac6d942e669d52ca513360bb831beba4af5",
+    "zt/storage-admin/js/custom.js": "dbd69df1147b38f10b42c7602376094db25cf40c0bdba7ad88c3f15db7249013",
+    "zt/storage-admin/logs/css/logs.css": "a8644a682701a229803c11dae5fdb6f40677ae6a4c35e3e165aeb38b657bcfef",
+    "zt/storage-admin/logs/index.html": "e70be08202bb6ec0fca6474c18574b655924f92ec57110b253da18658fcf2387",
+    "zt/storage-admin/logs/js/logs.js": "0d926b9325e896011e544cd84f30079b105f92828e14be7845dcdebb260ecc68",
+    "zt/storage-admin/mensajes/assets/delete.svg": "f05253ef5e72fd380cf0e5bb660e9bd27d7c105a28cd1c24c5a8a53c8b174380",
+    "zt/storage-admin/mensajes/assets/filecopy.svg": "d231bb288939517965bdd211e978f2a0e4cacb6817a37cf801bf5a1315c63ff5",
+    "zt/storage-admin/mensajes/css/mensajes.css": "44aa5fef1b44309d465ff8979cbd086c00e5bd1d48e7c695faca06b358cdb67f",
+    "zt/storage-admin/mensajes/index.html": "2b1532cc42213cfad7202a65a01a80a71c4f8262352573cd2181b53a505015fd",
+    "zt/storage-admin/mensajes/js/mensajes.js": "f85b9b3b66aa70fd874b8a92349cb6d3cee1a52bb7182ba2e3359e083596d951"
+  }
+}
