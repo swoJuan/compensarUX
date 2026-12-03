@@ -11,3 +11,5 @@ Flujos/portal/Abrir portal (borrador).command
 
 # Evidencias temporales de Playwright MCP (HERRAMIENTAS-DISENO §7)
 .playwright-mcp/
+# Notas internas del flujo Administración de Storage (no se versionan)
+Flujos/prototipos/zt/storage-admin/knowledge/
