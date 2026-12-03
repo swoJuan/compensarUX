@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "compensaricons",
+        "createdAt": "2026-12-03T20:29:20.665Z",
+        "reason": "claude: Compensaricons es la fuente de iconos del Design System Compensar (shared/icons/icons.css), no una tipografía de texto"
+      }
+    ]
+  }
+}
