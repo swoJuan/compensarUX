@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-01T14:51:46.571Z",
+  "generado": "2026-12-03T19:16:23.680Z",
   "fuentes": {
     "designSystem": {
       "id": "designSystem",
@@ -9,14 +9,26 @@
       "repositorioPropuesto": "compensar-ux-design-system",
       "remoto": "https://github.com/swoJuan/compensarUX.git",
       "ref": "HEAD",
-      "commit": "8a4b4cb",
-      "version": "v2.5.0",
+      "commit": "bdc12dd",
+      "version": "v2.5.1",
       "cambiosDesdeVersion": 0,
-      "fecha": "2026-11-25T14:11:41-05:00",
+      "fecha": "2026-12-03T14:11:29-05:00",
       "cambiosSinCommit": false,
       "pendientesSinPublicar": 0,
-      "commitsSinSubir": 7,
+      "commitsSinSubir": 6,
       "cambios": [
+        {
+          "commit": "bdc12dd",
+          "fecha": "2026-12-03T14:11:29-05:00",
+          "mensaje": "build(ds): paquete CDN v2.5.1 (dist/compensar/v2.5.1)",
+          "archivos": 6
+        },
+        {
+          "commit": "edbde62",
+          "fecha": "2026-12-03T14:09:27-05:00",
+          "mensaje": "feat(ds): v2.5.1 terciario (padding 8 y disabled Light) y textarea (padding 16, min-height 72) segun Figma",
+          "archivos": 5
+        },
         {
           "commit": "8a4b4cb",
           "fecha": "2026-11-25T14:11:41-05:00",
@@ -52,22 +64,88 @@
           "fecha": "2026-11-24T14:48:48-05:00",
           "mensaje": "docs(app): carga infinita estable (vacío y skeleton aprobados con Figma)",
           "archivos": 1
-        },
-        {
-          "commit": "217701d",
-          "fecha": "2026-11-24T14:44:26-05:00",
-          "mensaje": "docs(app): carga infinita, espaciado del demo y decisiones aprobadas (fin, tanda, vacío, skeleton)",
-          "archivos": 3
-        },
-        {
-          "commit": "2b8a723",
-          "fecha": "2026-11-24T14:22:20-05:00",
-          "mensaje": "docs(app): agrega Carga infinita (efecto swap) al sistema de diseño APP",
-          "archivos": 7
         }
       ],
-      "versionPaquete": "v2.5.0",
+      "versionPaquete": "v2.5.1",
       "versiones": [
+        {
+          "tag": "v2.5.1",
+          "fecha": "2026-12-03T14:11:29-05:00",
+          "commit": "bdc12dd",
+          "titulo": "Core Design System v2.5.1 — Botón terciario (padding 8, disabled Light) y textarea (padding 16, alto mínimo 72) según Figma",
+          "cuerpo": "Aprobada por Juan Soto (director UX). Terciario: padding horizontal 8 en todas las variantes (texto 16/8; con icono 12/8) y deshabilitado en Light sin fondo, con texto use-primary-default al 50 %. Textarea: padding 16, min-height 72 px y line-height 1.3 (borde sin cambios, DEC-002). Fuente: Figma maestro, documento 2.1 Buttons 4498:2274, mp-button 2249:22974 y text area 2057:17807. Migración desde 2.5.0: cambia la URL del CDN a v2.5.1; la 2.5.0 y la 2.4.0 siguen disponibles. Detalle en Core-Design-System/CHANGELOG.md.",
+          "publicada": true,
+          "cambios": [
+            {
+              "commit": "bdc12dd",
+              "fecha": "2026-12-03T14:11:29-05:00",
+              "autor": "swoJuan",
+              "mensaje": "build(ds): paquete CDN v2.5.1 (dist/compensar/v2.5.1)",
+              "cuerpo": "",
+              "totalArchivos": 6,
+              "archivos": [
+                {
+                  "estado": "A",
+                  "ruta": "dist/compensar/v2.5.1/compensar.min.css"
+                },
+                {
+                  "estado": "A",
+                  "ruta": "dist/compensar/v2.5.1/compensar.min.js"
+                },
+                {
+                  "estado": "A",
+                  "ruta": "dist/compensar/v2.5.1/fonts/compensar-icons.ttf"
+                },
+                {
+                  "estado": "A",
+                  "ruta": "dist/compensar/v2.5.1/fonts/compensar-icons.woff"
+                },
+                {
+                  "estado": "A",
+                  "ruta": "dist/compensar/v2.5.1/fonts/compensar-icons.woff2"
+                },
+                {
+                  "estado": "A",
+                  "ruta": "dist/compensar/v2.5.1/manifest.json"
+                }
+              ]
+            },
+            {
+              "commit": "edbde62",
+              "fecha": "2026-12-03T14:09:27-05:00",
+              "autor": "swoJuan",
+              "mensaje": "feat(ds): v2.5.1 terciario (padding 8 y disabled Light) y textarea (padding 16, min-height 72) segun Figma",
+              "cuerpo": "",
+              "totalArchivos": 5,
+              "archivos": [
+                {
+                  "estado": "A",
+                  "ruta": "CHANGELOG.md"
+                },
+                {
+                  "estado": "M",
+                  "ruta": "core/components/web/_buttons.scss"
+                },
+                {
+                  "estado": "M",
+                  "ruta": "core/components/web/_inputs.scss"
+                },
+                {
+                  "estado": "M",
+                  "ruta": "css/core.css"
+                },
+                {
+                  "estado": "M",
+                  "ruta": "package.json"
+                }
+              ]
+            }
+          ],
+          "totalCambios": 2,
+          "primera": false,
+          "enPrototipos": false,
+          "revisar": "Aprobada por UX (Juan Soto). Revisa layouts que dependan del ancho del botón terciario (ahora más estrecho) o del alto de 112 px del textarea (ahora 72 px). El terciario deshabilitado en Dark y Alto contraste queda pendiente de definición en Figma y conserva el aspecto anterior."
+        },
         {
           "tag": "v2.5.0",
           "fecha": "2026-11-25T09:16:02-05:00",
@@ -360,21 +438,21 @@
           "id": "core",
           "nombre": "Core del sistema de diseño",
           "descripcion": "CSS, iconos y JS tal como los usan los prototipos y el portal. Para Drupal, Angular o cualquier proyecto web.",
-          "archivo": "compensar-core-v2.5.0.zip",
+          "archivo": "compensar-core-v2.5.1.zip",
           "contenido": 15,
-          "bytes": 678097,
-          "version": "v2.5.0",
-          "url": "ds/descargas/compensar-core-v2.5.0.zip"
+          "bytes": 678141,
+          "version": "v2.5.1",
+          "url": "ds/descargas/compensar-core-v2.5.1.zip"
         },
         {
           "id": "maui",
           "nombre": "Recursos para .NET MAUI",
           "descripcion": "Colores y medidas como diccionarios de recursos XAML, generados de los tokens de esta misma versión.",
-          "archivo": "compensar-maui-v2.5.0.zip",
+          "archivo": "compensar-maui-v2.5.1.zip",
           "contenido": 3,
-          "bytes": 4829,
-          "version": "v2.5.0",
-          "url": "ds/descargas/compensar-maui-v2.5.0.zip"
+          "bytes": 4825,
+          "version": "v2.5.1",
+          "url": "ds/descargas/compensar-maui-v2.5.1.zip"
         }
       ]
     },
@@ -386,14 +464,20 @@
       "repositorioPropuesto": "compensar-ux-prototipos",
       "remoto": "https://github.com/swoJuan/compensarUX.git",
       "ref": "WORKTREE",
-      "commit": "eb700f4",
+      "commit": "3771347",
       "version": null,
       "cambiosDesdeVersion": 0,
-      "fecha": "2026-12-01T09:49:51-05:00",
-      "cambiosSinCommit": false,
+      "fecha": "2026-12-03T14:11:30-05:00",
+      "cambiosSinCommit": true,
       "pendientesSinPublicar": 0,
-      "commitsSinSubir": 7,
+      "commitsSinSubir": 6,
       "cambios": [
+        {
+          "commit": "3771347",
+          "fecha": "2026-12-03T14:11:30-05:00",
+          "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+          "archivos": 2
+        },
         {
           "commit": "eb700f4",
           "fecha": "2026-12-01T09:49:51-05:00",
@@ -435,12 +519,6 @@
           "fecha": "2026-11-24T14:56:09-05:00",
           "mensaje": "feat(app/efecto-swap): skeleton de primera carga y estado vacío",
           "archivos": 3
-        },
-        {
-          "commit": "4bc3b2b",
-          "fecha": "2026-11-23T18:14:30-05:00",
-          "mensaje": "feat(app-efecto-swap): prototipo APP Mis solicitudes con carga por swipe (HU-303), aprobado UX",
-          "archivos": 4
         }
       ]
     }
@@ -455,6 +533,54 @@
         "plataforma": null,
         "nombre": "Sistema de diseño",
         "versiones": [
+          {
+            "version": "2.5.1",
+            "fecha": "2026-12-03T19:10:39.153Z",
+            "commit": "edbde62",
+            "ruta": "cdn/compensar/v2.5.1",
+            "css": {
+              "nombre": "compensar.min.css",
+              "bytes": 626776,
+              "integrity": "sha384-C3I6a2hwuilvnUFWVsGNnFNfP6WOOIivRhgV1Vdc8gbIFePbmHlamcWoYgIlTGQj"
+            },
+            "js": {
+              "nombre": "compensar.min.js",
+              "bytes": 24433,
+              "integrity": "sha384-YeVEz1X0oErXnn0jZLUkn1iBTAjvdnUd01lCowPl4Gi8l6PfkB2eRv1CQcy09CtX"
+            },
+            "archivos": [
+              {
+                "nombre": "compensar.min.css",
+                "bytes": 626776,
+                "integrity": "sha384-C3I6a2hwuilvnUFWVsGNnFNfP6WOOIivRhgV1Vdc8gbIFePbmHlamcWoYgIlTGQj"
+              },
+              {
+                "nombre": "compensar.min.js",
+                "bytes": 24433,
+                "integrity": "sha384-YeVEz1X0oErXnn0jZLUkn1iBTAjvdnUd01lCowPl4Gi8l6PfkB2eRv1CQcy09CtX"
+              },
+              {
+                "nombre": "fonts/compensar-icons.woff2",
+                "bytes": 113980,
+                "integrity": "sha384-1VnsDBZI/cgOHeHpr+tBMdgvO3oIPy9depx0dqDKJQKxl+Ul0AcThEaAve9GMN4B"
+              },
+              {
+                "nombre": "fonts/compensar-icons.woff",
+                "bytes": 261056,
+                "integrity": "sha384-bZT2yTe08OwAzcg3inAUx8QRPgXzCV7ZKDymjW2JHIdckvG4FFM3qJRgnsA1I7Dy"
+              },
+              {
+                "nombre": "fonts/compensar-icons.ttf",
+                "bytes": 432028,
+                "integrity": "sha384-jA1cA1s21YsrqTG9C6q+VZ9aBjRYn5CLjMJMUE5lOv07r38a37I7hEHHnfWr3y7M"
+              }
+            ],
+            "zip": {
+              "archivo": "compensar-v2.5.1.zip",
+              "bytes": 619836,
+              "url": "descargas/cdn/compensar-v2.5.1.zip"
+            }
+          },
           {
             "version": "2.5.0",
             "fecha": "2026-11-25T14:16:02.980Z",
@@ -681,6 +807,15 @@
         "descripcion": "Sistema de diseño + paquete Drupal (navegación y estilos del portal web).",
         "versiones": [
           {
+            "version": "2.5.1",
+            "plataformaVersion": "1.0.0",
+            "zip": {
+              "archivo": "compensar-para-drupal-v2.5.1.zip",
+              "bytes": 628810,
+              "url": "descargas/cdn/compensar-para-drupal-v2.5.1.zip"
+            }
+          },
+          {
             "version": "2.5.0",
             "plataformaVersion": "1.0.0",
             "zip": {
@@ -706,6 +841,15 @@
         "descripcion": "Sistema de diseño + paquete ZT (modal, stepper, dropdown, alert y demás componentes de la oficina virtual).",
         "versiones": [
           {
+            "version": "2.5.1",
+            "plataformaVersion": "1.0.0",
+            "zip": {
+              "archivo": "compensar-para-zt-v2.5.1.zip",
+              "bytes": 645565,
+              "url": "descargas/cdn/compensar-para-zt-v2.5.1.zip"
+            }
+          },
+          {
             "version": "2.5.0",
             "plataformaVersion": "1.0.0",
             "zip": {
@@ -728,20 +872,20 @@
     ]
   },
   "ia": {
-    "version": "2.5.0",
-    "generado": "2026-11-25T19:11:41.000Z",
-    "commit": "8a4b4cb",
+    "version": "2.5.1",
+    "generado": "2026-12-03T19:11:29.000Z",
+    "commit": "bdc12dd",
     "componentes": 30,
     "tokens": 238,
     "completo": {
-      "archivo": "compensar-design-system-ia-v2.5.0.md",
-      "bytes": 240287,
-      "url": "descargas/ia/compensar-design-system-ia-v2.5.0.md"
+      "archivo": "compensar-design-system-ia-v2.5.1.md",
+      "bytes": 241272,
+      "url": "descargas/ia/compensar-design-system-ia-v2.5.1.md"
     },
     "paquete": {
-      "archivo": "compensar-design-system-ia-v2.5.0.zip",
-      "bytes": 111328,
-      "url": "descargas/ia/compensar-design-system-ia-v2.5.0.zip"
+      "archivo": "compensar-design-system-ia-v2.5.1.zip",
+      "bytes": 111805,
+      "url": "descargas/ia/compensar-design-system-ia-v2.5.1.zip"
     },
     "arbol": [
       "INSTRUCCIONES-IA.md",
@@ -812,7 +956,7 @@
       "Sin sección de accesibilidad: Avatar / User chip, Paginación, Cómo conectarlo, Sistema de iconos, Header App, Tabs App.",
       "24 de 30 componentes tienen secciones pendientes de documentación (ver components/index.md)."
     ],
-    "instrucciones": "Eres un agente que construye interfaces para Compensar. Usa el sistema de diseño de Compensar v2.5.0 y respeta estas reglas:\n\n1. Antes de escribir código, consulta la documentación del sistema de diseño v2.5.0 (archivo README.md y manifest.json del paquete). Si el usuario indica otra versión, pídele el paquete de esa versión.\n2. Reutiliza los componentes existentes (components/index.md). Antes de crear uno nuevo, verifica que no haya uno equivalente; si no existe, propónlo en lugar de inventarlo.\n3. Usa solo los tokens oficiales (tokens/). No escribas colores, espaciados, radios ni sombras con valores sueltos.\n4. Mantén la accesibilidad: WCAG 2.2 AA, foco visible, navegación por teclado, contraste en modo claro, oscuro y alto contraste, zoom al 200 %.\n5. Respeta los patrones de navegación y de formularios (patterns/).\n6. Considera la plataforma de destino (platforms/): Drupal, Zona Transaccional (ZT) y App no cargan los recursos de la misma manera. No las mezcles.\n7. No sobrescribas estilos globales ni modifiques el CSS del sistema de diseño; añade CSS propio del flujo al final.\n8. Si algo no está documentado, dilo explícitamente («no está documentado en el sistema de diseño») en lugar de suponerlo.\n9. Usa datos ficticios en ejemplos; nunca datos personales reales."
+    "instrucciones": "Eres un agente que construye interfaces para Compensar. Usa el sistema de diseño de Compensar v2.5.1 y respeta estas reglas:\n\n1. Antes de escribir código, consulta la documentación del sistema de diseño v2.5.1 (archivo README.md y manifest.json del paquete). Si el usuario indica otra versión, pídele el paquete de esa versión.\n2. Reutiliza los componentes existentes (components/index.md). Antes de crear uno nuevo, verifica que no haya uno equivalente; si no existe, propónlo en lugar de inventarlo.\n3. Usa solo los tokens oficiales (tokens/). No escribas colores, espaciados, radios ni sombras con valores sueltos.\n4. Mantén la accesibilidad: WCAG 2.2 AA, foco visible, navegación por teclado, contraste en modo claro, oscuro y alto contraste, zoom al 200 %.\n5. Respeta los patrones de navegación y de formularios (patterns/).\n6. Considera la plataforma de destino (platforms/): Drupal, Zona Transaccional (ZT) y App no cargan los recursos de la misma manera. No las mezcles.\n7. No sobrescribas estilos globales ni modifiques el CSS del sistema de diseño; añade CSS propio del flujo al final.\n8. Si algo no está documentado, dilo explícitamente («no está documentado en el sistema de diseño») en lugar de suponerlo.\n9. Usa datos ficticios en ejemplos; nunca datos personales reales."
   },
   "plataformas": {
     "drupal": {
@@ -863,7 +1007,7 @@
       "url": "p/zt/inicio/index.html",
       "descarga": {
         "archivo": "zt-oficina-virtual-v0.1.0.zip",
-        "bytes": 5804986,
+        "bytes": 5804965,
         "url": "descargas/flujos/zt-oficina-virtual-v0.1.0.zip"
       },
       "consumo": {
@@ -913,6 +1057,20 @@
           }
         ],
         "transversales": [
+          {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
           {
             "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
             "corto": "e01d4d1",
@@ -1008,7 +1166,7 @@
       "url": "p/zt/agendamiento-de-citas/index.html",
       "descarga": {
         "archivo": "zt-agendamiento-de-citas-v0.1.0.zip",
-        "bytes": 6827557,
+        "bytes": 6827537,
         "url": "descargas/flujos/zt-agendamiento-de-citas-v0.1.0.zip"
       },
       "consumo": {
@@ -1247,6 +1405,20 @@
         ],
         "transversales": [
           {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
+          {
             "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
             "corto": "e01d4d1",
             "autor": "swoJuan",
@@ -1341,7 +1513,7 @@
       "url": "p/zt/historia-clinica/index.html",
       "descarga": {
         "archivo": "zt-historia-clinica-v0.1.0.zip",
-        "bytes": 5822854,
+        "bytes": 5822834,
         "url": "descargas/flujos/zt-historia-clinica-v0.1.0.zip"
       },
       "consumo": {
@@ -1417,6 +1589,20 @@
           }
         ],
         "transversales": [
+          {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
           {
             "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
             "corto": "e01d4d1",
@@ -1497,7 +1683,7 @@
       "url": "p/zt/ventas-y-afiliacion/inicio-comercial/index.html",
       "descarga": {
         "archivo": "zt-ventas-y-afiliacion-v0.1.0.zip",
-        "bytes": 5990637,
+        "bytes": 5990616,
         "url": "descargas/flujos/zt-ventas-y-afiliacion-v0.1.0.zip"
       },
       "consumo": {
@@ -1771,7 +1957,7 @@
       "url": "p/drupal/navegacion/menu-2.html",
       "descarga": {
         "archivo": "drupal-navegacion-v0.1.0.zip",
-        "bytes": 856925,
+        "bytes": 856904,
         "url": "descargas/flujos/drupal-navegacion-v0.1.0.zip"
       },
       "consumo": {
@@ -1801,8 +1987,8 @@
               "drupal/navegacion/menu-3.html"
             ],
             "totalArchivos": 2,
-            "subido": false,
-            "url": null
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/eb700f4e90071b840bc12551e37cdaa826f9ae42"
           },
           {
             "hash": "cfd78fd2a5ef971e44d9265abb53283c365de79a",
@@ -1815,8 +2001,8 @@
               "drupal/navegacion/assets/menu-2.js"
             ],
             "totalArchivos": 1,
-            "subido": false,
-            "url": null
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/cfd78fd2a5ef971e44d9265abb53283c365de79a"
           },
           {
             "hash": "d983b20d9d03c1fc43914056146c29521efccede",
@@ -1862,6 +2048,20 @@
           }
         ],
         "transversales": [
+          {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
           {
             "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
             "corto": "e01d4d1",
@@ -1933,7 +2133,7 @@
       "url": "p/app/index.html",
       "descarga": {
         "archivo": "app-inicio-v0.1.0.zip",
-        "bytes": 824986,
+        "bytes": 824965,
         "url": "descargas/flujos/app-inicio-v0.1.0.zip"
       },
       "consumo": {
@@ -1968,6 +2168,20 @@
           }
         ],
         "transversales": [
+          {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
           {
             "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
             "corto": "e01d4d1",
@@ -2021,7 +2235,7 @@
       "url": "p/app/historia-clinica/index.html",
       "descarga": {
         "archivo": "app-historia-clinica-v0.1.0.zip",
-        "bytes": 844030,
+        "bytes": 844009,
         "url": "descargas/flujos/app-historia-clinica-v0.1.0.zip"
       },
       "consumo": {
@@ -2057,6 +2271,20 @@
           }
         ],
         "transversales": [
+          {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
           {
             "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
             "corto": "e01d4d1",
@@ -2195,6 +2423,20 @@
         ],
         "transversales": [
           {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
+          {
             "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
             "corto": "e01d4d1",
             "autor": "swoJuan",
@@ -2270,7 +2512,7 @@
       "url": "p/drupal/gestantes/index.html",
       "descarga": {
         "archivo": "drupal-gestantes-v0.1.0.zip",
-        "bytes": 3110677,
+        "bytes": 3110655,
         "url": "descargas/flujos/drupal-gestantes-v0.1.0.zip"
       },
       "consumo": {
@@ -2296,8 +2538,8 @@
           "commit": "65443ba",
           "commitCompleto": "65443bad173852b240aad053cf08d18e2c634ada",
           "commitEnlace": {
-            "subido": false,
-            "url": null
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/65443bad173852b240aad053cf08d18e2c634ada"
           },
           "mensajeCommit": "chore(sitio): regenerar portal con menú doble en revisión UX v0.1.0",
           "fechaCommit": "2026-12-01T09:50:29-05:00",
@@ -2348,8 +2590,8 @@
               "drupal/shared/nav-megamenu.js"
             ],
             "totalArchivos": 3,
-            "subido": false,
-            "url": null
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/eb700f4e90071b840bc12551e37cdaa826f9ae42"
           },
           {
             "hash": "cfd78fd2a5ef971e44d9265abb53283c365de79a",
@@ -2366,8 +2608,8 @@
               "drupal/navegacion/assets/menu-2.js"
             ],
             "totalArchivos": 5,
-            "subido": false,
-            "url": null
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/cfd78fd2a5ef971e44d9265abb53283c365de79a"
           },
           {
             "hash": "8eaca3a45875086e9f1827bc4d78d499765ad21f",
@@ -2388,8 +2630,8 @@
               "drupal/gestantes/index.html"
             ],
             "totalArchivos": 9,
-            "subido": false,
-            "url": null
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/8eaca3a45875086e9f1827bc4d78d499765ad21f"
           },
           {
             "hash": "63bd56e4bd8be6325e0040291a2972fd70f3ef10",
@@ -2445,6 +2687,20 @@
           }
         ],
         "transversales": [
+          {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
           {
             "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
             "corto": "e01d4d1",
@@ -2529,7 +2785,7 @@
       "url": "p/drupal/navegacion/menu-3.html",
       "descarga": {
         "archivo": "drupal-navegacion-doble-v0.1.0.zip",
-        "bytes": 846839,
+        "bytes": 846818,
         "url": "descargas/flujos/drupal-navegacion-doble-v0.1.0.zip"
       },
       "consumo": {
@@ -2555,8 +2811,8 @@
           "commit": "eb700f4",
           "commitCompleto": "eb700f4e90071b840bc12551e37cdaa826f9ae42",
           "commitEnlace": {
-            "subido": false,
-            "url": null
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/eb700f4e90071b840bc12551e37cdaa826f9ae42"
           },
           "mensajeCommit": "feat(drupal): menú doble de Servicios de salud en revisión UX (grupos con enlaces al mismo nivel)",
           "fechaCommit": "2026-12-01T09:49:51-05:00",
@@ -2610,8 +2866,8 @@
               "drupal/shared/nav-megamenu.js"
             ],
             "totalArchivos": 5,
-            "subido": false,
-            "url": null
+            "subido": true,
+            "url": "https://github.com/swoJuan/compensarUX/commit/eb700f4e90071b840bc12551e37cdaa826f9ae42"
           },
           {
             "hash": "63bd56e4bd8be6325e0040291a2972fd70f3ef10",
@@ -2669,6 +2925,20 @@
           }
         ],
         "transversales": [
+          {
+            "hash": "3771347b5406fd035b0aa099c5a155e2e4eff7ba",
+            "corto": "3771347",
+            "autor": "swoJuan",
+            "fecha": "2026-12-03T14:11:30-05:00",
+            "mensaje": "chore(prototipos): sincronizar shared/vendor con DS v2.5.1",
+            "alcance": "transversal",
+            "archivos": [
+              "shared/vendor/core.css"
+            ],
+            "totalArchivos": 1,
+            "subido": false,
+            "url": null
+          },
           {
             "hash": "e01d4d18e00e3c5efe5eeb13ec715b0319dab265",
             "corto": "e01d4d1",

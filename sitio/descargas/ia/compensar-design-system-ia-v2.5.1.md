@@ -1,11 +1,11 @@
-# Sistema de diseño de Compensar v2.5.0 — documentación completa para IA
+# Sistema de diseño de Compensar v2.5.1 — documentación completa para IA
 
-Generado el 2026-11-25 · commit `8a4b4cb`. Documento consolidado: cada sección corresponde a un archivo del paquete modular.
+Generado el 2026-12-03 · commit `bdc12dd`. Documento consolidado: cada sección corresponde a un archivo del paquete modular.
 
 <!-- archivo: README.md -->
-## Sistema de diseño de Compensar — documentación para IA (v2.5.0)
+## Sistema de diseño de Compensar — documentación para IA (v2.5.1)
 
-Generado el 2026-11-25 desde el commit `8a4b4cb` del sistema de diseño. Este paquete se regenera con cada publicación del portal; no se edita a mano.
+Generado el 2026-12-03 desde el commit `bdc12dd` del sistema de diseño. Este paquete se regenera con cada publicación del portal; no se edita a mano.
 
 ### Cómo usarlo
 
@@ -34,9 +34,9 @@ Generado el 2026-11-25 desde el commit `8a4b4cb` del sistema de diseño. Este pa
 <!-- archivo: INSTRUCCIONES-IA.md -->
 ## Instrucciones para agentes de IA
 
-Eres un agente que construye interfaces para Compensar. Usa el sistema de diseño de Compensar v2.5.0 y respeta estas reglas:
+Eres un agente que construye interfaces para Compensar. Usa el sistema de diseño de Compensar v2.5.1 y respeta estas reglas:
 
-1. Antes de escribir código, consulta la documentación del sistema de diseño v2.5.0 (archivo README.md y manifest.json del paquete). Si el usuario indica otra versión, pídele el paquete de esa versión.
+1. Antes de escribir código, consulta la documentación del sistema de diseño v2.5.1 (archivo README.md y manifest.json del paquete). Si el usuario indica otra versión, pídele el paquete de esa versión.
 2. Reutiliza los componentes existentes (components/index.md). Antes de crear uno nuevo, verifica que no haya uno equivalente; si no existe, propónlo en lugar de inventarlo.
 3. Usa solo los tokens oficiales (tokens/). No escribas colores, espaciados, radios ni sombras con valores sueltos.
 4. Mantén la accesibilidad: WCAG 2.2 AA, foco visible, navegación por teclado, contraste en modo claro, oscuro y alto contraste, zoom al 200 %.
@@ -69,7 +69,7 @@ Reglas de uso: ver `patterns/responsive-breakpoints.md`.
 <!-- archivo: tokens/colors.md -->
 ## Colores
 
-Fuente: `tokens/compensar.tokens.json` del sistema de diseño v2.5.0. Cada color tiene valor por modo (claro, oscuro y alto contraste). Usa siempre la variable CSS, nunca el valor.
+Fuente: `tokens/compensar.tokens.json` del sistema de diseño v2.5.1. Cada color tiene valor por modo (claro, oscuro y alto contraste). Usa siempre la variable CSS, nunca el valor.
 
 ### base/brand
 
@@ -443,7 +443,7 @@ Fuente: `core/abstracts/_tokens-shadows.scss`.
 <!-- archivo: tokens/spacing.md -->
 ## Espaciado
 
-Variables CSS publicadas en `css/core.css` v2.5.0: `--space-N` (N en píxeles). Base de 8 px; también hay pasos de 2, 4 y 10 px.
+Variables CSS publicadas en `css/core.css` v2.5.1: `--space-N` (N en píxeles). Base de 8 px; también hay pasos de 2, 4 y 10 px.
 
 | Variable CSS | Valor |
 | --- | --- |
@@ -528,7 +528,7 @@ Clases tipográficas del sistema (`mp-h1`…`mp-h6`, `mp-body-*`): ver `foundati
 <!-- archivo: components/index.md -->
 ## Componentes
 
-Componentes documentados del sistema de diseño v2.5.0: 30. Plataforma «Web y App» son componentes transversales.
+Componentes documentados del sistema de diseño v2.5.1: 30. Plataforma «Web y App» son componentes transversales.
 
 | Componente | Plataforma | Resumen / cuándo usarlo | Variantes | Estados | Propiedades / API | Responsive | Accesibilidad | Tokens usados |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -570,7 +570,7 @@ Componentes documentados del sistema de diseño v2.5.0: 30. Plataforma «Web y A
 <!-- archivo: components/app/bottom-sheet.md -->
 ## Bottom Sheet
 
-> Fuente: `docs/app/components/bottom-sheet.html` · Plataforma: App · Sistema de diseño v2.5.0
+> Fuente: `docs/app/components/bottom-sheet.html` · Plataforma: App · Sistema de diseño v2.5.1
 
 Panel inferior móvil para listas, filtros y selecciones contextuales. Se ancla al borde inferior de la pantalla, mantiene el foco en la tarea y evita navegar a otra pantalla cuando la decisión es breve.
 
@@ -671,7 +671,7 @@ La página de origen no trae contenido para: Responsive, Tokens usados. No se co
 <!-- archivo: components/app/carga-infinita.md -->
 ## Carga infinita
 
-> Fuente: `docs/app/components/carga-infinita.html` · Plataforma: App · Sistema de diseño v2.5.0
+> Fuente: `docs/app/components/carga-infinita.html` · Plataforma: App · Sistema de diseño v2.5.1
 
 Patrón para listados largos en móvil. Se muestra una primera tanda y el usuario carga la siguiente con el gesto de deslizar hacia arriba al llegar al final de la lista (efecto swap) o con el botón «Cargar más». Cada tanda se agrega debajo de las anteriores.
 
@@ -810,7 +810,7 @@ La página de origen no trae contenido para: Variantes, Tokens usados. No se com
 <!-- archivo: components/app/dropdown.md -->
 ## Dropdown / Select App
 
-> Fuente: `docs/app/components/dropdown.html` · Plataforma: App · Sistema de diseño v2.5.0
+> Fuente: `docs/app/components/dropdown.html` · Plataforma: App · Sistema de diseño v2.5.1
 
 Permite seleccionar una o varias opciones dentro de una lista. En App conserva el dropdown base y suma una variante móvil tipo bottom sheet para listas largas o con búsqueda.
 
@@ -999,7 +999,7 @@ La página de origen no trae contenido para: Variantes, Propiedades / API. No se
 <!-- archivo: components/app/header.md -->
 ## Header App
 
-> Fuente: `docs/app/components/header.html` · Plataforma: App · Sistema de diseño v2.5.0
+> Fuente: `docs/app/components/header.html` · Plataforma: App · Sistema de diseño v2.5.1
 
 Barra superior móvil para pantallas App. Incluye zona segura, navegación contextual, marca o título y acciones rápidas.
 
@@ -1054,7 +1054,7 @@ La página de origen no trae contenido para: Responsive, Accesibilidad, Tokens u
 <!-- archivo: components/app/tabs.md -->
 ## Tabs App
 
-> Fuente: `docs/app/components/tabs.html` · Plataforma: App · Sistema de diseño v2.5.0
+> Fuente: `docs/app/components/tabs.html` · Plataforma: App · Sistema de diseño v2.5.1
 
 Navegación móvil para alternar entre vistas del mismo nivel. Basado en el componente App de Figma y orientado a implementación .NET MAUI.
 
@@ -1108,7 +1108,7 @@ La página de origen no trae contenido para: Responsive, Accesibilidad, Tokens u
 <!-- archivo: components/transversales/accordion.md -->
 ## Accordion
 
-> Fuente: `docs/transversales/components/accordion.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/accordion.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Organiza contenido en paneles colapsables para reducir carga visual y permitir que el usuario consulte detalles solo cuando los necesita.
 
@@ -1188,7 +1188,7 @@ La página de origen no trae contenido para: Variantes, Tokens usados. No se com
 <!-- archivo: components/transversales/alerts.md -->
 ## Alertas
 
-> Fuente: `docs/transversales/components/alerts.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/alerts.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Comunican información relevante sobre el estado de una acción o del sistema. Esta página documenta la alerta contextual integrada en el contenido.
 
@@ -1304,7 +1304,7 @@ Sin pendientes detectados automáticamente. Las secciones interactivas (anatomí
 <!-- archivo: components/transversales/avatar.md -->
 ## Avatar / User chip
 
-> Fuente: `docs/transversales/components/avatar.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/avatar.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Representa una persona mediante foto, iniciales o icono, y puede combinarse con nombre y metadata en headers, cards, listas y menús de usuario.
 
@@ -1360,7 +1360,7 @@ La página de origen no trae contenido para: Responsive, Accesibilidad, Tokens u
 <!-- archivo: components/transversales/badges.md -->
 ## Chips / Tags / Badges
 
-> Fuente: `docs/transversales/components/badges.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/badges.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Familia de pastillas compactas para filtrar, categorizar o comunicar estados. Comparten estructura visual, pero cada una tiene una intención distinta.
 
@@ -1485,7 +1485,7 @@ La página de origen no trae contenido para: Variantes, Tokens usados. No se com
 <!-- archivo: components/transversales/buttons.md -->
 ## Botón
 
-> Fuente: `docs/transversales/components/buttons.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/buttons.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Permite ejecutar acciones principales, secundarias o de apoyo dentro de la interfaz. Guía la interacción, la toma de decisiones y la jerarquía visual de cada pantalla.
 
@@ -1613,7 +1613,7 @@ Sin pendientes detectados automáticamente. Las secciones interactivas (anatomí
 <!-- archivo: components/transversales/cards.md -->
 ## Cards
 
-> Fuente: `docs/transversales/components/cards.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/cards.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Contenedores que agrupan información relacionada dentro de una interfaz. Organizan contenido, facilitan la lectura y permiten acciones dentro de un mismo bloque.
 
@@ -1762,7 +1762,7 @@ La página de origen no trae contenido para: Tokens usados. No se completa con s
 <!-- archivo: components/transversales/dropdown.md -->
 ## Dropdown / Select
 
-> Fuente: `docs/transversales/components/dropdown.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/dropdown.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Permite seleccionar una o varias opciones dentro de una lista. Se usa cuando las opciones están predefinidas y se quiere evitar errores de entrada. Soporta selección simple, múltiple, búsqueda y grupos de opciones.
 
@@ -1943,7 +1943,7 @@ La página de origen no trae contenido para: Variantes, Propiedades / API. No se
 <!-- archivo: components/transversales/inputs.md -->
 ## Input / Campo de texto
 
-> Fuente: `docs/transversales/components/inputs.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/inputs.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Captura información del usuario en formularios. Soporta texto, email, número, contraseña, teléfono, textarea y select con estados interactivos completos y soporte para íconos decorativos y accionables.
 
@@ -2079,7 +2079,7 @@ Sin pendientes detectados automáticamente. Las secciones interactivas (anatomí
 <!-- archivo: components/transversales/loading.md -->
 ## Loading
 
-> Fuente: `docs/transversales/components/loading.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/loading.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Representa el estado en el que la información aún no ha cargado. Ayuda a reducir la incertidumbre del usuario y mejora la percepción de rendimiento del sistema.
 
@@ -2155,7 +2155,7 @@ La página de origen no trae contenido para: Tokens usados. No se completa con s
 <!-- archivo: components/transversales/modals.md -->
 ## Modal
 
-> Fuente: `docs/transversales/components/modals.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/modals.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Componente que interrumpe el flujo para presentar información importante o solicitar una decisión del usuario.
 
@@ -2315,7 +2315,7 @@ Sin pendientes detectados automáticamente. Las secciones interactivas (anatomí
 <!-- archivo: components/transversales/pagination.md -->
 ## Paginación
 
-> Fuente: `docs/transversales/components/pagination.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/pagination.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Permite navegar entre múltiples páginas de contenido cuando la información es extensa. Facilita la exploración de datos sin sobrecargar la interfaz.
 
@@ -2385,7 +2385,7 @@ La página de origen no trae contenido para: Variantes, Propiedades / API, Acces
 <!-- archivo: components/transversales/selection-controls.md -->
 ## Checkbox / Radio / Switch
 
-> Fuente: `docs/transversales/components/selection-controls.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/selection-controls.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Permiten al usuario tomar decisiones dentro de la interfaz: selección múltiple, selección única y activación inmediata de opciones binarias.
 
@@ -2475,7 +2475,7 @@ Sin pendientes detectados automáticamente. Las secciones interactivas (anatomí
 <!-- archivo: components/transversales/tables.md -->
 ## Tables
 
-> Fuente: `docs/transversales/components/tables.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/tables.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Permiten mostrar información estructurada en filas y columnas, facilitando la lectura, comparación y gestión de datos.
 
@@ -2585,7 +2585,7 @@ La página de origen no trae contenido para: Tokens usados. No se completa con s
 <!-- archivo: components/transversales/tabs.md -->
 ## Tabs
 
-> Fuente: `docs/transversales/components/tabs.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/tabs.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Organizan contenido relacionado en secciones de una misma vista. Permiten alternar entre paneles sin recargar la página y mantienen el contexto de la tarea. Disponible en tres formatos: Texto, Pill XL y Tarjeta con ícono.
 
@@ -2736,7 +2736,7 @@ La página de origen no trae contenido para: Tokens usados. No se completa con s
 <!-- archivo: components/transversales/toasts.md -->
 ## Toast
 
-> Fuente: `docs/transversales/components/toasts.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/transversales/components/toasts.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Mensaje breve y flotante que aparece temporalmente para confirmar una acción o informar un estado del sistema.
 
@@ -2853,7 +2853,7 @@ Sin pendientes detectados automáticamente. Las secciones interactivas (anatomí
 <!-- archivo: components/web/accordion.md -->
 ## Accordion
 
-> Fuente: `docs/web/components/accordion.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/accordion.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 Organiza contenido en paneles colapsables para reducir carga visual y permitir que el usuario consulte detalles solo cuando los necesita.
 
@@ -2933,7 +2933,7 @@ La página de origen no trae contenido para: Variantes, Tokens usados. No se com
 <!-- archivo: components/web/badges.md -->
 ## Chips / Tags / Badges
 
-> Fuente: `docs/web/components/badges.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/badges.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 Familia de pastillas compactas para filtrar, categorizar o comunicar estados. Comparten estructura visual, pero cada una tiene una intención distinta.
 
@@ -3058,7 +3058,7 @@ La página de origen no trae contenido para: Variantes, Tokens usados. No se com
 <!-- archivo: components/web/breadcrumb.md -->
 ## Breadcrumb
 
-> Fuente: `docs/web/components/breadcrumb.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/breadcrumb.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 Muestra la ubicación del usuario dentro de la estructura del sitio y permite navegar fácilmente entre niveles jerárquicos.
 
@@ -3132,7 +3132,7 @@ La página de origen no trae contenido para: Variantes, Tokens usados. No se com
 <!-- archivo: components/web/empty-state.md -->
 ## Empty State
 
-> Fuente: `docs/web/components/empty-state.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/empty-state.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 Comunica a los usuarios que no hay contenido disponible en una sección. Orienta sobre qué ocurrió y, cuando es posible, ofrece una acción para resolverlo.
 
@@ -3371,7 +3371,7 @@ La página de origen no trae contenido para: Estados, Responsive, Tokens usados.
 <!-- archivo: components/web/header.md -->
 ## Navigation patterns
 
-> Fuente: `docs/web/components/header.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/header.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 3.3 — Patrones de navegación
 
@@ -3546,7 +3546,7 @@ La página de origen no trae contenido para: Resumen / cuándo usarlo, Variantes
 <!-- archivo: components/web/icons-connect.md -->
 ## Cómo conectarlo
 
-> Fuente: `docs/web/components/icons-connect.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/icons-connect.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 1.8.2
 
@@ -3734,7 +3734,7 @@ La página de origen no trae contenido para: Resumen / cuándo usarlo, Variantes
 <!-- archivo: components/web/icons-intro.md -->
 ## Sistema de iconos
 
-> Fuente: `docs/web/components/icons-intro.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/icons-intro.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 1.8.1
 
@@ -3870,7 +3870,7 @@ La página de origen no trae contenido para: Resumen / cuándo usarlo, Variantes
 <!-- archivo: components/web/loading.md -->
 ## Loading
 
-> Fuente: `docs/web/components/loading.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/loading.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 Representa el estado en el que la información aún no ha cargado. Ayuda a reducir la incertidumbre del usuario y mejora la percepción de rendimiento del sistema.
 
@@ -3946,7 +3946,7 @@ La página de origen no trae contenido para: Tokens usados. No se completa con s
 <!-- archivo: components/web/sidebar.md -->
 ## Sidebar / Overlay
 
-> Fuente: `docs/web/components/sidebar.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/sidebar.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 Panel lateral que emerge desde la derecha de la pantalla para mostrar detalles, confirmar acciones o presentar flujos secundarios sin abandonar la página actual. En móvil se convierte en bottom sheet.
 
@@ -4093,7 +4093,7 @@ La página de origen no trae contenido para: Estados, Tokens usados. No se compl
 <!-- archivo: components/web/stepper.md -->
 ## Stepper
 
-> Fuente: `docs/web/components/stepper.html` · Plataforma: Web · Sistema de diseño v2.5.0
+> Fuente: `docs/web/components/stepper.html` · Plataforma: Web · Sistema de diseño v2.5.1
 
 Indica el progreso del usuario a través de un flujo de pasos secuenciales. Muestra cuántos pasos tiene el proceso, cuál es el actual y cuántos han sido completados.
 
@@ -4347,7 +4347,7 @@ protected override void OnSizeAllocated(double width, double height)
 // QA: registrar capturas en compact/medium/expanded y ambos temas
 ```
 
-> Fuente: `docs/app/fundamentos/layout.html` · v2.5.0
+> Fuente: `docs/app/fundamentos/layout.html` · v2.5.1
 
 ---
 
@@ -4454,7 +4454,7 @@ html
 // Nunca usar valores arbitrarios como border-radius: 10px
 ```
 
-> Fuente: `docs/transversales/fundamentos/border-radius.html` · v2.5.0
+> Fuente: `docs/transversales/fundamentos/border-radius.html` · v2.5.1
 
 ---
 
@@ -4625,7 +4625,7 @@ html
 </main>
 ```
 
-> Fuente: `docs/transversales/fundamentos/layout.html` · v2.5.0
+> Fuente: `docs/transversales/fundamentos/layout.html` · v2.5.1
 
 ---
 
@@ -4674,7 +4674,7 @@ Los mensajes críticos deben orientar y ofrecer acción siguiente.
 
 Estos principios son obligatorios para diseño, desarrollo y QA. Cualquier excepción **debe ser validada por UX.**
 
-> Fuente: `docs/foundations/principles.html` · v2.5.0
+> Fuente: `docs/foundations/principles.html` · v2.5.1
 
 ---
 
@@ -4793,7 +4793,7 @@ html
 }
 ```
 
-> Fuente: `docs/transversales/fundamentos/shadows.html` · v2.5.0
+> Fuente: `docs/transversales/fundamentos/shadows.html` · v2.5.1
 
 ---
 
@@ -4959,7 +4959,7 @@ Dark / High Contrast
 - Mantener separación clara para evitar bloques densos.
 - Priorizar aire visual en interfaces críticas.
 
-> Fuente: `docs/transversales/fundamentos/spacing.html` · v2.5.0
+> Fuente: `docs/transversales/fundamentos/spacing.html` · v2.5.1
 
 ---
 
@@ -5080,14 +5080,14 @@ Cada clase aplica las 3 propiedades tipográficas del token. ──────�
 
 ', css: 'font-size: var(--mp-h1-size);', sass: '@include mp-h1;', rule: 'Nunca usar valores hardcoded (font-size: 32px). Siempre token o clase .mp-*.' } }, categories, utilities: utilsScss ? tyParseUtilitiesFromScss(utilsScss) : { type: [], color: [], behavior: [] } }; tyDownloadFile('typography-tokens.json', JSON.stringify(out,null,2), 'application/json'); } window.tyDownloadCSS = tyDownloadCSS; window.tyDownloadSCSS = tyDownloadSCSS; window.tyDownloadJSON = tyDownloadJSON; window.tyDownloadMAUI = tyDownloadMAUI; if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', tyRenderUtilitiesFromSource); } else { tyRenderUtilitiesFromSource(); } })();
 
-> Fuente: `docs/transversales/fundamentos/typography.html` · v2.5.0
+> Fuente: `docs/transversales/fundamentos/typography.html` · v2.5.1
 
 ---
 
 <!-- archivo: patterns/dark-mode.md -->
 ## Dark Mode — Reglas de uso
 
-> Fuente: `docs/guidelines/dark-mode.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/guidelines/dark-mode.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 El modo oscuro reduce la fatiga visual, respeta la preferencia del sistema del usuario y mantiene la identidad de marca. Su implementación correcta depende exclusivamente de tokens semánticos `--use-*` — nunca de colores hardcodeados.
 
@@ -5204,7 +5204,7 @@ La página de origen no trae contenido para: Resumen / cuándo usarlo, Variantes
 <!-- archivo: patterns/form-patterns.md -->
 ## Form Patterns
 
-> Fuente: `docs/guidelines/form-patterns.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/guidelines/form-patterns.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Guía de estructura, layout y componentes para construir formularios accesibles y de alta conversión. Incluye el componente `mp-stepper` para flujos multi-paso.
 
@@ -5428,7 +5428,7 @@ La página de origen no trae contenido para: Estados, Propiedades / API, Tokens 
 <!-- archivo: patterns/high-contrast.md -->
 ## High Contrast — Reglas de uso
 
-> Fuente: `docs/guidelines/high-contrast.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/guidelines/high-contrast.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Modo enfocado en maximizar la legibilidad y facilitar la interacción para todos los usuarios, especialmente en condiciones de baja visión.
 
@@ -5513,7 +5513,7 @@ La página de origen no trae contenido para: Resumen / cuándo usarlo, Variantes
 <!-- archivo: patterns/motion-animation.md -->
 ## Motion / Animación
 
-> Fuente: `docs/guidelines/motion-animation.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/guidelines/motion-animation.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Guía transversal para definir duraciones, curvas de easing y criterios de uso de animación en Web, ZT Drupal y App. La animación debe orientar, confirmar y reducir fricción, no decorar sin propósito.
 
@@ -5629,7 +5629,7 @@ Patrones de navegación, formularios, búsqueda, responsive, movimiento y modos 
 <!-- archivo: patterns/responsive-breakpoints.md -->
 ## Responsive / Breakpoints
 
-> Fuente: `docs/guidelines/responsive-breakpoints.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/guidelines/responsive-breakpoints.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 Guía transversal para definir breakpoints, uso de grilla y adaptación de componentes en Web, ZT Drupal y App. El objetivo es mantener layouts consistentes sin crear reglas aisladas por página.
 
@@ -5734,7 +5734,7 @@ La página de origen no trae contenido para: Variantes, Estados, Propiedades / A
 <!-- archivo: patterns/search-filters.md -->
 ## Search & Filters
 
-> Fuente: `docs/guidelines/search-filters.html` · Plataforma: Web y App · Sistema de diseño v2.5.0
+> Fuente: `docs/guidelines/search-filters.html` · Plataforma: Web y App · Sistema de diseño v2.5.1
 
 3.2 — Patrones de interacción
 
@@ -6284,11 +6284,11 @@ Sin sección de accesibilidad en su página de origen: Avatar / User chip, Pagin
 Representación web navegable de la aplicación móvil.
 
 - Tecnología: Referencia para .NET MAUI
-- Sistema de diseño de referencia: v2.5.0
+- Sistema de diseño de referencia: v2.5.1
 
 ### Paquete web `compensar-app`
 
-Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Compatibilidad registrada con el sistema de diseño: no hay una matriz registrada; se publica junto a v2.5.0.
+Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Compatibilidad registrada con el sistema de diseño: no hay una matriz registrada; se publica junto a v2.5.1.
 
 | Archivo | Tamaño (bytes) | integrity (SRI) |
 | --- | --- | --- |
@@ -6299,12 +6299,12 @@ Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Co
 
 ```html
 <!-- 1. Sistema de diseño -->
-<link rel="stylesheet" href="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.0/compensar.min.css">
+<link rel="stylesheet" href="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.1/compensar.min.css">
 <!-- 2. Paquete APP -->
 <link rel="stylesheet" href="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar-app/v1.0.0/compensar-app.min.css">
 <!-- 3. CSS propio del flujo -->
 <link rel="stylesheet" href="css/mi-pantalla.css">
-<script src="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.0/compensar.min.js" defer></script>
+<script src="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.1/compensar.min.js" defer></script>
 <script src="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar-app/v1.0.0/compensar-app.min.js" defer></script>
 ```
 
@@ -6317,7 +6317,7 @@ La aplicación móvil no consume CSS ni JavaScript. Los recursos nativos son dic
 
 ```
 Sistema de diseño de Compensar — .NET MAUI
-commit-8a4b4cb · generado de tokens/compensar.tokens.json
+commit-bdc12dd · generado de tokens/compensar.tokens.json
 
 Qué trae
   Resources/Styles/Compensar.Colors.xaml  Los colores del sistema.
@@ -6359,11 +6359,11 @@ cambios se hacen en los tokens del sistema de diseño.
 Prototipos del portal web institucional.
 
 - Tecnología: HTML, CSS y JavaScript
-- Sistema de diseño de referencia: v2.5.0
+- Sistema de diseño de referencia: v2.5.1
 
 ### Paquete web `compensar-drupal`
 
-Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Compatibilidad registrada con el sistema de diseño: no hay una matriz registrada; se publica junto a v2.5.0.
+Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Compatibilidad registrada con el sistema de diseño: no hay una matriz registrada; se publica junto a v2.5.1.
 
 | Archivo | Tamaño (bytes) | integrity (SRI) |
 | --- | --- | --- |
@@ -6374,12 +6374,12 @@ Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Co
 
 ```html
 <!-- 1. Sistema de diseño -->
-<link rel="stylesheet" href="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.0/compensar.min.css">
+<link rel="stylesheet" href="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.1/compensar.min.css">
 <!-- 2. Paquete DRUPAL -->
 <link rel="stylesheet" href="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar-drupal/v1.0.0/compensar-drupal.min.css">
 <!-- 3. CSS propio del flujo -->
 <link rel="stylesheet" href="css/mi-pantalla.css">
-<script src="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.0/compensar.min.js" defer></script>
+<script src="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.1/compensar.min.js" defer></script>
 <script src="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar-drupal/v1.0.0/compensar-drupal.min.js" defer></script>
 ```
 
@@ -6397,11 +6397,11 @@ Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Co
 Flujos y pantallas de la oficina virtual.
 
 - Tecnología: Referencia para Angular
-- Sistema de diseño de referencia: v2.5.0
+- Sistema de diseño de referencia: v2.5.1
 
 ### Paquete web `compensar-zt`
 
-Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Compatibilidad registrada con el sistema de diseño: no hay una matriz registrada; se publica junto a v2.5.0.
+Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Compatibilidad registrada con el sistema de diseño: no hay una matriz registrada; se publica junto a v2.5.1.
 
 | Archivo | Tamaño (bytes) | integrity (SRI) |
 | --- | --- | --- |
@@ -6412,12 +6412,12 @@ Versión publicada: v1.0.0. No incluye el sistema de diseño: cárgalo antes. Co
 
 ```html
 <!-- 1. Sistema de diseño -->
-<link rel="stylesheet" href="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.0/compensar.min.css">
+<link rel="stylesheet" href="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.1/compensar.min.css">
 <!-- 2. Paquete ZT -->
 <link rel="stylesheet" href="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar-zt/v1.0.0/compensar-zt.min.css">
 <!-- 3. CSS propio del flujo -->
 <link rel="stylesheet" href="css/mi-pantalla.css">
-<script src="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.0/compensar.min.js" defer></script>
+<script src="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar/v2.5.1/compensar.min.js" defer></script>
 <script src="https://stappmedprepdeveus2.z20.web.core.windows.net/sitio/cdn/compensar-zt/v1.0.0/compensar-zt.min.js" defer></script>
 ```
 
@@ -6435,7 +6435,15 @@ El menú lateral de ZT necesita declarar la ruta a la raíz del flujo: `<nav cla
 <!-- archivo: versions/changelog.md -->
 ## Historial de versiones
 
-Versión de este paquete: v2.5.0.
+Versión de este paquete: v2.5.1.
+
+### v2.5.1 — 2026-12-03
+
+Core Design System v2.5.1 — Botón terciario (padding 8, disabled Light) y textarea (padding 16, alto mínimo 72) según Figma
+
+Aprobada por Juan Soto (director UX). Terciario: padding horizontal 8 en todas las variantes (texto 16/8; con icono 12/8) y deshabilitado en Light sin fondo, con texto use-primary-default al 50 %. Textarea: padding 16, min-height 72 px y line-height 1.3 (borde sin cambios, DEC-002). Fuente: Figma maestro, documento 2.1 Buttons 4498:2274, mp-button 2249:22974 y text area 2057:17807. Migración desde 2.5.0: cambia la URL del CDN a v2.5.1; la 2.5.0 y la 2.4.0 siguen disponibles. Detalle en Core-Design-System/CHANGELOG.md.
+
+**Qué revisar:** Aprobada por UX (Juan Soto). Revisa layouts que dependan del ancho del botón terciario (ahora más estrecho) o del alto de 112 px del textarea (ahora 72 px). El terciario deshabilitado en Dark y Alto contraste queda pendiente de definición en Figma y conserva el aspecto anterior.
 
 ### v2.5.0 — 2026-11-25
 

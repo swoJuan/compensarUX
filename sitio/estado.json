@@ -1,22 +1,22 @@
 {
-  "generado": "2026-12-01T14:51:46.571Z",
+  "generado": "2026-12-03T19:16:23.680Z",
   "repositorio": {
     "unico": true,
     "nombre": "compensarUX",
     "rama": "main",
     "remoto": "https://github.com/swoJuan/compensarUX.git",
-    "version": "v2.5.0",
-    "commits": 64,
-    "commitsSinSubir": 7,
-    "pendientes": 6,
+    "version": "v2.5.1",
+    "commits": 72,
+    "commitsSinSubir": 6,
+    "pendientes": 33,
     "carpetas": [
       {
         "id": "designSystem",
         "nombre": "Sistema de diseño",
         "rol": "Fuente de verdad visual: tokens, estilos y componentes de Compensar.",
         "carpeta": "Core-Design-System",
-        "commit": "8a4b4cb",
-        "fecha": "2026-11-25T14:11:41-05:00",
+        "commit": "bdc12dd",
+        "fecha": "2026-12-03T14:11:29-05:00",
         "pendientes": 0
       },
       {
@@ -24,43 +24,40 @@
         "nombre": "Prototipos",
         "rol": "Flujos navegables de Drupal, ZT y APP. Consumen una copia controlada del sistema de diseño en shared/.",
         "carpeta": "Flujos/prototipos",
-        "commit": "eb700f4",
-        "fecha": "2026-12-01T09:49:51-05:00",
-        "pendientes": 0
+        "commit": "3771347",
+        "fecha": "2026-12-03T14:11:30-05:00",
+        "pendientes": 2
       },
       {
         "id": "portal",
         "nombre": "Portal UX",
         "rol": "Centralizador: reúne el sistema de diseño y los prototipos, controla qué versión se publica y genera el sitio. No contiene diseño ni flujos.",
         "carpeta": "Flujos/portal",
-        "commit": "e773ac9",
-        "fecha": "2026-12-01T09:51:40-05:00",
-        "pendientes": 1
+        "commit": "9196fad",
+        "fecha": "2026-12-03T14:14:55-05:00",
+        "pendientes": 2
       }
     ]
   },
   "sincronizacion": {
-    "estado": "desactualizado",
-    "dsCommit": "8a4b4cb",
+    "estado": "al-dia",
+    "dsCommit": "bdc12dd",
     "archivos": [
       {
         "ds": "css/core.css",
         "flujos": "shared/vendor/core.css",
         "estado": "al-dia",
         "versionUsada": null,
-        "refDs": "3294ad5",
-        "refFlujos": "3294ad5"
+        "refDs": "928e8ab",
+        "refFlujos": "928e8ab"
       },
       {
         "ds": "css/portal.css",
         "flujos": "shared/vendor/portal.css",
-        "estado": "desactualizado",
-        "versionUsada": {
-          "commit": "f6a3152",
-          "fecha": "2026-11-25T09:05:14-05:00"
-        },
+        "estado": "al-dia",
+        "versionUsada": null,
         "refDs": "6d1a4cc",
-        "refFlujos": "c3e8cd9"
+        "refFlujos": "6d1a4cc"
       },
       {
         "ds": "icons/icons.css",
@@ -81,7 +78,7 @@
     ],
     "version": null,
     "versionPrototipos": "v2.4.0",
-    "verificado": "2026-12-01T14:51:46.571Z",
+    "verificado": "2026-12-03T19:16:23.680Z",
     "comando": "npm run ds:sincronizar"
   },
   "componentes": {
