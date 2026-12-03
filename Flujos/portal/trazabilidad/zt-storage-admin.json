@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "flujo": "zt-storage-admin",
+  "pantallas": [
+    {
+      "id": "scr-f9dbc413",
+      "flujo": "zt-storage-admin",
+      "nombre": "Home de Administración de Storage",
+      "ruta": "zt/storage-admin/index.html",
+      "registradaEl": "2026-12-03T17:00:15.338Z",
+      "descripcion": "Página inicial del módulo: tarjetas de acceso agrupadas (Administración, Monitoreo, Seguridad), menú lateral, identidad del usuario y navegación a las secciones.",
+      "actualizadaEl": "2026-12-03T17:11:21.568Z",
+      "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17572-126705&m=dev",
+      "entrega": "zt-storage-admin-hu312.zip"
+    },
+    {
+      "id": "scr-293209e4",
+      "flujo": "zt-storage-admin",
+      "nombre": "Mensajes parametrizables",
+      "ruta": "zt/storage-admin/mensajes/index.html",
+      "registradaEl": "2026-12-03T17:00:15.383Z",
+      "descripcion": "Consulta y edición directa de mensajes en tabla, con búsqueda transversal, estados de fila, validaciones, confirmaciones y barra de guardado.",
+      "actualizadaEl": "2026-12-03T17:11:21.615Z",
+      "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17622-157968&m=dev",
+      "entrega": "zt-storage-admin-hu313.zip"
+    },
+    {
+      "id": "scr-36e3494f",
+      "flujo": "zt-storage-admin",
+      "nombre": "Logs de módulos",
+      "ruta": "zt/storage-admin/logs/index.html",
+      "registradaEl": "2026-12-03T17:00:15.412Z",
+      "descripcion": "Consulta de solo lectura de logs por módulo con filtros, detalle en panel lateral y estados de carga, vacío, sin resultados y error.",
+      "actualizadaEl": "2026-12-03T17:11:21.648Z"
+    }
+  ],
+  "relaciones": [
+    {
+      "hu": "HU-312",
+      "pantalla": "scr-f9dbc413",
+      "flujo": "zt-storage-admin",
+      "creadaEl": "2026-12-03T17:00:21.350Z"
+    },
+    {
+      "hu": "HU-313",
+      "pantalla": "scr-293209e4",
+      "flujo": "zt-storage-admin",
+      "creadaEl": "2026-12-03T17:00:21.466Z"
+    }
+  ]
+}

@@ -68,6 +68,37 @@
       }
     },
     {
+      "id": "zt-storage-admin",
+      "nombre": "Administración de Storage",
+      "descripcion": "Página inicial del módulo administrativo de Storage de ZT (Fase 01). Propuestas A (Claude) y B (Kiro) en Figma, en revisión UX.",
+      "plataforma": "zt",
+      "ruta": "zt/storage-admin/",
+      "entrada": "index.html",
+      "version": "0.1.0",
+      "estado": "validacion-ux",
+      "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17481-118761",
+      "hu": [
+        {
+          "id": "312579",
+          "codigo": "HU-312",
+          "titulo": "Admin Storage - Módulo y navegación de administración - ZT",
+          "url": "https://dev.azure.com/CompensarSaludALM/Medicina_Prepagada/_workitems/edit/312579"
+        },
+        {
+          "id": "312579",
+          "codigo": "HU-313",
+          "titulo": "Admin Storage - Administración de mensajes parametrizables - ZT",
+          "url": "https://dev.azure.com/CompensarSaludALM/Medicina_Prepagada/_workitems/edit/312579"
+        }
+      ],
+      "publicar": true,
+      "aprobacionUX": {
+        "aprobado": false,
+        "por": null,
+        "fecha": null
+      }
+    },
+    {
       "id": "zt-historia-clinica",
       "nombre": "Solicitud de historia clínica",
       "descripcion": "Solicitud de copia de historia clínica, seguimiento en mis solicitudes y confirmación de radicado.",

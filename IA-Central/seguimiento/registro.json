@@ -41,6 +41,21 @@
       "fuente": "Flujos/portal/catalogo.json"
     },
     {
+      "id": "zt-storage-admin",
+      "nombre": "Administración de Storage",
+      "plataforma": "zt",
+      "ruta": "Flujos/prototipos/zt/storage-admin/",
+      "version": "0.1.0",
+      "estado": "en-revision",
+      "aprobadoUX": false,
+      "figma": "https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17481-118761",
+      "hu": [],
+      "publicar": false,
+      "verificadoEn": "2026-12-02",
+      "fuente": "Flujos/portal/catalogo.json",
+      "nota": "En revisión UX. Fase 01: página inicial del módulo. Propuesta A (Claude) en Section 17560:2170; propuesta B (Kiro) en el mismo destino. Ver Flujos/prototipos/zt/storage-admin/knowledge/ZT-STORAGE-MAESTRO.md"
+    },
+    {
       "id": "zt-historia-clinica",
       "nombre": "Solicitud de historia clínica",
       "plataforma": "zt",
@@ -678,6 +693,24 @@
       "siguientePaso": "Compilar y probar en dispositivo; implementar reducir movimiento.",
       "verificadoEn": "2026-11-24",
       "fuente": "Flujos/entregables/maui-handoff/EfectoSwap/"
+    },
+    {
+      "id": "APR-zt-storage-admin",
+      "descripcion": "Aprobación UX pendiente: Administración de Storage (Fase 01, propuestas A y B)",
+      "flujo": "zt-storage-admin",
+      "estado": "pendiente_aprobacion",
+      "responsable": "Juan Carlos Soto",
+      "fuente": "Flujos/portal/catalogo.json",
+      "verificadoEn": "2026-12-02"
+    },
+    {
+      "id": "R07-zt-storage-admin",
+      "descripcion": "Contraste del título naranja #ff6600 sobre #f8f7f7 (~2,9:1) bajo WCAG AA 3:1 texto grande; patrón de títulos ZT. Sin modificar el DS.",
+      "flujo": "zt-storage-admin",
+      "estado": "por_verificar",
+      "responsable": "UX / arquitecto DS",
+      "fuente": "Flujos/prototipos/zt/storage-admin/knowledge/ZT-STORAGE-MAESTRO.md",
+      "verificadoEn": "2026-12-02"
     }
   ],
   "entregas": [
