@@ -141,7 +141,8 @@
 
 .mp-btn--terciario {
   min-height: var(--space-48);
-  padding: var(--space-10) var(--space-32);
+  // Figma mp-button 2249:22974: Terciario texto = 16/8 (vertical/horizontal); alto 48 (DEC-008).
+  padding: var(--space-16) var(--space-8);
   border-radius: var(--radius-md);
   --mp-btn-bg: transparent;
   --mp-btn-bg-hover: transparent;
@@ -161,19 +162,19 @@
 .mp-btn--terciario.mp-btn--icon-left {
   height: auto;
   min-height: var(--space-48);
-  padding: var(--space-10) var(--space-32) var(--space-10) var(--space-16);
+  padding: var(--space-12) var(--space-8);   // Figma: I+T = 12/8
 }
 
 .mp-btn--terciario.mp-btn--icon-right {
   height: auto;
   min-height: var(--space-48);
-  padding: var(--space-10) var(--space-16) var(--space-10) var(--space-32);
+  padding: var(--space-12) var(--space-8);   // Figma: T+I = 12/8
 }
 
 .mp-btn--terciario.mp-btn--icon-both {
   height: auto;
   min-height: var(--space-48);
-  padding: var(--space-10) var(--space-16);
+  padding: var(--space-12) var(--space-8);   // Figma: I+T+I = 12/8
 }
 
 .mp-btn--terciario.mp-btn--icon-only {
@@ -183,6 +184,18 @@
   min-width: var(--space-48);
   min-height: var(--space-48);
   padding: var(--space-12);
+}
+
+.mp-btn--terciario {
+  // Deshabilitado (Figma mp-button 2249:22974): sin fondo ni borde, texto use/primary/default.
+  // El 50 % lo aporta la opacidad global de base/_accessibility.scss ([disabled], [aria-disabled='true']);
+  // no se duplica aquí. Los !important igualan a la regla general .mp-btn:disabled.
+  &:disabled,
+  &[aria-disabled='true'] {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--use-primary-default) !important;
+  }
 }
 
 .mp-btn--especial {
@@ -214,6 +227,14 @@
     --mp-btn-bg-active: color-mix(in srgb, var(--use-primary-default-dark) 24%, transparent);
     --mp-btn-color: var(--use-primary-default-dark);
     --mp-btn-border-color: var(--use-primary-default-dark);
+  }
+
+  // PENDIENTE: valor Dark aprobado del terciario deshabilitado (el maestro usa use/border/default opaco).
+  // Mientras tanto se conserva el aspecto genérico previo de .mp-btn:disabled.
+  .mp-btn--terciario:disabled,
+  .mp-btn--terciario[aria-disabled='true'] {
+    background: var(--base-neutral-30) !important;
+    color: var(--base-neutral-50) !important;
   }
 
   .mp-btn--especial {
@@ -253,6 +274,13 @@
     --mp-btn-bg-hover: var(--use-primary-hover);
     --mp-btn-bg-active: var(--use-primary-active);
     --mp-btn-color: var(--base-neutral-black);
+  }
+
+  // PENDIENTE: valor HC aprobado del terciario deshabilitado; se conserva el aspecto genérico previo.
+  .mp-btn--terciario:disabled,
+  .mp-btn--terciario[aria-disabled='true'] {
+    background: var(--base-neutral-30) !important;
+    color: var(--base-neutral-50) !important;
   }
 
   .mp-btn {
