@@ -1,0 +1,68 @@
+{
+  "id": "zt-storage-admin",
+  "version": "0.1.0",
+  "nombre": "Administración de Storage",
+  "plataforma": "zt",
+  "publicadaEl": "2026-12-03T20:34:07.582Z",
+  "aprobacionPublicacion": {
+    "por": "Juan Carlos Soto",
+    "fecha": "2026-12-03"
+  },
+  "commit": {
+    "completo": "8b57d5d8d4349bcdd2c3cbc78ce6cc486781a016",
+    "corto": "8b57d5d",
+    "fecha": "2026-12-03T15:27:03-05:00",
+    "mensaje": "feat(zt-storage-admin): Entrega del diseño HU 312 (Home y navegación)"
+  },
+  "entrada": "zt/storage-admin/index.html",
+  "notas": "Primera versión publicada de «Administración de Storage». Incluye: Entrega del diseño HU 312 (Home y navegación) y Entrega del flujo para HU 313 (Mensajes parametrizables).",
+  "estadoUX": {
+    "estado": "validacion-ux",
+    "aprobacionUX": {
+      "aprobado": false,
+      "por": null,
+      "fecha": null
+    }
+  },
+  "ds": {
+    "tag": "v2.4.0",
+    "commit": "27767a7",
+    "fecha": "2026-11-11T21:29:14+00:00"
+  },
+  "paquetesCdn": {},
+  "recursos": {
+    "hash": "303a52a84bd1",
+    "archivos": 49
+  },
+  "enlacesExternos": [
+    {
+      "desde": "zt/storage-admin/index.html",
+      "hacia": "zt/inicio/css/custom.css"
+    },
+    {
+      "desde": "zt/storage-admin/inicio/index.html",
+      "hacia": "zt/inicio/css/custom.css"
+    },
+    {
+      "desde": "zt/storage-admin/inicio/index.html",
+      "hacia": "zt/agendamiento-de-citas/index.html"
+    },
+    {
+      "desde": "zt/storage-admin/mensajes/index.html",
+      "hacia": "zt/inicio/css/custom.css"
+    }
+  ],
+  "archivos": {
+    "zt/storage-admin/css/custom.css": "b457635dc88dee9b73ce3efa5a1cd4d3640bc409533a58960fc9e51505b1dbca",
+    "zt/storage-admin/css/shell.css": "cdd519a2992ec8e74673adbc932cd079e2022c86430bfef663086079ff5b763c",
+    "zt/storage-admin/index.html": "2780370dd2f1082f955c8a8e776d1b6fe919f57a7471f9c0fe6be905df8f9520",
+    "zt/storage-admin/inicio/css/home-admin.css": "30e708af28b40569618891d769b2b67df9efd98f6b5d91cd0242f56f858a710f",
+    "zt/storage-admin/inicio/index.html": "5898e4f36c9efac7095e7b8d7220aece6ccd93651df8809dbb2709d06748c230",
+    "zt/storage-admin/js/custom.js": "dbd69df1147b38f10b42c7602376094db25cf40c0bdba7ad88c3f15db7249013",
+    "zt/storage-admin/mensajes/assets/delete.svg": "f05253ef5e72fd380cf0e5bb660e9bd27d7c105a28cd1c24c5a8a53c8b174380",
+    "zt/storage-admin/mensajes/assets/filecopy.svg": "d231bb288939517965bdd211e978f2a0e4cacb6817a37cf801bf5a1315c63ff5",
+    "zt/storage-admin/mensajes/css/mensajes.css": "44aa5fef1b44309d465ff8979cbd086c00e5bd1d48e7c695faca06b358cdb67f",
+    "zt/storage-admin/mensajes/index.html": "daf980ffc026b4570dcd03b8f220066ccd0d14ec3ccb9b891e877c5b564d34a3",
+    "zt/storage-admin/mensajes/js/mensajes.js": "f85b9b3b66aa70fd874b8a92349cb6d3cee1a52bb7182ba2e3359e083596d951"
+  }
+}

@@ -1,0 +1,7 @@
+/* Shell del módulo Administración de Storage (compartido por Home, Mensajes y Logs).
+   En desktop el menú lateral ocupa toda la altura del contenido, hasta el footer
+   (no la tarjeta flotante de 680 px del Home de ZT). */
+@media (min-width: 768px) {
+  .zt-inicio .layout { align-items: stretch; }
+  .zt-inicio .sidebar { align-self: stretch; height: auto; min-height: calc(100vh - 88px); max-height: none; }
+}
