@@ -677,6 +677,15 @@ const erroresTraz = [
 if (erroresTraz.length) throw new Error('Trazabilidad inconsistente:\n  - ' + erroresTraz.join('\n  - '));
 function trazabilidadFlujo(f) {
   const p = proyTraz(f.id, trazCtx, catalogo);
+  /* Entregas descargables por pantalla: se copian a descargas/entregas/ y la ficha enlaza el archivo publicado. */
+  const entregasDir = path.join(REPO_RAIZ, 'Flujos', 'entregables');
+  p.pantallas.forEach((pt) => {
+    if (!pt.entrega || !pt.entregaExiste) return;
+    const origen = path.join(entregasDir, pt.entrega); const nombre = path.basename(pt.entrega);
+    const destino = path.join(DIST, 'descargas', 'entregas'); fs.mkdirSync(destino, { recursive: true });
+    fs.copyFileSync(origen, path.join(destino, nombre));
+    pt.entregaUrl = `descargas/entregas/${nombre}`; pt.entregaBytes = fs.statSync(origen).size;
+  });
   return {
     hu: p.hu, pantallas: p.pantallas, pantallasDetectadas: p.pantallasDetectadas, relaciones: p.relaciones,
     commits: commitsDelFlujo(fl, f, trazCtx),

@@ -133,14 +133,10 @@
 
   /* ---------- Pantallas y HU ---------- */
   function chipHu(codigo) { return U.tag(codigo, 'info'); }
-  function enlaceAzure(h) {
-    return /^https:\/\//.test((h && h.url) || '')
-      ? '<a class="pux-icon-btn pux-ficha-hu__azure" href="' + esc(h.url) + '" target="_blank" rel="noopener" title="Abrir en Azure DevOps"><i class="icon icon-arrow-square-out icon-20" aria-hidden="true"></i><span class="visually-hidden">Abrir ' + esc(h.codigo) + ' en Azure DevOps (se abre en una pestaña nueva)</span></a>' : '';
-  }
   function huDePantalla(p) {
     var rels = (F.relaciones || []).filter(function (r) { return r.pantalla === p.id; });
     var agregar = api.escritura
-      ? '<button class="mp-btn mp-btn--terciario pux-ficha-hu__agregar" type="button" data-vincular-pantalla="' + esc(p.id) + '">+ Agregar historia<span class="visually-hidden"> a ' + esc(p.nombre) + '</span></button>' : '';
+      ? '<button class="mp-btn mp-btn--terciario mp-btn--sm pux-ficha-hu__agregar" type="button" data-vincular-pantalla="' + esc(p.id) + '"><i class="icon icon-plus icon-16" aria-hidden="true"></i> Agregar historia<span class="visually-hidden"> a ' + esc(p.nombre) + '</span></button>' : '';
     var lista = rels.length
       ? '<ul class="pux-ficha-hu" role="list">' + rels.map(function (r) {
           var h = huPorCodigo(r.hu) || { codigo: r.hu };
@@ -151,27 +147,45 @@
               : '<span class="pux-ficha-hu__inicio">Inicia en <code>' + esc(r.inicio) + '</code></span>')
             : '';
           return '<li><span>' + chipHu(r.hu) + '</span><span class="pux-ficha-hu__t">' + esc(h.titulo || '') + inicio + (r.nota ? '<span class="pux-datos__sub">' + esc(r.nota) + '</span>' : '') + '</span>' +
-            '<span class="pux-ficha-hu__acc">' + enlaceAzure(h) +
+            '<span class="pux-ficha-hu__acc">' +
             (api.escritura ? '<button class="pux-icon-btn" type="button" data-relacion="' + esc(r.hu) + '|' + esc(p.id) + '" title="Editar punto de inicio, nota o desvincular"><i class="icon icon-pencil-simple icon-20" aria-hidden="true"></i><span class="visually-hidden">Editar la relación de ' + esc(r.hu) + ' con ' + esc(p.nombre) + '</span></button>' : '') +
             '</span></li>';
         }).join('') + '</ul>'
       : '<p class="pux-muted pux-ficha-hu__vacio">Sin historias</p>';
     return lista + agregar;
   }
+  /* Enlace a Azure DevOps de cada HU de la pantalla, dentro de Recursos */
+  function verHu(p) {
+    var codigos = (F.relaciones || []).filter(function (r) { return r.pantalla === p.id; }).map(function (r) { return r.hu; });
+    if (!codigos.length) return '<li><span class="pux-recurso is-vacio"><i class="icon icon-article icon-20" aria-hidden="true"></i><span>Sin HU</span></span></li>';
+    return codigos.map(function (c) {
+      var h = huPorCodigo(c) || { codigo: c };
+      var etiqueta = 'Ver ' + esc(c);
+      return /^https:\/\//.test(h.url || '')
+        ? '<li><a class="pux-recurso" href="' + esc(h.url) + '" target="_blank" rel="noopener"><i class="icon icon-article icon-20" aria-hidden="true"></i><span>' + etiqueta + '<span class="visually-hidden"> en Azure DevOps (se abre en una pestaña nueva)</span> <i class="icon icon-arrow-up-right icon-16 pux-recurso__ext" aria-hidden="true"></i></span></a></li>'
+        : '<li><span class="pux-recurso is-vacio" title="Sin enlace a Azure DevOps"><i class="icon icon-article icon-20" aria-hidden="true"></i><span>' + esc(c) + ' sin enlace</span></span></li>';
+    }).join('');
+  }
   function filaPantalla(p) {
     var u = urlPantalla(p.ruta);
-    var figma = /^https:\/\//.test(p.figma || '')
-      ? '<a class="mp-btn mp-btn--secundario mp-btn--sm" href="' + esc(p.figma) + '" target="_blank" rel="noopener"><i class="icon icon-figma-logo icon-20" aria-hidden="true"></i> Ir a Figma<span class="visually-hidden"> de ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span></a>'
-      : '';
-    var abrir = u && p.existe
-      ? '<a class="mp-btn mp-btn--terciario mp-btn--sm" href="' + esc(u) + '" target="_blank" rel="noopener">Ir a Prototipo HTML<span class="visually-hidden"> de ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span></a>'
-      : '<span class="pux-muted">' + (p.existe ? 'No publicada' : 'Archivo no encontrado') + '</span>';
-    abrir = figma + abrir;
+    /* Recursos de la pantalla: siempre los mismos tres, en el mismo orden y con el mismo peso visual.
+       Si falta uno se muestra atenuado, para que la columna se lea igual en todas las filas. */
+    function recurso(href, icono, texto, extra, vacio) {
+      return href
+        ? '<li><a class="pux-recurso" href="' + esc(href) + '"' + extra + '><i class="icon ' + icono + ' icon-20" aria-hidden="true"></i><span>' + texto + '</span></a></li>'
+        : '<li><span class="pux-recurso is-vacio"><i class="icon ' + icono + ' icon-20" aria-hidden="true"></i><span>' + vacio + '</span></span></li>';
+    }
+    var nueva = '<span class="visually-hidden"> de ' + esc(p.nombre) + ' (se abre en una pestaña nueva)</span>';
+    var abrir = '<ul class="pux-recursos" role="list" aria-label="Recursos de ' + esc(p.nombre) + '">' +
+      recurso(u && p.existe ? u : '', 'icon-browser', 'Prototipo HTML' + nueva + ' <i class="icon icon-arrow-up-right icon-16 pux-recurso__ext" aria-hidden="true"></i>', ' target="_blank" rel="noopener"', p.existe ? 'HTML no publicado' : 'HTML no encontrado') +
+      recurso(/^https:\/\//.test(p.figma || '') ? p.figma : '', 'icon-figma-logo', 'Figma' + nueva + ' <i class="icon icon-arrow-up-right icon-16 pux-recurso__ext" aria-hidden="true"></i>', ' target="_blank" rel="noopener"', 'Sin Figma') +
+      recurso(p.entregaUrl || '', 'icon-download-simple', 'Entrega ZIP<span class="visually-hidden"> de ' + esc(p.nombre) + '</span>', ' download', 'Sin entrega') +
+      verHu(p) + '</ul>';
     var busca = [p.nombre, p.ruta, p.descripcion].concat(p.hu || []).join(' ');
     return '<tr data-fila-pantalla data-busca="' + esc(busca.toLowerCase()) + '">' +
       '<th scope="row">' + esc(p.nombre) + (p.descripcion ? '<span class="pux-catalogo__desc">' + esc(p.descripcion) + '</span>' : '') + '<code class="pux-ficha-ruta">' + esc(p.ruta) + '</code></th>' +
       '<td data-label="Historias">' + huDePantalla(p) + '</td>' +
-      '<td class="mp-table__actions" data-label="Acciones"><span class="pux-ficha-acc">' + abrir + '</span></td></tr>';
+      '<td class="pux-ficha-col-rec" data-label="Recursos">' + abrir + '</td></tr>';
   }
   function tablaPantallas() {
     var ps = F.pantallas || [];
@@ -186,7 +200,7 @@
         '<i class="icon icon-magnifying-glass icon-20 mp-input-icon mp-input-icon--left" aria-hidden="true"></i>' +
         '<input class="mp-input-field has-icon-left" type="search" id="fp-q" placeholder="Nombre, ruta o HU-000" autocomplete="off" data-ficha-q></div></div>' : '';
     return buscador + '<div class="mp-table-wrap pux-table pux-ficha-tabla-wrap"><table class="mp-table mp-table--hover pux-ficha-tabla"><caption class="visually-hidden">Pantallas registradas de ' + esc(F.nombre) + '</caption>' +
-      '<thead><tr><th scope="col">Pantalla</th><th scope="col">Historias de usuario</th><th scope="col" class="mp-table__actions"><span class="visually-hidden">Acciones</span></th></tr></thead><tbody>' +
+      '<thead><tr><th scope="col">Pantalla</th><th scope="col">Historias de usuario</th><th scope="col" class="pux-ficha-col-rec">Recursos</th></tr></thead><tbody>' +
       ps.map(filaPantalla).join('') + '</tbody></table></div>' +
       '<p class="pux-muted pux-note" data-ficha-sin-resultados hidden>Ninguna pantalla coincide con la búsqueda.</p>';
   }

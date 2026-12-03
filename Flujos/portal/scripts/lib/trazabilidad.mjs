@@ -213,8 +213,18 @@ export function validarUrlFigma(entrada) {
   if (u.protocol !== 'https:' || u.username || u.password || !/^(www\.)?figma\.com$/i.test(u.hostname)) fallo('figma_invalida', 'Usa un enlace https de figma.com.');
   return u.href;
 }
+/** Entrega descargable de una pantalla: .zip dentro de Flujos/entregables/ (ruta relativa a esa carpeta). Devuelve '' si viene vacía. */
+export function validarEntrega(entrada, ctx) {
+  const s = String(entrada ?? '').trim();
+  if (!s) return '';
+  if (s.length > 300 || /[\u0000-\u001f\u007f\\]/.test(s) || path.isAbsolute(s) || s.split('/').some((p) => p === '..' || p === '.' || p === '')) fallo('entrega_invalida', 'La entrega debe ser una ruta relativa a Flujos/entregables/.');
+  if (!/\.zip$/i.test(s)) fallo('entrega_invalida', 'La entrega debe ser un archivo .zip.');
+  const base = path.resolve(ctx.protoRoot, '..', 'entregables'); const completa = path.resolve(base, s);
+  if (!completa.startsWith(base + path.sep) || !fs.existsSync(completa) || !fs.statSync(completa).isFile()) fallo('entrega_inexistente', 'El archivo de entrega no existe en Flujos/entregables/.');
+  return s;
+}
 const nuevoIdPantalla = () => 'scr-' + crypto.randomBytes(4).toString('hex');
-function prepararPantalla(reg, f, res, datos) {
+function prepararPantalla(reg, f, res, datos, ctx) {
   const nombre = String(datos.nombre ?? '').trim();
   if (nombre.length < 2 || nombre.length > 120) fallo('nombre_invalido', 'Escribe el nombre de la pantalla (entre 2 y 120 caracteres).');
   const descripcion = String(datos.descripcion ?? '').trim();
@@ -224,12 +234,13 @@ function prepararPantalla(reg, f, res, datos) {
   const p = { id: nuevoIdPantalla(), flujo: f.id, nombre, ruta: res.rel, registradaEl: ahora() };
   if (descripcion) p.descripcion = descripcion;
   const figma = validarUrlFigma(datos.figma); if (figma) p.figma = figma;
+  const entrega = validarEntrega(datos.entrega, ctx); if (entrega) p.entrega = entrega;
   return p;
 }
 export function registrarPantalla(flujoId, datos, ctx) {
   const cat = leerCatalogo(ctx); const f = flujoDe(cat, flujoId); const reg = leerRegistro(ctx, flujoId);
   const res = resolverPantalla(datos.url ?? datos.ruta, ctx, cat); exigirDelFlujo(res, f);
-  const p = prepararPantalla(reg, f, res, datos);
+  const p = prepararPantalla(reg, f, res, datos, ctx);
   reg.pantallas.push(p); escribirJson(archivoRegistro(ctx, flujoId), reg);
   return { pantalla: p, proyeccion: proyeccion(flujoId, ctx) };
 }
@@ -248,6 +259,7 @@ export function editarPantalla(flujoId, datos, ctx) {
     p.ruta = res.rel; // el identificador no cambia: las relaciones se conservan
   }
   if (datos.figma !== undefined) { const g = validarUrlFigma(datos.figma); if (g) p.figma = g; else delete p.figma; }
+  if (datos.entrega !== undefined) { const e = validarEntrega(datos.entrega, ctx); if (e) p.entrega = e; else delete p.entrega; }
   p.actualizadaEl = ahora();
   escribirJson(archivoRegistro(ctx, flujoId), reg);
   return { pantalla: p, proyeccion: proyeccion(flujoId, ctx) };
@@ -359,6 +371,7 @@ export function proyeccion(flujoId, ctx, cat = leerCatalogo(ctx)) {
   const pantallas = reg.pantallas.map((p) => ({
     ...p,
     existe: fs.existsSync(path.join(ctx.protoRoot, p.ruta)),
+    ...(p.entrega ? { entregaExiste: fs.existsSync(path.resolve(ctx.protoRoot, '..', 'entregables', p.entrega)) } : {}),
     hu: reg.relaciones.filter((r) => r.pantalla === p.id).map((r) => r.hu),
   }));
   const registradas = new Set(reg.pantallas.map((p) => p.ruta));
