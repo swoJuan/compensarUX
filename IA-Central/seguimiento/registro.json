@@ -728,12 +728,12 @@
       "fuente": "Entrega HU-312, sesión 2026-12-03"
     },
     {
-      "id": "PEND-zt-storage-admin-hu313-id",
-      "descripcion": "Id Azure 312579 aparece en HU-312 y HU-313 en Flujos/portal/catalogo.json y en el commit 5c3a6f3; el id real de HU-313 no está confirmado.",
+      "id": "PEND-zt-storage-admin-hu312-azure-id",
+      "descripcion": "El id Azure 312579 es de HU-313 (confirmado por el usuario el 2026-12-03). Falta la URL/id Azure de HU-312, que quedó sin enlace en catalogo.json.",
       "flujo": "zt-storage-admin",
       "estado": "por_verificar",
       "responsable": "Juan Carlos Soto",
-      "siguientePaso": "Confirmar el id Azure de HU-313 y corregir catalogo.json (y trazabilidad) con aprobación.",
+      "siguientePaso": "Recibir la URL _workitems/edit/<id> de HU-312 y registrarla en catalogo.json y en TRAZABILIDAD-HU-312.md.",
       "verificadoEn": "2026-12-03",
       "fuente": "Entrega HU-312, sesión 2026-12-03"
     },
@@ -843,7 +843,7 @@
         "noAtribuidoAHU312": "d3a6dfa (Logs, trabajo de HU-314)"
       },
       "etiquetaGit": "zt-storage-admin-hu312-entrega (local, sobre 8fe3fa5)",
-      "azure": "https://dev.azure.com/CompensarSaludALM/Medicina_Prepagada/_workitems/edit/312579 (id indicado por el usuario; ver pendiente PEND-zt-storage-admin-hu313-id)",
+      "azure": "pendiente: URL de HU-312 (312579 es de HU-313; ver PEND-zt-storage-admin-hu312-azure-id)",
       "aprobadoUX": true,
       "aprobadoPor": "Juan Carlos Soto",
       "aprobadoEl": "2026-12-03",

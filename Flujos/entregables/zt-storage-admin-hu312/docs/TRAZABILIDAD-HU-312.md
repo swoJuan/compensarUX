@@ -2,7 +2,7 @@
 | Dato | Valor |
 |---|---|
 | Código y título | HU-312 · Admin Storage - Módulo y navegación de administración - ZT |
-| Azure DevOps | https://dev.azure.com/CompensarSaludALM/Medicina_Prepagada/_workitems/edit/312579 (id 312579, indicado por el responsable UX; **pendiente de confirmar**: el portal registraba ese mismo id para la HU-313) |
+| Azure DevOps | **Pendiente**: aún no se tiene la URL de la HU-312 (el id 312579 corresponde a la HU-313) |
 | Flujo | `zt-storage-admin` · Administración de Storage (ZT) |
 | Pantalla | Home de Administración de Storage (`zt/storage-admin/index.html`) |
 | Figma | https://www.figma.com/design/u4bXqFvoAf9re85YN3yfB8/Compensar-ZT---Fase-2?node-id=17572-126705 |
